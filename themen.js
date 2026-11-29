@@ -17,6 +17,27 @@ window.LERNCOACH = {
   },
   themen: [
     {
+      id: "elsa-geografie-europa-2026-12",
+      kind: "elsa",
+      fach: "geografie",
+      titel: "GWB-Test: Europa, Klimavielfalt und die EU",
+      art: "Test",
+      hinweis: "Wichtig laut Notizen: Begriffe erklären, Klimadiagramm beschreiben, Richtig/Falsch mit Ausbessern, Werte der EU mit Beispiel, Karikatur.",
+      datei: "themen/elsa-geografie-europa-2026-12.html",
+      kurz: "Wo Europa beginnt und endet, Klimavielfalt mit Mindmap und Klimadiagrammen, kulturelle Vielfalt, Entstehung und Werte der EU. Mit Begriffe-Karten, Richtig/Falsch-Training und Probetest.",
+      kapitel: [
+        ["abgrenzung", "Wo beginnt und endet Europa?", "Eurasien, Grenzen im Norden, Westen, Süden und Osten (Ural, Kaspisches Meer, Kaukasus)"],
+        ["klima", "Klimavielfalt (Mindmap)", "Polare Zone, gemäßigte Zone, Subtropen, Westwindzone, Golfstrom, Klimawandel"],
+        ["diagramm", "Klimadiagramm beschreiben", "5 Schritte, arid/humid, Amplitude; Brest, Wien, Moskau, Athen im Vergleich"],
+        ["kultur", "Kulturelle Vielfalt", "Sprachfamilien, Religionen und Konfessionen, Amtssprache, Sprachinsel"],
+        ["eu", "Entstehung der EU", "Warum, Römische Verträge 1957, Gründungsstaaten, Österreich 1995, 2004, Brexit, Abkürzungen, Karikatur"],
+        ["werte", "Werte und Ziele der EU", "6 Bereiche der Grundrechte-Charta mit Beispielen, Gefahren, Karikatur"],
+        ["begriffe", "Begriffe erklären", "16 Begriffe aus dem Teststoff als Karten"],
+        ["richtigfalsch", "Richtig oder falsch?", "15 Aussagen mit Ausbessern"],
+        ["probetest", "Probetest", "15 gemischte Zufallsfragen"]
+      ]
+    },
+    {
       id: "lorenz-geografie-geotest-2026-12",
       kind: "lorenz",
       fach: "geografie",

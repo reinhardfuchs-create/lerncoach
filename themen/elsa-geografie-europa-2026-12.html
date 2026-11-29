@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GWB-Test Europa · Lerncoach</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Elsa · GWB-Test Europa
+   VOICE: freundlich, klar, für einen Schüler; kurze Sätze, keine Fachsprache ohne Erklärung
+   IDEA: ein Schulatlas: Kapitel mit Kartenrand, Gradnetz, Legenden-Kästen
+   PICTURE: Globus mit Gradnetz, Äquator und Nullmeridian, Zeitzonen-Streifen
+   COLOUR and TYPE: Meerblau dominant, Weiß, Kartenrot als Akzent; Barlow Condensed + Source Sans 3
+   LAYOUT: Kopf mit Globus, Kapitel-Leiste, Kapitel untereinander, Test am Ende */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1720);--ink:light-dark(#0f1c26,#e7eef3);--mute:light-dark(#4c5d69,#9db0bd);--sea:light-dark(#9a2f5a,#f28dbb);--seabg:light-dark(#9a2f5a,#3a1426);--tint:light-dark(#f8ebf1,#2a1520);--line:light-dark(#cfdde6,#25404f);--red:light-dark(#d1342a,#ff7a6e);--ok:light-dark(#1d7a4c,#6fd3a0);--card:light-dark(#ffffff,#10212c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,56px)}h2{font-size:clamp(30px,4vw,42px);color:var(--sea)}h3{font-size:24px;margin:22px 0 8px}
+a{color:var(--sea)}
+.hero{background:var(--seabg);color:#fff;padding:clamp(24px,4vw,52px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero p{max-width:60ch;color:#f6dfe9;margin:12px 0 0}
+.atlas{margin-top:18px;background:#fff;color:#0f1c26;border-left:6px solid #d1342a;border-radius:8px;padding:12px 16px;font-weight:600}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.plan div{background:rgba(255,255,255,.12);border-radius:8px;padding:10px 12px;font-size:15px;color:#fbeef4}
+.plan b{display:block;color:#fff;font-size:16px}
+.globe{width:100%;max-width:420px;justify-self:center}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--sea);color:var(--sea)}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.in{max-width:900px;margin:0 auto}
+.lead{font-size:19px;margin:10px 0 0;max-width:70ch}
+.box{background:var(--tint);border-radius:10px;padding:14px 18px;margin:16px 0}
+.box h3{margin-top:2px;font-size:21px;color:var(--sea)}
+.box ul{margin:6px 0 0;padding-left:20px}
+.merk{border:2px solid var(--sea);background:var(--card)}
+.his{border-left:5px solid var(--line);background:var(--card);border-radius:0 10px 10px 0;padding:10px 16px;margin:12px 0}
+.his .q{font-weight:700}
+.his .a{color:var(--mute);font-style:italic}
+.fix{color:var(--red);font-weight:600}.good{color:var(--ok);font-weight:600}
+.vid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.vid a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--red);color:#fff;border-radius:8px;padding:10px 14px;font-weight:600;min-height:44px}
+.vid a::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--sea)}
+.scroll{overflow-x:auto}
+.quiz{margin-top:22px;border:2px dashed var(--sea);border-radius:12px;padding:16px 18px}
+.quiz h3{margin-top:0}
+.qq{margin:14px 0 0}
+.qq p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opts button{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
+.opts button:focus-visible,.tz select:focus-visible,.tz input:focus-visible,.btn:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.ex{margin:6px 0 0;font-size:16px;color:var(--mute)}
+.score{font-weight:700;color:var(--sea);margin-top:12px}
+.btn{font:600 16px "Source Sans 3",sans-serif;background:var(--sea);color:var(--bg);border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
+.tz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin-top:10px}
+.tz label{display:flex;flex-direction:column;gap:4px;font-size:15px;color:var(--mute)}
+.tz select,.tz input{font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px;min-height:44px}
+.tzout{margin-top:14px;font-size:clamp(22px,3vw,30px);font-family:"Barlow Condensed",sans-serif;font-weight:700;color:var(--sea)}
+.tzway{color:var(--mute);font-size:16px}
+.strip{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));margin:14px 0 4px;border-radius:6px;overflow:hidden}
+.strip span{height:34px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.strip span:nth-child(odd){background:var(--sea)}.strip span:nth-child(even){background:color-mix(in srgb,var(--sea) 70%,#000)}
+.strip span.now{background:var(--red)}
+.cap{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.pic{margin:14px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px}.pic img{display:block;width:100%;height:auto;border-radius:6px}.pic figcaption{font-size:14px;color:#4c5d69;padding:6px 4px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:700px){.pair{grid-template-columns:1fr}}
+.bg{background:var(--card);border:2px solid var(--line);border-top:6px solid var(--sea);border-radius:10px;padding:14px 18px;margin:18px 0}.bg h3{margin-top:0;color:var(--sea);font-size:22px}.bg p{margin:8px 0 0}.bg .story{background:var(--tint);border-radius:8px;padding:10px 14px;margin:10px 0 0}
+.links{margin:14px 0}.links h3{font-size:20px;margin:0 0 6px}.links ul{margin:0;padding-left:20px}.links li{margin:4px 0}.links small{color:var(--mute)}
+.srclink{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:2px dashed var(--sea);border-radius:10px;padding:12px 16px;margin:14px 0;color:var(--ink)}.srclink b{color:var(--sea)}.srclink span{font-size:14px;color:var(--mute)}.srclink:hover{background:var(--tint)}
+.topbar{background:var(--bg);padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600}.topbar a{text-decoration:none;color:var(--sea);display:inline-flex;align-items:center;min-height:44px}
+
+.atlas{font-weight:600;font-size:15px}
+.mm{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"allg . polar" "gem c sub" ". kw .";gap:26px 22px;margin:20px 0;align-items:center}
+.mmlines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mmc{grid-area:c;justify-self:center;align-self:center;width:180px;height:180px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;text-align:center;font:700 26px/1.05 "Barlow Condensed",sans-serif;position:relative;z-index:1;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.mmb{position:relative;z-index:1;background:var(--card);border:2.5px solid var(--b);border-radius:16px;padding:10px 14px;font-size:15px}
+.mmb h4{margin:0 0 4px;font:700 21px "Barlow Condensed",sans-serif;color:var(--b)}
+.mmb ul{margin:0;padding-left:18px}.mmb li{margin:2px 0}
+.mmb[data-c=allg]{grid-area:allg}.mmb[data-c=polar]{grid-area:polar}.mmb[data-c=gem]{grid-area:gem}.mmb[data-c=sub]{grid-area:sub}.mmb[data-c=kw]{grid-area:kw}
+@media(max-width:760px){.mm{grid-template-columns:1fr;grid-template-areas:"c" "allg" "polar" "gem" "sub" "kw"}.mmlines{display:none}.mmc{width:150px;height:150px;font-size:22px}.mmb{border-left-width:8px}}
+.kd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 4px}
+.kd figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+.kd figcaption{font-size:15px;margin-top:4px}.kd figcaption b{color:var(--sea)}
+.kd svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.kd{grid-template-columns:1fr}}
+.tl{list-style:none;padding:0;margin:10px 0;border-left:3px solid var(--sea)}
+.tl li{position:relative;padding:4px 0 8px 16px}.tl li::before{content:"";position:absolute;left:-8px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--sea)}
+.tl li>b:first-child{display:inline-block;min-width:4.6em;color:var(--sea)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:14px}
+.fc{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;min-height:120px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.fc b{font:700 22px "Barlow Condensed",sans-serif;color:var(--sea)}
+.fc span{font-size:15px}.fc small{color:var(--mute);font-size:13px}
+.fc.open{border-color:var(--sea);background:var(--tint)}
+.fc:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.rfq{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.rfq p{margin:0 0 8px;font-weight:600}
+.rfq .row{display:flex;gap:8px;flex-wrap:wrap}
+.rfq button{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer}
+.rfq button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.rfq button.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.globe{max-width:260px;order:-1}.plan{grid-template-columns:1fr}.tz{grid-template-columns:1fr}.strip span{font-size:0}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--sea)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="topbar"><a href="../index.html#elsa/geografie">← Lerncoach · Elsa · Geografie</a></div>
+<header class="hero">
+ <div>
+  <h1>GWB-Test: Europa und die EU</h1>
+  <p>Alles für den Test: Wo Europa beginnt und endet, Klimavielfalt (mit Mindmap), kulturelle Vielfalt, Entstehung und Werte der EU. Jedes Kapitel hat eine einfache Erklärung, einen Hintergrund, Übungen und einen Mini-Test. Ganz unten: Begriffe-Karten, Richtig/Falsch-Training und ein Probetest.</p>
+  <div class="atlas">So kommt es laut deinen Notizen zum Test: Begriffe erklären · Klimadiagramm beschreiben · Richtig/Falsch mit Ausbessern · Abgrenzung Europas · Werte der EU mit Beispiel · EU: Warum? Wann? Gründungsstaaten · Abkürzungen · Karikatur · Klimavielfalt</div>
+  <div class="plan">
+   <div><b>Tag 1</b>Kapitel 1–3: Abgrenzung, Klimavielfalt (Mindmap!), Klimadiagramme</div>
+   <div><b>Tag 2</b>Kapitel 4–6: Kulturelle Vielfalt, Entstehung der EU, Werte der EU</div>
+   <div><b>Vor dem Test</b>Begriffe-Karten, Richtig/Falsch, Probetest bis fast alles sitzt</div>
+  </div>
+ </div>
+ <svg class="globe" viewBox="0 0 300 300" role="img" aria-label="Europa-Kreis aus 12 Sternen">
+  <circle cx="150" cy="150" r="128" fill="rgba(255,255,255,.08)"/>
+  <circle cx="150" cy="150" r="96" fill="#1f3f8f"/>
+  <g fill="#ffd34d" id="stars"></g>
+  <text x="150" y="160" fill="#fff" font-size="30" font-family="Barlow Condensed,sans-serif" font-weight="700" text-anchor="middle">EU 27</text>
+ </svg>
+</header>
+
+<nav aria-label="Kapitel"><div class="scroll">
+ <a href="#abgrenzung">1 Wo endet Europa?</a><a href="#klima">2 Klimavielfalt</a><a href="#diagramm">3 Klimadiagramm</a><a href="#kultur">4 Kulturelle Vielfalt</a><a href="#eu">5 Entstehung der EU</a><a href="#werte">6 Werte der EU</a><a href="#begriffe">Begriffe</a><a href="#richtigfalsch">Richtig/Falsch</a><a href="#probetest">Probetest</a>
+</div></nav>
+
+<!-- 1 ABGRENZUNG -->
+<section id="abgrenzung"><div class="in">
+ <h2>1 · Wo beginnt und endet Europa?</h2>
+ <p class="lead">Europa ist mit Asien zu einer riesigen Landmasse verbunden: <b>Eurasien</b>. Im Westen, Norden und Süden ist die Grenze klar (Meere), im <b>Osten</b> haben Menschen die Grenze festgelegt, entlang von Gebirgen, Flüssen und Meeren.</p>
+ <div class="box merk"><h3>Merk dir: die Grenzen Europas</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Richtung</th><th>Grenze</th></tr></thead><tbody>
+   <tr><td>Norden</td><td>Nordpolarmeer (Europäisches Nordmeer)</td></tr>
+   <tr><td>Westen</td><td>Atlantischer Ozean (Island gehört noch zu Europa)</td></tr>
+   <tr><td>Süden</td><td>Mittelmeer, Straße von Gibraltar</td></tr>
+   <tr><td>Südosten</td><td>Bosporus und Dardanellen (Meerengen bei Istanbul), Schwarzes Meer, Kaukasus</td></tr>
+   <tr><td>Osten</td><td><b>Uralgebirge</b>, Fluss <b>Ural</b>, <b>Kaspisches Meer</b></td></tr>
+  </tbody></table></div>
+  <p style="margin:8px 0 0">Eselsbrücke für die Ostgrenze: <b>„U-U-K-K“</b> = Ural-Gebirge, Ural-Fluss, Kaspisches Meer, Kaukasus.</p>
+ </div>
+ <div class="bg"><h3>Hintergrund: Warum ist die Grenze im Osten „gemacht“?</h3>
+  <p>Zwischen Europa und Asien gibt es kein Meer, das die beiden trennt. Schon die alten Griechen haben über die Grenze gestritten. Im 18. Jahrhundert schlug ein schwedischer Offizier vor, das <b>Uralgebirge</b> als Grenze zu nehmen, weil es quer durch Russland von Norden nach Süden läuft. Das hat sich durchgesetzt.</p>
+  <p>Darum liegen manche Länder auf <b>zwei Kontinenten</b>: <b>Russland</b> (der größte Teil liegt in Asien, die meisten Menschen leben aber im europäischen Teil) und die <b>Türkei</b> (nur der kleine Teil um Istanbul liegt in Europa). Beim <b>Kaukasus</b> sind sich nicht alle einig, darum werden Georgien, Armenien und Aserbaidschan mal zu Europa, mal zu Asien gezählt.</p>
+  <div class="story"><b>Spannend:</b> <b>Zypern</b> liegt geografisch in Asien, ist aber Mitglied der EU. Das geografische Europa und das politische Europa (die EU) sind also <b>nicht dasselbe</b>! Die Schweiz und Norwegen liegen mitten in Europa, sind aber nicht in der EU.</div>
+ </div>
+ <p class="ex">Die Buchseiten 26/27 waren nicht bei den Unterlagen. Vergleiche diese Seite noch mit dem Buch und schau dir die Grenze im Atlas an.</p>
+ <div class="quiz" data-topic="abgrenzung"><h3>Teste dich</h3></div>
+</div></section>
+
+<!-- 2 KLIMA -->
+<section id="klima"><div class="in">
+ <h2>2 · Klimavielfalt in Europa</h2>
+ <p class="lead">In Europa gibt es viele verschiedene Klimate: von der eisigen <b>Polarzone</b> im Norden über die <b>gemäßigte Zone</b> (bei uns) bis zu den heißen <b>Subtropen</b> am Mittelmeer. Hier ist deine Mindmap, sauber geordnet:</p>
+ <div class="mm" id="mm">
+  <svg class="mmlines" aria-hidden="true"></svg>
+  <div class="mmc" data-n="center">Klimavielfalt<br>in Europa</div>
+  <div class="mmb" data-c="allg" style="--b:#2f7fc1"><h4>Allgemeine Infos</h4><ul><li>viele verschiedene Klimate</li><li><b>Unterschiede Nord ↔ Süd:</b> nach Süden wärmer</li><li><b>Unterschiede West ↔ Ost:</b> nach Osten trockener, Sommer heißer, Winter kälter</li><li><b>Westwindzone:</b> Wind vom Atlantik bringt feuchte, milde Luft</li><li><b>Golfstrom</b> wärmt Westeuropa</li></ul></div>
+  <div class="mmb" data-c="polar" style="--b:#d0357a"><h4>Polare Zone</h4><ul><li>Norden (Nordskandinavien, Island)</li><li>lange, sehr kalte Winter, kurze kühle Sommer</li><li><b>Polartag:</b> im Sommer immer hell</li><li><b>Polarnacht:</b> im Winter immer dunkel</li><li>kaum Bäume (Tundra)</li></ul></div>
+  <div class="mmb" data-c="gem" style="--b:#6b47b0"><h4>Gemäßigte Zone</h4><ul><li><b>ozeanisch geprägt</b> (Westen, nahe Atlantik): milde Winter, kühle Sommer, viel Regen → Temperaturamplitude <b>gering</b></li><li><b>Mitteleuropäisches Übergangsklima</b> (z. B. Österreich): dazwischen</li><li><b>kontinental geprägt</b> (Osten, weit weg vom Meer): heiße Sommer, sehr kalte Winter, weniger Regen → Temperaturamplitude <b>hoch</b></li></ul></div>
+  <div class="mmb" data-c="sub" style="--b:#2e9a4e"><h4>Subtropen</h4><ul><li><b>Mittelmeerklima</b> (mediterran): Italien, Griechenland, Spanien</li><li>heiße, trockene Sommer</li><li>milde Winter, Niederschlag (NS) <b>im Winter</b></li><li>natürliche Vegetation: Oliven, Zitrusfrüchte, Hartlaubgewächse</li><li>Problem: <b>Wasserknappheit</b></li></ul></div>
+  <div class="mmb" data-c="kw" style="--b:#d1342a"><h4>Klimawandel</h4><ul><li>Europa ist <b>besonders stark betroffen</b> (erwärmt sich schneller als der Durchschnitt)</li><li>deutlicher <b>Temperaturanstieg</b></li><li>Zunahme von <b>Extremwetterereignissen</b>: Hitzewellen, Dürre, Starkregen, Überschwemmungen</li><li>Gletscher in den Alpen schmelzen</li></ul></div>
+ </div>
+ <div class="his"><div class="q">Deine Mindmap (Zettel)</div><div class="a">„Ozeanisch geprägt → Temperaturamplitude hoch · Kontinental geprägt → Temperaturamplitude gering“</div><div class="fix">✎ Das ist <b>vertauscht</b>! Das Meer gleicht aus: Wasser erwärmt sich langsam und kühlt langsam ab. Darum ist es am Meer im Winter milder und im Sommer kühler → <b>ozeanisch = Amplitude gering</b>. Weit weg vom Meer fehlt dieser Ausgleich → <b>kontinental = Amplitude hoch</b> (Moskau: Winter –7 °C, Sommer +19 °C).</div><div class="good">✔ Alles andere stimmt: Polartag/Polarnacht, Mittelmeerklima mit Regen im Winter, Wasserknappheit, Klimawandel mit Temperaturanstieg und Extremwetter. Sehr schöne, bunte Mindmap!</div></div>
+ <div class="box"><h3>Wichtige Begriffe zum Klima</h3>
+  <ul>
+   <li><b>humid</b> = feucht: Es fällt <b>mehr</b> Niederschlag, als verdunsten kann (z. B. Westeuropa, Österreich).</li>
+   <li><b>arid</b> = trocken: Es könnte <b>mehr</b> Wasser verdunsten, als Niederschlag fällt (z. B. Sommer am Mittelmeer).</li>
+   <li><b>Temperaturamplitude</b> = Unterschied zwischen dem wärmsten und dem kältesten Monat.</li>
+   <li><b>Westwindzone:</b> Gürtel (ungefähr zwischen 40° und 60° Nord), in dem der Wind meist aus <b>Westen</b> weht. Er bringt feuchte Luft vom Atlantik nach Europa.</li>
+   <li><b>Polartag / Polarnacht:</b> Nördlich des <b>Polarkreises</b> (66,5° N) geht im Sommer die Sonne mindestens einen Tag lang nicht unter, im Winter nicht auf. Am Nordpol dauert beides ein halbes Jahr.</li>
+  </ul>
+ </div>
+ <div class="bg"><h3>Hintergrund: Warum ist es bei uns so mild?</h3>
+  <p>Wien liegt auf 48° Nord. Auf derselben Breite liegt in Kanada die Gegend nördlich der großen Seen, wo es im Winter viel kälter wird. Warum ist Europa so mild? Wegen der <b>„Warmwasserheizung“ Golfstrom</b>: Eine warme Meeresströmung fließt vom Golf von Mexiko quer über den Atlantik bis nach Norwegen. Die <b>Westwinde</b> blasen die warme, feuchte Luft vom Meer zu uns.</p>
+  <p>Je weiter man nach Osten kommt, desto weniger kommt vom Meer an: Es wird <b>trockener</b>, die Sommer werden <b>heißer</b> und die Winter <b>kälter</b>. Österreich liegt genau im Übergang, darum heißt unser Klima „Übergangsklima“: Im Westen (Vorarlberg) regnet es viel mehr als im Osten (Burgenland).</p>
+  <div class="story"><b>Merkbild:</b> Stell dir das Meer wie eine riesige Wärmflasche vor. Sie wird im Sommer langsam warm und hält die Wärme bis in den Winter. Wer nahe an der Wärmflasche wohnt (ozeanisch), hat es gleichmäßig. Wer weit weg wohnt (kontinental), friert im Winter und schwitzt im Sommer.</div>
+ </div>
+ <p class="ex">Die Buchseiten 32/33 waren nicht dabei. Vergleiche mit dem Buch, ob ihr noch etwas anderes durchgenommen habt.</p>
+ <div class="links"><h3>🔗 Zum Nachschauen</h3><ul><li><a href="https://de.wikipedia.org/wiki/Westwindzone" target="_blank" rel="noopener">Wikipedia: Westwindzone</a> <small>Lexikon</small></li><li><a href="https://de.wikipedia.org/wiki/Golfstrom" target="_blank" rel="noopener">Wikipedia: Golfstrom</a> <small>Lexikon</small></li><li><a href="https://de.wikipedia.org/wiki/Polartag" target="_blank" rel="noopener">Wikipedia: Polartag</a> <small>Lexikon</small></li></ul></div>
+ <div class="quiz" data-topic="klima"><h3>Teste dich</h3></div>
+</div></section>
+
+<!-- 3 DIAGRAMM -->
+<section id="diagramm"><div class="in">
+ <h2>3 · Ein Klimadiagramm beschreiben</h2>
+ <p class="lead">Ein Klimadiagramm zeigt für einen Ort das Wetter eines ganzen „Durchschnittsjahres“: die <b>Temperatur</b> als rote Linie und den <b>Niederschlag</b> als blaue Balken, für jeden Monat.</p>
+ <div class="box merk"><h3>Merk dir: In 5 Schritten beschreiben</h3>
+  <ol style="margin:6px 0 0;padding-left:22px">
+   <li><b>Ort:</b> Wo liegt der Ort (Land, Lage, Höhe)?</li>
+   <li><b>Temperatur:</b> Jahresmitteltemperatur, wärmster und kältester Monat, <b>Temperaturamplitude</b> (wärmster minus kältester Monat).</li>
+   <li><b>Niederschlag:</b> Jahresniederschlag in mm, in welchen Monaten am meisten/wenigsten?</li>
+   <li><b>humid oder arid?</b> Liegen die blauen Balken über der roten Linie → humid (feucht). Liegen sie darunter → arid (trocken).</li>
+   <li><b>Klimazone zuordnen:</b> z. B. „Das ist ein Mittelmeerklima, weil …“</li>
+  </ol>
+ </div>
+ <p>Vergleiche die vier Beispiele: Von <b>West nach Ost</b> (Brest → Wien → Moskau) wird es trockener und die Amplitude größer. Im <b>Süden</b> (Athen) ist es heiß und im Sommer arid.</p>
+ <div class="kd" id="kd"></div>
+ <p class="ex">Gerundete Beispielwerte zum Üben (nicht aus deinem Buch).</p>
+ <div class="his"><div class="q">Musterbeschreibung Athen</div><div class="a">„Athen liegt in Griechenland am Mittelmeer. Die Jahresmitteltemperatur beträgt etwa 19 °C. Der wärmste Monat ist der Juli mit 28 °C, der kälteste der Jänner mit 10 °C, die Amplitude beträgt also 18 °C. Im Jahr fallen nur ca. 390 mm Niederschlag, vor allem im Winter. Von April bis September ist es arid (sehr trocken). Es handelt sich um ein Mittelmeerklima (Subtropen).“</div></div>
+ <div class="quiz" data-topic="diagramm"><h3>Teste dich</h3></div>
+</div></section>
+
+<!-- 4 KULTUR -->
+<section id="kultur"><div class="in">
+ <h2>4 · Kulturelle Vielfalt in Europa</h2>
+ <p class="lead">Auf kleinem Raum leben in Europa viele Völker mit verschiedenen <b>Sprachen</b> und <b>Religionen</b>. Das macht Europa so bunt, kann aber auch zu Konflikten führen.</p>
+ <div class="box"><h3>Sprachen: die drei großen Familien</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Sprachfamilie</th><th>Wo?</th><th>Beispiele</th></tr></thead><tbody>
+   <tr><td>germanisch</td><td>Mitte und Norden</td><td>Deutsch, Englisch, Niederländisch, Schwedisch, Dänisch, Norwegisch</td></tr>
+   <tr><td>romanisch (vom Latein)</td><td>Süden und Westen</td><td>Italienisch, Französisch, Spanisch, Portugiesisch, Rumänisch</td></tr>
+   <tr><td>slawisch</td><td>Osten und Südosten</td><td>Russisch, Polnisch, Tschechisch, Slowakisch, Slowenisch, Kroatisch, Bulgarisch</td></tr>
+  </tbody></table></div>
+  <p style="margin:6px 0 0">Daneben gibt es Sprachen, die zu keiner der drei Familien gehören: z. B. <b>Ungarisch, Finnisch, Estnisch</b> (finno-ugrisch), <b>Griechisch</b>, <b>Litauisch/Lettisch</b> und <b>Baskisch</b> (mit keiner anderen Sprache verwandt).</p>
+ </div>
+ <div class="box"><h3>Religionen</h3>
+  <ul>
+   <li>Europa ist vom <b>Christentum</b> geprägt, mit drei großen <b>Konfessionen</b>: <b>katholisch</b> (Süden, Westen, Mitte, z. B. Italien, Polen, Österreich), <b>evangelisch</b> (Norden, z. B. Skandinavien, Teile Deutschlands), <b>orthodox</b> (Osten, Südosten, z. B. Griechenland, Russland, Rumänien).</li>
+   <li><b>Islam:</b> z. B. in Bosnien und Herzegowina, Albanien, Kosovo, Türkei und bei Zuwanderern in ganz Europa.</li>
+   <li><b>Judentum:</b> kleine Gemeinden in vielen Ländern.</li>
+   <li>Immer mehr Menschen sind <b>konfessionslos</b>, besonders in Tschechien, Ostdeutschland und den Niederlanden.</li>
+  </ul>
+ </div>
+ <div class="box merk"><h3>Merk dir: die Begriffe</h3>
+  <ul>
+   <li><b>Konfession</b> = Glaubensrichtung innerhalb einer Religion (z. B. katholisch, evangelisch, orthodox im Christentum).</li>
+   <li><b>konfessionslos</b> = gehört keiner Religionsgemeinschaft an.</li>
+   <li><b>Amtssprache</b> = Sprache, die ein Staat offiziell verwendet: in Gesetzen, Behörden, Schulen. Österreich: Deutsch, dazu regional Kroatisch und Ungarisch (Burgenland) und Slowenisch (Kärnten). Die EU hat <b>24 Amtssprachen</b>.</li>
+   <li><b>Sprachinsel</b> = kleines Gebiet, in dem eine andere Sprache gesprochen wird als rundherum, z. B. deutschsprachige Dörfer in Norditalien.</li>
+  </ul>
+ </div>
+ <div class="bg"><h3>Hintergrund: Warum so viele Sprachen?</h3>
+  <p>Vor rund 2.000 Jahren beherrschten die <b>Römer</b> den Süden und Westen Europas und sprachen <b>Latein</b>. Daraus wurden mit der Zeit Italienisch, Französisch, Spanisch, Portugiesisch und Rumänisch, darum heißen sie „romanisch“ (von Rom). Im Norden lebten <b>germanische</b> Stämme, im Osten <b>slawische</b> Völker. Wo sie sich niederließen, blieben ihre Sprachen.</p>
+  <p>Auch die Religion hat eine Geschichte: 1054 trennte sich die Kirche in eine <b>West-Kirche</b> (katholisch, Rom) und eine <b>Ost-Kirche</b> (orthodox, Konstantinopel). Um 1517 entstand durch <b>Martin Luther</b> die evangelische Kirche, vor allem im Norden.</p>
+  <div class="story"><b>Österreich ist selbst bunt:</b> Im Burgenland gibt es Dörfer, wo man Kroatisch spricht, in Kärnten Slowenisch. Diese <b>Volksgruppen</b> haben ein Recht auf zweisprachige Ortstafeln und Schulen.</div>
+ </div>
+ <p class="ex">Die Buchseiten 34/35 waren nicht dabei. Vergleiche mit dem Buch.</p>
+ <div class="quiz" data-topic="kultur"><h3>Teste dich</h3></div>
+</div></section>
+
+<!-- 5 EU -->
+<section id="eu"><div class="in">
+ <h2>5 · Die Entstehung der EU</h2>
+ <p class="lead"><b>Warum?</b> „Nie wieder Krieg!“ Nach dem Zweiten Weltkrieg (Millionen Tote, zerstörte Städte) wollten die Politiker Frieden sichern: Länder, die wirtschaftlich eng zusammenarbeiten, führen keine Kriege gegeneinander.</p>
+ <div class="box merk"><h3>Merk dir: Das muss sitzen (laut Frau Prof. Stoiber)</h3>
+  <ul>
+   <li><b>Gründung:</b> durch die <b>Römischen Verträge 1957</b> (EWG). Die erste Gemeinschaft war schon 1951 die EGKS.</li>
+   <li><b>Gründungsstaaten (6):</b> Deutschland, Frankreich, Italien, Belgien, Niederlande, Luxemburg. Eselsbrücke: <b>„Die Franzosen Italiener Bringen Neue Leckereien“</b>.</li>
+   <li><b>Österreich:</b> ist <b>1995</b> beigetreten (gemeinsam mit Schweden und Finnland).</li>
+   <li><b>Die meisten Länder</b> kamen <b>2004</b> dazu: 10 Länder auf einmal, die größte Erweiterung.</li>
+   <li><b>Ausgetreten:</b> das <b>Vereinigte Königreich</b> (Großbritannien), am 31. Jänner 2020, der <b>Brexit</b>. Seitdem hat die EU <b>27</b> Mitglieder.</li>
+  </ul>
+  <p style="margin:6px 0 0">Die einzelnen Jahreszahlen der anderen Länder musst du laut Lehrerin <b>nicht</b> wissen.</p>
+ </div>
+ <h3>Zeitleiste</h3>
+ <ol class="tl">
+  <li><b>1950</b> Schuman-Erklärung (9. Mai → heute <b>Europatag</b>)</li>
+  <li><b>1951</b> <b>EGKS</b> gegründet: gemeinsame Behörde für Kohle und Stahl</li>
+  <li><b>1957</b> <b>Römische Verträge</b>: <b>EWG</b> und Euratom → Gründungsstaaten der heutigen EU</li>
+  <li><b>1967</b> EGKS, EWG und Euratom werden zur <b>EG</b></li>
+  <li><b>1973</b> Dänemark, Irland, Vereinigtes Königreich</li>
+  <li><b>1981 / 1986</b> Griechenland / Spanien und Portugal</li>
+  <li><b>1992</b> <b>Vertrag von Maastricht</b>: aus der EG wird die <b>EU</b>, Grundlage für die Währungsunion</li>
+  <li><b>1995</b> <b>Österreich</b>, Schweden, Finnland</li>
+  <li><b>2002</b> Der <b>Euro</b> kommt als Bargeld</li>
+  <li><b>2004</b> größte Erweiterung: 10 Länder (z. B. Polen, Tschechien, Ungarn, Slowenien)</li>
+  <li><b>2007 / 2013</b> Bulgarien und Rumänien / Kroatien (28. Mitglied)</li>
+  <li><b>2020</b> <b>Brexit</b>: Das Vereinigte Königreich tritt aus → 27 Mitglieder</li>
+ </ol>
+ <div class="box"><h3>Abkürzungen</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Kürzel</th><th>Ausgeschrieben</th><th>Was?</th></tr></thead><tbody>
+   <tr><td>EGKS</td><td>Europäische Gemeinschaft für Kohle und Stahl</td><td>1951, die erste Gemeinschaft</td></tr>
+   <tr><td>EWG</td><td>Europäische Wirtschaftsgemeinschaft</td><td>1957, Römische Verträge</td></tr>
+   <tr><td>Euratom</td><td>Europäische Atomgemeinschaft</td><td>1957, Nutzung der Kernenergie</td></tr>
+   <tr><td>EG</td><td>Europäische Gemeinschaften</td><td>1967, Zusammenschluss der drei</td></tr>
+   <tr><td>EU</td><td>Europäische Union</td><td>seit Maastricht (1992/93)</td></tr>
+  </tbody></table></div>
+  <p style="margin:6px 0 0"><b>Währungsunion</b> = Staaten mit einer gemeinsamen Währung: der <b>Euro</b>. Nicht alle EU-Länder haben ihn (z. B. Polen, Tschechien, Ungarn, Schweden, Dänemark noch nicht).</p>
+ </div>
+ <div class="bg"><h3>Hintergrund: Warum gerade Kohle und Stahl?</h3>
+  <p>Kohle und Stahl brauchte man damals, um <b>Waffen und Panzer</b> zu bauen. Deutschland und Frankreich hatten sich in 75 Jahren dreimal bekriegt. Der französische Außenminister <b>Robert Schuman</b> hatte eine schlaue Idee: Wenn beide Länder ihre Kohle und ihren Stahl gemeinsam verwalten, kann keiner heimlich aufrüsten. Aus Feinden wurden Partner.</p>
+  <p>Weil das so gut klappte und die Wirtschaft wuchs (keine Zölle mehr), wollten immer mehr Länder mitmachen. Österreich durfte lange nicht, weil es nach 1955 <b>neutral</b> sein musste. Erst 1994 stimmten in einer Volksabstimmung zwei Drittel der Österreicherinnen und Österreicher für den Beitritt.</p>
+  <div class="story"><b>Die Europaflagge:</b> Die <b>12 Sterne</b> stehen nicht für 12 Länder, sondern für <b>Einheit, Vollkommenheit und Harmonie</b>. Darum bleiben es immer 12, egal wie viele Mitglieder es gibt.</div>
+ </div>
+ <div class="box"><h3>Karikatur (Abb. 40.2): „Das Vereinigte Königreich verlässt die EU“</h3>
+  <p style="margin:0"><b>Beschreiben:</b> Ein Heißluftballon in den EU-Farben (blau mit gelben Sternen), im Korb „EU“ sitzen viele Menschen. Ein Mann im Anzug springt mit einem Regenschirm aus dem Korb und ruft „Freiheit!!!“.</p>
+  <p style="margin:8px 0 0"><b>Deuten:</b> Der Mann steht für das <b>Vereinigte Königreich</b> (der Regenschirm ist typisch britisch). Er glaubt, draußen frei zu sein. Aber mit einem Regenschirm kann man nicht fliegen, er wird <b>abstürzen</b>.</p>
+  <p style="margin:8px 0 0"><b>Aussage:</b> Der Zeichner meint: Der <b>Brexit</b> bringt nicht die erhoffte Freiheit, sondern schadet dem Land selbst. Das ist auch passiert: wirtschaftliche Nachteile, mehr Bürokratie im Handel, höhere Preise.</p>
+ </div>
+ <div class="his"><div class="q">Arbeitsseite 3.1.A: Karten einfärben</div><div class="a">(Erweiterungen 1951 bis 2020 rot und gelb ausgemalt)</div><div class="good">✔ Sehr ordentlich! Die Gründungsstaaten 1951, die Erweiterungen 1973, 1981/86 und 1995 (mit Österreich) stimmen. Bei „ab 2020“ ist das Vereinigte Königreich richtig nicht mehr eingefärbt.</div></div>
+ <div class="links"><h3>🔗 Zum Nachschauen</h3><ul><li><a href="https://www.oesterreich.gv.at/themen/eu_und_international/recht_in_der_eu/die-eu/Seite.2393003.html" target="_blank" rel="noopener">oesterreich.gv.at: Die 27 Mitgliedstaaten mit Beitrittsjahr</a> <small>offizielle Seite</small></li><li><a href="https://de.wikipedia.org/wiki/Römische_Verträge" target="_blank" rel="noopener">Wikipedia: Römische Verträge</a> <small>Lexikon</small></li><li><a href="https://de.wikipedia.org/wiki/Brexit" target="_blank" rel="noopener">Wikipedia: Brexit</a> <small>Lexikon</small></li></ul></div>
+ <div class="quiz" data-topic="eu"><h3>Teste dich</h3></div>
+</div></section>
+
+<!-- 6 WERTE -->
+<section id="werte"><div class="in">
+ <h2>6 · Die Werte und Ziele der EU</h2>
+ <p class="lead">Die EU will <b>Frieden, Wohlstand und Gerechtigkeit</b> in Europa sichern. Ihre Werte stehen in der <b>Charta der Grundrechte</b>. Für den Test: Wert nennen <b>und ein Beispiel</b> dazu!</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Wert</th><th>Was heißt das?</th><th>Beispiel aus deinem Leben</th></tr></thead><tbody>
+  <tr><td>1. Würde des Menschen</td><td>unantastbar; Recht auf Leben, Verbot von Folter und Sklaverei</td><td>Niemand darf gequält oder wie eine Sache behandelt werden.</td></tr>
+  <tr><td>2. Freiheiten</td><td>Meinungsfreiheit, Privatleben, Kunst und Wissenschaft, Bildung, Asyl</td><td>Du darfst deine Meinung sagen und in die Schule gehen. Reisefreiheit: ohne Visum in andere EU-Länder reisen, dort studieren oder arbeiten.</td></tr>
+  <tr><td>3. Gleichheit</td><td>alle Menschen sind gleich; keine Diskriminierung wegen Geschlecht, Herkunft, Religion, Behinderung, Alter oder sexueller Orientierung</td><td>Niemand darf im Beruf wegen Religion oder Geschlecht benachteiligt werden.</td></tr>
+  <tr><td>4. Solidarität</td><td>soziale Sicherheit, Schutz der Arbeitnehmer, Umweltschutz, Gesundheitsversorgung</td><td>Sicherer Konsum: strenge Regeln für Lebensmittel und Produkte. Länder helfen einander nach Katastrophen.</td></tr>
+  <tr><td>5. Bürgerrechte</td><td>Wahlrecht, Mitbestimmung</td><td>Ab 16 darfst du in Österreich bei der EU-Wahl wählen.</td></tr>
+  <tr><td>6. Rechte der Justiz</td><td>faire Gerichtsverfahren, Schutz persönlicher Daten</td><td>Datenschutz: Die EU schützt deine Daten in Apps, sozialen Medien und beim Online-Shopping.</td></tr>
+ </tbody></table></div>
+ <p class="ex">Eselsbrücke für die 6 Bereiche: <b>„Wir Feiern Gerne Super Bunte Jubiläen“</b> = Würde, Freiheiten, Gleichheit, Solidarität, Bürgerrechte, Justiz.</p>
+ <div class="box"><h3>Gehen Werte verloren?</h3>
+  <ul>
+   <li>In manchen Ländern (z. B. <b>Ungarn</b>, <b>Polen</b>) gab es Eingriffe in die Unabhängigkeit von Gerichten, Medien und Wissenschaft. Viele sehen das als Gefahr für Demokratie, Rechtsstaat und Freiheit.</li>
+   <li>Manche Parteien stellen die Zusammenarbeit in Frage: strengere Grenzkontrollen, weniger EU, mehr „nationale Identität“. Das widerspricht den Werten <b>Solidarität, Zusammenarbeit und Offenheit</b>.</li>
+   <li><b>Migration:</b> Streit darüber, wie Geflüchtete in Europa verteilt werden. Wie stark werden Solidarität und Menschenrechte wirklich gelebt?</li>
+  </ul>
+ </div>
+ <div class="box"><h3>Karikatur (Abb. 42.1): Werte im Müll</h3>
+  <p style="margin:0"><b>Beschreiben:</b> Ein armer Mann, barfuß und mit einem Bündel, wühlt in einem grünen Müllcontainer mit der EU-Flagge. Er zieht Schilder mit „Werte“ und „Humanität“ heraus. Er denkt: „Was die Leute so alles wegwerfen …“</p>
+  <p style="margin:8px 0 0"><b>Deuten:</b> Der Container mit EU-Flagge steht für die EU. Die Werte, auf die die EU so stolz ist, wurden <b>weggeworfen</b>. Ausgerechnet ein armer Mensch (vielleicht ein Geflüchteter) findet sie.</p>
+  <p style="margin:8px 0 0"><b>Aussage:</b> Der Zeichner kritisiert, dass die EU ihre eigenen Werte (Menschlichkeit, Solidarität) nicht mehr ernst nimmt, besonders im Umgang mit armen Menschen und Geflüchteten.</p>
+ </div>
+ <div class="box merk"><h3>Merk dir: Karikatur in 3 Schritten</h3>
+  <ul><li><b>1. Beschreiben:</b> Wer/was ist zu sehen? Was steht in Sprechblasen und Überschrift?</li><li><b>2. Deuten:</b> Wofür stehen Personen und Gegenstände (Symbole wie Flagge, Regenschirm)?</li><li><b>3. Aussage:</b> „Der Zeichner kritisiert, dass …“</li></ul>
+ </div>
+ <div class="bg"><h3>Hintergrund: Warum hat die EU Werte aufgeschrieben?</h3>
+  <p>Am Anfang ging es vor allem um Wirtschaft (Kohle, Stahl, Handel). Doch die Menschen merkten: Eine Gemeinschaft braucht auch <b>gemeinsame Regeln, wie man miteinander umgeht</b>. Die Erfahrungen aus dem Zweiten Weltkrieg (Verfolgung, Folter, Diktatur) sollten sich nie wiederholen. Darum wurde im Jahr 2000 die <b>Charta der Grundrechte</b> beschlossen.</p>
+  <div class="story"><b>Wer in die EU will, muss die Werte einhalten:</b> Demokratie, Rechtsstaat und Menschenrechte sind Bedingung für den Beitritt. Darum dauert es bei Ländern wie Serbien oder der Türkei so lange.</div>
+ </div>
+ <p class="ex">Buchseite 43 war nicht dabei. Vergleiche mit dem Buch, ob dort noch etwas Wichtiges steht.</p>
+ <div class="quiz" data-topic="werte"><h3>Teste dich</h3></div>
+</div></section>
+
+<!-- BEGRIFFE -->
+<section id="begriffe"><div class="in">
+ <h2>Begriffe erklären</h2>
+ <p class="lead">Das sind alle Begriffe aus dem Teststoff. Lies den Begriff, erkläre ihn laut in einem Satz, dann tippe auf die Karte und vergleiche.</p>
+ <div class="cards" id="cards"></div>
+ <div class="score" id="cardScore"></div>
+</div></section>
+
+<!-- RICHTIG/FALSCH -->
+<section id="richtigfalsch"><div class="in">
+ <h2>Richtig oder falsch? (mit Ausbessern)</h2>
+ <p class="lead">So kommt es im Test: Entscheide, und wenn es falsch ist, <b>bessere den Satz aus</b>. Sag die Verbesserung zuerst selbst, dann vergleiche.</p>
+ <div id="rf"></div>
+ <div class="score" id="rfScore"></div>
+</div></section>
+
+<!-- PROBETEST -->
+<section id="probetest"><div class="in">
+ <h2>Probetest: alles gemischt</h2>
+ <p class="lead">15 zufällige Fragen aus allen Kapiteln. So oft machen, bis du mindestens 13 von 15 hast.</p>
+ <button class="btn" id="newTest" type="button">Neuen Probetest starten</button>
+ <div class="quiz" id="mixed" style="border-style:solid"><h3>Probetest</h3></div>
+</div></section>
+
+<footer>Teil des Lerncoach. Erstellt aus Elsas Mindmap, ihren Notizen, dem Teststoff und den Buchseiten 40–42. Viel Erfolg beim Test! 🍀</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+function quiz(box,list,label){
+ let done=0,right=0;
+ const sc=document.createElement("div");sc.className="score";
+ list.forEach((x,i)=>{
+  const d=document.createElement("div");d.className="qq";
+  d.innerHTML=`<p>${i+1}. ${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${o}</button>`).join("")}</div>`;
+  d.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+   if(d.dataset.done)return;d.dataset.done=1;done++;
+   const j=+b.dataset.j,ok=j===x.a;if(ok)right++;
+   b.classList.add(ok?"r":"w");d.querySelectorAll("button")[x.a].classList.add("r");
+   const e=document.createElement("p");e.className="ex";e.textContent=(ok?"✔ Richtig! ":"✘ Leider falsch. ")+x.e;d.appendChild(e);
+   if(done===list.length&&box.id==="mixed"){try{const k="lc-best-elsa-geografie-europa-2026-12",b=+(localStorage.getItem(k)||0);if(right>=b)localStorage.setItem(k,String(right));localStorage.setItem(k+"-von",String(list.length))}catch(e){}}
+   sc.textContent=done===list.length?`Fertig: ${right} von ${list.length} richtig${right===list.length?" – super! 🎉":right>=list.length*0.8?" – sehr gut!":" – lies das Kapitel noch einmal durch."}`:`${right} von ${done} richtig`;
+  }));
+  box.appendChild(d)});
+ box.appendChild(sc)}
+const Q=[
+{t:"abgrenzung",q:"Wie heißt die Landmasse aus Europa und Asien zusammen?",o:["Eurasien","Euroasia","Pangäa","Ozeanien"],a:0,e:"Europa ist der westliche Teil der Landmasse Eurasien."},
+{t:"abgrenzung",q:"Welches Gebirge bildet die Ostgrenze Europas?",o:["Alpen","Pyrenäen","Ural","Karpaten"],a:2,e:"Uralgebirge, Uralfluss, Kaspisches Meer (und Kaukasus)."},
+{t:"abgrenzung",q:"Welches Meer liegt an der Südgrenze Europas?",o:["Nordsee","Mittelmeer","Ostsee","Rotes Meer"],a:1,e:"Im Süden trennt das Mittelmeer Europa von Afrika."},
+{t:"abgrenzung",q:"Welche Länder liegen auf zwei Kontinenten (Europa und Asien)?",o:["Russland und Türkei","Spanien und Italien","Norwegen und Schweden","Polen und Ungarn"],a:0,e:"Die Grenze verläuft durch Russland (Ural) und die Türkei (Bosporus)."},
+{t:"abgrenzung",q:"Zypern liegt geografisch in Asien. Ist es in der EU?",o:["Ja","Nein"],a:0,e:"Geografisches Europa und EU sind nicht dasselbe."},
+{t:"abgrenzung",q:"Warum ist die Grenze im Osten „von Menschen gemacht“?",o:["Weil dort kein Meer Europa und Asien trennt","Weil dort ein Ozean ist","Weil die EU sie gebaut hat","Weil dort eine Mauer steht"],a:0,e:"Man hat sich auf Ural, Kaspisches Meer und Kaukasus geeinigt."},
+{t:"klima",q:"Was ist typisch für ozeanisch geprägtes Klima?",o:["Milde Winter, kühle Sommer, viel Regen","Sehr kalte Winter, heiße Sommer","Kein Regen","Polarnacht"],a:0,e:"Das Meer gleicht aus → geringe Temperaturamplitude."},
+{t:"klima",q:"Wo ist die Temperaturamplitude am größten?",o:["Im ozeanischen Klima (Westen)","Im kontinentalen Klima (Osten)","Direkt am Meer","Auf Island"],a:1,e:"Weit weg vom Meer fehlt der Ausgleich: heiße Sommer, eiskalte Winter."},
+{t:"klima",q:"Wann regnet es im Mittelmeerklima am meisten?",o:["Im Sommer","Im Winter","Gleich viel","Nie"],a:1,e:"Heiße, trockene Sommer, milde Winter mit Regen."},
+{t:"klima",q:"Was ist der Polartag?",o:["Die Sonne geht im Sommer nicht unter","Die Sonne geht im Winter nicht auf","Der kälteste Tag","Ein Feiertag in Norwegen"],a:0,e:"Nördlich des Polarkreises (66,5° N). Polarnacht = Sonne geht nicht auf."},
+{t:"klima",q:"Was bedeutet „arid“?",o:["feucht","trocken","kalt","windig"],a:1,e:"Arid: Es könnte mehr verdunsten, als Niederschlag fällt. Humid = feucht."},
+{t:"klima",q:"Was bringt die Westwindzone nach Europa?",o:["Trockene Wüstenluft","Feuchte, milde Luft vom Atlantik","Eiskalte Polarluft","Sand aus der Sahara"],a:1,e:"Darum regnet es im Westen mehr als im Osten."},
+{t:"klima",q:"Welches Klima hat Österreich?",o:["Mittelmeerklima","Polares Klima","Mitteleuropäisches Übergangsklima","Tropisches Klima"],a:2,e:"Zwischen ozeanisch (Westen) und kontinental (Osten)."},
+{t:"klima",q:"Welche Pflanzen wachsen typisch im Mittelmeerraum?",o:["Oliven und Zitrusfrüchte","Fichten und Moose","Bananen und Kakao","Kartoffeln und Roggen"],a:0,e:"Sie vertragen die trockenen, heißen Sommer."},
+{t:"klima",q:"Welche Folge des Klimawandels gibt es in Europa?",o:["Mehr Extremwetter wie Hitzewellen und Starkregen","Es wird überall kälter","Es gibt keinen Regen mehr","Die Polarnacht verschwindet"],a:0,e:"Europa ist besonders stark betroffen: Temperaturanstieg, Extremwetter, Gletscherschmelze."},
+{t:"klima",q:"Was „heizt“ Westeuropa wie eine Warmwasserheizung?",o:["Der Golfstrom","Die Alpen","Das Mittelmeer","Die Ostsee"],a:0,e:"Warme Meeresströmung vom Golf von Mexiko bis Norwegen."},
+{t:"diagramm",q:"Was zeigt die rote Linie im Klimadiagramm?",o:["Den Niederschlag","Die Temperatur","Die Sonnenstunden","Den Wind"],a:1,e:"Rot = Temperatur in °C, blaue Balken = Niederschlag in mm."},
+{t:"diagramm",q:"Wie berechnet man die Temperaturamplitude?",o:["Wärmster Monat minus kältester Monat","Alle Temperaturen zusammenzählen","Niederschlag durch 12","Wärmster plus kältester Monat"],a:0,e:"Athen: 28 °C − 10 °C = 18 °C."},
+{t:"diagramm",q:"Wenn die Niederschlagsbalken unter der Temperaturlinie liegen, ist der Monat …",o:["humid","arid"],a:1,e:"Dann ist es trocken (arid)."},
+{t:"diagramm",q:"Ein Ort hat heiße, trockene Sommer und Regen im Winter. Welches Klima?",o:["Mittelmeerklima","Kontinentales Klima","Polares Klima","Ozeanisches Klima"],a:0,e:"Typisch für die Subtropen, z. B. Athen."},
+{t:"diagramm",q:"Was misst man in Millimetern (mm)?",o:["Temperatur","Niederschlag","Höhe des Ortes","Windstärke"],a:1,e:"1 mm Niederschlag = 1 Liter Wasser pro m²."},
+{t:"kultur",q:"Zu welcher Sprachfamilie gehört Italienisch?",o:["germanisch","romanisch","slawisch","finno-ugrisch"],a:1,e:"Romanisch = vom Latein der Römer abstammend."},
+{t:"kultur",q:"Welche Sprache ist slawisch?",o:["Polnisch","Schwedisch","Ungarisch","Portugiesisch"],a:0,e:"Slawisch: Polnisch, Tschechisch, Russisch, Slowenisch, Kroatisch …"},
+{t:"kultur",q:"Welche Sprache gehört zu keiner der drei großen Sprachfamilien?",o:["Deutsch","Spanisch","Ungarisch","Russisch"],a:2,e:"Ungarisch ist finno-ugrisch, verwandt mit Finnisch und Estnisch."},
+{t:"kultur",q:"Was ist eine Konfession?",o:["Eine Glaubensrichtung innerhalb einer Religion","Eine Sprache","Ein Feiertag","Eine Amtssprache"],a:0,e:"Z. B. katholisch, evangelisch, orthodox im Christentum."},
+{t:"kultur",q:"Welche Konfession ist im Osten und Südosten Europas verbreitet?",o:["evangelisch","orthodox","katholisch","konfessionslos"],a:1,e:"Z. B. Griechenland, Russland, Rumänien, Serbien."},
+{t:"kultur",q:"Was ist eine Sprachinsel?",o:["Ein Gebiet, in dem eine andere Sprache gesprochen wird als rundherum","Eine Insel im Meer","Eine Sprachschule","Ein Land mit nur einer Sprache"],a:0,e:"Z. B. deutschsprachige Dörfer in Norditalien."},
+{t:"kultur",q:"Wie viele Amtssprachen hat die EU?",o:["1","12","24","27"],a:2,e:"24 Amtssprachen, alle Gesetze werden übersetzt."},
+{t:"kultur",q:"Was bedeutet „konfessionslos“?",o:["Keiner Religionsgemeinschaft angehörig","Katholisch","Ohne Staatsbürgerschaft","Ohne Sprache"],a:0,e:"Besonders viele Konfessionslose gibt es z. B. in Tschechien."},
+{t:"eu",q:"Warum wurde die europäische Gemeinschaft gegründet?",o:["Um nach dem Zweiten Weltkrieg Frieden zu sichern","Um eine Fußball-Liga zu gründen","Um gegen Amerika Krieg zu führen","Wegen des Klimawandels"],a:0,e:"„Nie wieder Krieg!“ Wer eng zusammenarbeitet, führt keine Kriege."},
+{t:"eu",q:"Mit welchen Verträgen wurde 1957 die EWG gegründet?",o:["Römische Verträge","Vertrag von Maastricht","Wiener Verträge","Pariser Frieden"],a:0,e:"Die 6 Gründungsstaaten unterschrieben in Rom."},
+{t:"eu",q:"Wann ist Österreich der EU beigetreten?",o:["1957","1973","1995","2004"],a:2,e:"1995 mit Schweden und Finnland."},
+{t:"eu",q:"Wann sind die meisten Länder auf einmal beigetreten?",o:["1973","1995","2004","2013"],a:2,e:"2004: 10 Länder, die größte Erweiterung."},
+{t:"eu",q:"Welches Land ist aus der EU ausgetreten?",o:["Schweiz","Norwegen","Vereinigtes Königreich","Griechenland"],a:2,e:"Brexit, am 31. Jänner 2020. Seitdem 27 Mitglieder."},
+{t:"eu",q:"Welches Land ist KEIN Gründungsstaat?",o:["Frankreich","Belgien","Österreich","Luxemburg"],a:2,e:"Gründer: Deutschland, Frankreich, Italien, Belgien, Niederlande, Luxemburg."},
+{t:"eu",q:"Wofür steht EGKS?",o:["Europäische Gemeinschaft für Kohle und Stahl","Europäische Gesellschaft für Kunst und Sport","Erste Gemeinsame Kriegs-Stelle","Europäisches Gericht"],a:0,e:"1951, die erste Gemeinschaft."},
+{t:"eu",q:"Wofür stehen die 12 Sterne auf der Europaflagge?",o:["Für 12 Länder","Für Einheit, Vollkommenheit und Harmonie","Für 12 Monate","Für 12 Gründer"],a:1,e:"Es bleiben immer 12, egal wie viele Mitglieder."},
+{t:"eu",q:"Was ist eine Währungsunion?",o:["Staaten mit gemeinsamer Währung (Euro)","Eine Bank","Ein Sparbuch","Eine Zollgrenze"],a:0,e:"Nicht alle EU-Länder haben den Euro."},
+{t:"eu",q:"Was zeigt die Karikatur mit dem Heißluftballon und dem Mann mit Regenschirm?",o:["Der Brexit bringt nicht die erhoffte Freiheit, sondern schadet","Die EU fliegt in den Urlaub","Großbritannien ist stärker als die EU","Das Wetter in London"],a:0,e:"Mit einem Regenschirm kann man nicht fliegen: Absturz."},
+{t:"werte",q:"Wo sind die Werte der EU festgeschrieben?",o:["In der Charta der Grundrechte","Im Vertrag von Rom","In der Bibel","In der Europaflagge"],a:0,e:"Sechs Bereiche: Würde, Freiheiten, Gleichheit, Solidarität, Bürgerrechte, Justiz."},
+{t:"werte",q:"Welches Beispiel passt zum Wert „Gleichheit“?",o:["Niemand darf wegen Religion oder Geschlecht benachteiligt werden","Ohne Visum reisen","Datenschutz in Apps","Wählen ab 16"],a:0,e:"Gleichheit = keine Diskriminierung."},
+{t:"werte",q:"Welches Beispiel passt zu „Freiheiten“?",o:["Reisefreiheit: in anderen EU-Ländern studieren und arbeiten","Strenge Lebensmittelregeln","Faire Gerichtsverfahren","Verbot der Folter"],a:0,e:"Dazu gehören auch Meinungsfreiheit und das Recht auf Bildung."},
+{t:"werte",q:"Was gehört zu „Solidarität“?",o:["Soziale Sicherheit, Gesundheitsversorgung, Umweltschutz","Wahlrecht","Meinungsfreiheit","Datenschutz"],a:0,e:"Füreinander einstehen, z. B. Hilfe nach Katastrophen."},
+{t:"werte",q:"Was gehört zu den „Rechten der Justiz“?",o:["Faires Verfahren und Schutz persönlicher Daten","Reisefreiheit","Recht auf Asyl","Umweltschutz"],a:0,e:"Datenschutz z. B. bei sozialen Medien."},
+{t:"werte",q:"Was kritisiert die Karikatur mit dem Müllcontainer?",o:["Die EU wirft ihre eigenen Werte wie Humanität weg","Die EU trennt Müll schlecht","Arme Menschen sind unordentlich","Es gibt zu viele Container"],a:0,e:"Besonders im Umgang mit Geflüchteten und Armen."},
+{t:"werte",q:"In welchen Ländern sehen viele die Unabhängigkeit der Justiz in Gefahr (laut Buch)?",o:["Ungarn und Polen","Österreich und Schweiz","Norwegen und Island","Spanien und Portugal"],a:0,e:"Eingriffe in Justiz, Medien und Wissenschaft."}
+];
+const B=[
+["Eurasien","Die zusammenhängende Landmasse aus Europa und Asien. Europa ist ihr westlicher Teil.","Kap. 1"],
+["arid","trocken: Es könnte mehr Wasser verdunsten, als Niederschlag fällt (z. B. Sommer am Mittelmeer).","Kap. 2"],
+["humid","feucht: Es fällt mehr Niederschlag, als verdunsten kann (z. B. Österreich, Westeuropa).","Kap. 2"],
+["Westwindzone","Gürtel zwischen etwa 40° und 60° Breite, in dem meist Westwind weht. Bringt feuchte, milde Luft vom Atlantik nach Europa.","Kap. 2"],
+["Polartag","Nördlich des Polarkreises geht die Sonne im Sommer mindestens einen Tag lang nicht unter (am Nordpol ein halbes Jahr).","Kap. 2"],
+["Polarnacht","Nördlich des Polarkreises geht die Sonne im Winter mindestens einen Tag lang nicht auf.","Kap. 2"],
+["Konfession","Glaubensrichtung innerhalb einer Religion, z. B. katholisch, evangelisch, orthodox.","Kap. 4"],
+["konfessionslos","Gehört keiner Religionsgemeinschaft an.","Kap. 4"],
+["Sprachinsel","Kleines Gebiet, in dem eine andere Sprache gesprochen wird als rundherum (z. B. deutschsprachige Dörfer in Norditalien).","Kap. 4"],
+["Amtssprache","Offizielle Sprache eines Staates für Gesetze, Behörden und Schulen. Österreich: Deutsch (regional auch Kroatisch, Slowenisch, Ungarisch). EU: 24.","Kap. 4"],
+["EGKS","Europäische Gemeinschaft für Kohle und Stahl, 1951 gegründet von 6 Staaten. Der Anfang der EU.","Kap. 5"],
+["EG","Europäische Gemeinschaften: 1967 Zusammenschluss von EGKS, EWG und Euratom.","Kap. 5"],
+["EU","Europäische Union: seit dem Vertrag von Maastricht (1992/93). Heute 27 Mitgliedstaaten.","Kap. 5"],
+["Währungsunion","Zusammenschluss von Staaten mit einer gemeinsamen Währung, in der EU der Euro.","Kap. 5"],
+["Menschenrechte","Rechte, die jeder Mensch hat, einfach weil er ein Mensch ist: z. B. Recht auf Leben, Freiheit, Würde, Verbot der Folter.","Kap. 6"],
+["Solidarität","Füreinander einstehen und einander helfen, z. B. soziale Sicherheit, Hilfe für Schwächere und bei Katastrophen.","Kap. 6"]
+];
+const RF=[
+["Die Ostgrenze Europas bildet das Uralgebirge.",true,""],
+["Im ozeanischen Klima ist die Temperaturamplitude hoch.",false,"Im ozeanischen Klima ist die Temperaturamplitude gering (im kontinentalen ist sie hoch)."],
+["Im Mittelmeerklima fällt der meiste Niederschlag im Sommer.",false,"Im Mittelmeerklima fällt der meiste Niederschlag im Winter, die Sommer sind trocken."],
+["Während der Polarnacht geht die Sonne nicht unter.",false,"Während der Polarnacht geht die Sonne nicht auf (beim Polartag geht sie nicht unter)."],
+["Humid bedeutet feucht.",true,""],
+["Die Westwinde bringen trockene Luft aus Asien nach Europa.",false,"Die Westwinde bringen feuchte Luft vom Atlantik nach Europa."],
+["Italienisch, Französisch und Spanisch sind romanische Sprachen.",true,""],
+["Ungarisch ist eine slawische Sprache.",false,"Ungarisch ist eine finno-ugrische Sprache (verwandt mit Finnisch und Estnisch)."],
+["Die EU wurde 1957 durch die Römischen Verträge gegründet.",true,""],
+["Österreich ist 2004 der EU beigetreten.",false,"Österreich ist 1995 der EU beigetreten (2004 kamen die meisten Länder dazu)."],
+["Spanien gehört zu den Gründungsstaaten der EU.",false,"Die Gründungsstaaten sind Deutschland, Frankreich, Italien, Belgien, Niederlande und Luxemburg. Spanien kam 1986."],
+["Das Vereinigte Königreich ist 2020 aus der EU ausgetreten.",true,""],
+["Die 12 Sterne der Europaflagge stehen für 12 Mitgliedsländer.",false,"Die 12 Sterne stehen für Einheit, Vollkommenheit und Harmonie."],
+["Die Werte der EU stehen in der Charta der Grundrechte.",true,""],
+["Datenschutz gehört zum Wert „Gleichheit“.",false,"Datenschutz gehört zu den Rechten der Justiz."]
+];
+/* Klimadiagramme (gerundete Beispielwerte) */
+const KD=[
+["Brest","Frankreich, am Atlantik","ozeanisch geprägt",[7,7,9,10,13,15,17,17,16,13,10,8],[130,100,90,70,70,50,55,60,70,110,120,135]],
+["Wien","Österreich","Mitteleuropäisches Übergangsklima",[1,3,7,12,17,20,22,22,17,12,6,2],[40,40,50,50,65,70,70,65,55,40,50,45]],
+["Moskau","Russland","kontinental geprägt",[-7,-6,-1,6,13,17,19,17,11,5,-1,-5],[50,40,35,40,50,80,85,80,65,65,55,50]],
+["Athen","Griechenland, am Mittelmeer","Subtropen, Mittelmeerklima",[10,11,13,16,21,26,28,28,24,20,15,12],[55,45,45,25,15,5,5,5,10,50,60,70]]
+];
+function kd(n,ort,zone,T,P){const W=320,H=280,l=34,r=34,t=14,b=24,cw=(W-l-r)/12,
+ tmin=-10,tmax=70,y=v=>t+(tmax-v)/(tmax-tmin)*(H-t-b),yp=v=>y(v/2),z=y(0);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Klimadiagramm ${n}">`;
+ for(let v=tmin;v<=tmax;v+=10){s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity="${v===0?.5:.12}"/>${v<=30?`<text x="${l-4}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="#d1342a">${v}°</text>`:""}${v>=0?`<text x="${W-r+4}" y="${y(v)+4}" font-size="10" fill="#2f7fc1">${v*2}</text>`:""}`}
+ P.forEach((p,i)=>{const h=Math.min(p,tmax*2);s+=`<rect x="${l+i*cw+2}" y="${yp(h)}" width="${cw-4}" height="${z-yp(h)}" fill="#2f7fc1" opacity=".75"/>`;if(p<2*T[i])s+=`<rect x="${l+i*cw}" y="${t}" width="${cw}" height="${H-t-b}" fill="#f2a33a" opacity=".13"/>`});
+ s+=`<polyline fill="none" stroke="#d1342a" stroke-width="2.5" points="${T.map((v,i)=>`${l+i*cw+cw/2},${y(v)}`).join(" ")}"/>`;
+ "JFMAMJJASOND".split("").forEach((m,i)=>s+=`<text x="${l+i*cw+cw/2}" y="${H-8}" font-size="10" text-anchor="middle" fill="currentColor">${m}</text>`);
+ s+=`<text x="${l-4}" y="${y(30)-12}" font-size="9" text-anchor="end" fill="#d1342a">°C</text><text x="${W-r+4}" y="${t-3}" font-size="9" fill="#2f7fc1">mm</text></svg>`;
+ const sum=P.reduce((a,b)=>a+b,0),avg=(T.reduce((a,b)=>a+b,0)/12).toFixed(0),amp=Math.max(...T)-Math.min(...T),ar=T.filter((v,i)=>P[i]<2*v).length;
+ return `<figure>${s}<figcaption><b>${n}</b> (${ort}) · ${zone}<br>Ø ${avg} °C · ${sum} mm/Jahr · Amplitude ${amp} °C · ${ar?ar+" aride Monate (orange)":"alle Monate humid"}</figcaption></figure>`}
+$("#kd").innerHTML=KD.map(k=>kd(...k)).join("");
+/* Mindmap-Linien */
+const mm=$("#mm"),svg=mm.querySelector(".mmlines");
+function lines(){if(getComputedStyle(svg).display==="none")return;const R=mm.getBoundingClientRect(),c=mm.querySelector(".mmc").getBoundingClientRect(),cx=c.left+c.width/2-R.left,cy=c.top+c.height/2-R.top;
+ svg.innerHTML=[...mm.querySelectorAll(".mmb")].map(b=>{const r=b.getBoundingClientRect(),bx=Math.max(r.left,Math.min(cx+R.left,r.right))-R.left,by=Math.max(r.top,Math.min(cy+R.top,r.bottom))-R.top,col=b.style.getPropertyValue("--b");
+  return `<path d="M${cx},${cy} Q${(cx+bx)/2},${cy} ${bx},${by}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round" opacity=".8"/>`}).join("")}
+const ro=new ResizeObserver(lines);ro.observe(mm);
+/* Sterne im Kopf */
+$("#stars").innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6,x=150+68*Math.sin(a),y=150-68*Math.cos(a);return `<polygon transform="translate(${x},${y})" points="0,-9 2.6,-2.8 9,-2.8 3.8,1.2 5.6,8 0,4 -5.6,8 -3.8,1.2 -9,-2.8 -2.6,-2.8"/>`}).join("");
+/* Mini-Tests */
+document.querySelectorAll(".quiz[data-topic]").forEach(b=>quiz(b,Q.filter(x=>x.t===b.dataset.topic)));
+function mixed(){const m=$("#mixed");m.innerHTML="<h3>Probetest</h3>";quiz(m,[...Q].sort(()=>Math.random()-.5).slice(0,15))}
+$("#newTest").addEventListener("click",mixed);mixed();
+/* Begriffe-Karten */
+let seen=0;
+$("#cards").innerHTML=B.map(([w,d,k],i)=>`<button class="fc" type="button" data-i="${i}" aria-expanded="false"><b>${w}</b><span>Tippen zum Aufdecken</span><small>${k}</small></button>`).join("");
+$("#cards").addEventListener("click",ev=>{const c=ev.target.closest(".fc");if(!c)return;const i=+c.dataset.i,o=c.classList.toggle("open");c.setAttribute("aria-expanded",o);c.querySelector("span").textContent=o?B[i][1]:"Tippen zum Aufdecken";if(o&&!c.dataset.s){c.dataset.s=1;seen++;$("#cardScore").textContent=`${seen} von ${B.length} Begriffen angeschaut`}});
+/* Richtig/Falsch */
+let rfd=0,rfr=0;
+$("#rf").innerHTML=RF.map(([s],i)=>`<div class="rfq" data-i="${i}"><p>${i+1}. ${s}</p><div class="row"><button type="button" data-v="1">richtig</button><button type="button" data-v="0">falsch</button></div></div>`).join("");
+$("#rf").addEventListener("click",ev=>{const b=ev.target.closest("button[data-v]");if(!b)return;const box=b.closest(".rfq");if(box.dataset.done)return;box.dataset.done=1;const [s,ok,fix]=RF[+box.dataset.i],v=b.dataset.v==="1",good=v===ok;rfd++;if(good)rfr++;
+ b.classList.add(good?"r":"w");const e=document.createElement("p");e.className="ex";e.textContent=(good?"✔ Stimmt! ":"✘ Nicht ganz. ")+(ok?"Der Satz ist richtig.":"Ausgebessert: "+fix);box.appendChild(e);
+ $("#rfScore").textContent=`${rfr} von ${rfd} richtig`+(rfd===RF.length?(rfr===RF.length?" – perfekt! 🎉":" – lies die falschen noch einmal."):"")});
+
+}
+</script>
+</body>
+</html>
