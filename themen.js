@@ -2,13 +2,14 @@
    Neue Lernthemen hier eintragen. Jede Lernseite liegt als eigene Datei im Ordner „themen/“.
    kind: lorenz | elsa · fach: Schlüssel aus „faecher“ · datum: Test/Schularbeit (JJJJ-MM-TT) */
 window.LERNCOACH = {
-  stand: "2026-11-29",
+  stand: "2026-12-02",
   kinder: [
-    { id: "lorenz", name: "Lorenz", farbe: "#0e4a6e", faecher: ["geografie", "mathematik", "englisch", "italienisch", "deutsch"] },
+    { id: "lorenz", name: "Lorenz", farbe: "#0e4a6e", faecher: ["geografie", "physik", "mathematik", "englisch", "italienisch", "deutsch"] },
     { id: "elsa",   name: "Elsa",   farbe: "#9a2f5a", faecher: ["mathematik", "englisch", "franzoesisch", "deutsch", "geografie"] }
   ],
   faecher: {
     geografie:    { name: "Geografie",    kurz: "GW" },
+    physik:       { name: "Physik",       kurz: "Ph" },
     mathematik:   { name: "Mathematik",   kurz: "M"  },
     englisch:     { name: "Englisch",     kurz: "E"  },
     italienisch:  { name: "Italienisch",  kurz: "I"  },
@@ -16,6 +17,32 @@ window.LERNCOACH = {
     deutsch:      { name: "Deutsch",      kurz: "D"  }
   },
   themen: [
+    {
+      id: "lorenz-physik-bewegungen-2026-12",
+      kind: "lorenz",
+      fach: "physik",
+      titel: "Physik-Test: Bewegungen",
+      art: "Test",
+      datum: "2026-12-10",
+      hinweis: "Rechenaufgaben: Gegeben, Gesucht, Formel, Rechnung, Antwort mit Einheit. km/h immer zuerst in m/s umrechnen!",
+      datei: "themen/lorenz-physik-bewegungen-2026-12.html",
+      kurz: "Alle 11 Themen: von der gleichförmigen Bewegung über Fall, Bremsweg und Würfe bis zu Newtons Axiomen. Mit Wurf-Simulator, Bremsweg-Rechner, Rechenaufgaben mit Lösungen, Formelkarte und Probetest.",
+      kapitel: [
+        ["gleichfoermig", "Gleichförmige Bewegung", "v = s/t, Umrechnen km/h ↔ m/s, Bezugssystem"],
+        ["diagramme", "t-s- und t-v-Diagramm", "Steigung = Geschwindigkeit, Fläche = Weg"],
+        ["beschleunigt", "Gleichmäßig beschleunigt", "a = Δv/Δt, v = a·t, s = a·t²/2"],
+        ["fall", "Fallbeschleunigung", "g ≈ 9,81 m/s², freier Fall, Wurf nach oben, Reaktionszeit"],
+        ["bremsweg", "Bremsweg", "s = v²/(2a), quadratisch, Anhalteweg, Rechner"],
+        ["luft", "Luftwiderstand", "ungleichmäßig beschleunigt, Endgeschwindigkeit"],
+        ["vektoren", "Skalare und Vektoren", "Pfeile addieren, Pythagoras, Fluss-Aufgabe"],
+        ["unabhaengig", "Unabhängigkeitsprinzip", "→ und ↓ getrennt rechnen"],
+        ["horizontal", "Waagrechter Wurf", "Fallzeit aus der Höhe, Weite, Aufprall, Simulator"],
+        ["schief", "Schiefer Wurf", "45°, Sport-Winkel, PhET-Simulation"],
+        ["newton", "Newtonsche Axiome und Kräfte", "Trägheit, F = m·a, actio = reactio, Gewichtskraft"],
+        ["spick", "Formelkarte", "alle Formeln zum Auswendiglernen"],
+        ["probetest", "Probetest", "15 gemischte Zufallsfragen"]
+      ]
+    },
     {
       id: "elsa-geografie-europa-2026-12",
       kind: "elsa",
