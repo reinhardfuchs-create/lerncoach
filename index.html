@@ -117,7 +117,7 @@ function render(){
  else if(!f||!D.faecher[f]){cr=`<a href="#">Start</a> › <span>${esc(k.name)}</span>`;h=faecher(k);document.title="Lerncoach · "+k.name}
  else{cr=`<a href="#">Start</a> › <a href="#${k.id}">${esc(k.name)}</a> › <span>${esc(D.faecher[f].name)}</span>`;h=themen(k,f);document.title="Lerncoach · "+k.name+" · "+D.faecher[f].name}
  $("#crumbs").innerHTML=cr;$("#main").innerHTML=h;
- $("#ft").textContent="Stand der Inhalte: "+new Date((D.stand||"")+"T00:00:00").toLocaleDateString("de-AT");
+ $("#ft").innerHTML=`<a href="vokabeln/index.html" style="color:var(--c);font-weight:700">📚 Vokabeltrainer</a>${k&&k.id==="elsa"?` · <a href="franzoesisch/index.html" style="color:var(--c);font-weight:700">🇫🇷 Französisch-Coach</a>`:""}<br>Stand der Inhalte: `+new Date((D.stand||"")+"T00:00:00").toLocaleDateString("de-AT");
  window.scrollTo(0,0)}
 addEventListener("hashchange",render);render();
 }

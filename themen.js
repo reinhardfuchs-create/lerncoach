@@ -18,6 +18,17 @@ window.LERNCOACH = {
   },
   themen: [
     {
+      id: "elsa-franzoesisch-coach",
+      kind: "elsa",
+      fach: "franzoesisch",
+      titel: "Français avec Elsa: deine tägliche Mission",
+      art: "Täglich",
+      hinweis: "Jeden Tag ca. 10 Minuten Mission + 5 Minuten Vokabeltrainer. Jede erfüllte Mission bringt eine neue Postkarte!",
+      datei: "franzoesisch/index.html",
+      kurz: "Wiederholung der Grammatik aus dem 2. Lernjahr (Découvertes), Hören, Lesen und Ausdruck des Tages, mit Sternen, Serien, Postkarten-Sammlung und Belohnungsziel. Der Vokabeltrainer ist eingebaut.",
+      kapitel: []
+    },
+    {
       id: "lorenz-physik-bewegungen-2026-12",
       kind: "lorenz",
       fach: "physik",
