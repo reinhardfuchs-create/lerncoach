@@ -125,6 +125,23 @@ details.sol p{margin:4px 0 0;background:var(--card);border-radius:8px;padding:8p
 .spick div{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--sea);border-radius:8px;padding:8px 12px}
 .spick b{display:block;font:700 18px "Barlow Condensed",sans-serif;color:var(--sea)}
 .spick span{font-size:15px}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.tip{background:var(--card);border:1.5px solid var(--line);border-left:5px solid #f2a33a;border-radius:10px;padding:10px 14px}
+.tip b{font:700 19px "Barlow Condensed",sans-serif;color:var(--sea)}.tip p{margin:4px 0 0;font-size:16px}
+@media(max-width:700px){.tips{grid-template-columns:1fr}}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.gchip{font:600 15px "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.gchip.on{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+.gbox{background:var(--card);border:2px solid var(--sea);border-radius:12px;padding:14px 16px}
+.gk{font-size:13px;font-weight:700;color:var(--sea);text-transform:uppercase;letter-spacing:.03em}
+.gq{font-size:19px;font-weight:600;margin:6px 0 12px}
+.grow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow input{flex:1;min-width:120px;font:600 20px "Source Sans 3",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.gu{font-weight:700;color:var(--mute);min-width:3em}
+.gfb{min-height:1.5em;margin:10px 0 4px;font-weight:600}.gfb.good{color:var(--ok)}.gfb.bad{color:var(--red)}
+.gbox details.sol ol{margin:6px 0 0;padding-left:22px;background:var(--tint);border-radius:8px;padding:8px 12px 8px 30px}
+.grow2{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.gmore{margin-top:10px;background:#f2a33a;color:#1b1b1b}
 footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.globe{max-width:260px;order:-1}.plan{grid-template-columns:1fr}.tz{grid-template-columns:1fr}.strip span{font-size:0}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--sea)}.stack td:empty{display:none}}
@@ -156,7 +173,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
 </header>
 
 <nav aria-label="Kapitel"><div class="scroll">
- <a href="#gleichfoermig">1 Gleichförmig</a><a href="#diagramme">2 t-s / t-v</a><a href="#beschleunigt">3 Beschleunigt</a><a href="#fall">4 Fall</a><a href="#bremsweg">5 Bremsweg</a><a href="#luft">6 Luftwiderstand</a><a href="#vektoren">7 Vektoren</a><a href="#unabhaengig">8 Unabhängigkeit</a><a href="#horizontal">9 Waagrechter Wurf</a><a href="#schief">10 Schiefer Wurf</a><a href="#newton">11 Newton &amp; Kräfte</a><a href="#spick">Formelkarte</a><a href="#probetest">Probetest</a>
+ <a href="#gleichfoermig">1 Gleichförmig</a><a href="#diagramme">2 t-s / t-v</a><a href="#beschleunigt">3 Beschleunigt</a><a href="#fall">4 Fall</a><a href="#bremsweg">5 Bremsweg</a><a href="#luft">6 Luftwiderstand</a><a href="#vektoren">7 Vektoren</a><a href="#unabhaengig">8 Unabhängigkeit</a><a href="#horizontal">9 Waagrechter Wurf</a><a href="#schief">10 Schiefer Wurf</a><a href="#newton">11 Newton &amp; Kräfte</a><a href="#merken">🧠 Merk-Tipps</a><a href="#spick">Formelkarte</a><a href="#uebung">🎲 Neue Übungen</a><a href="#probetest">Probetest</a>
 </div></nav>
 
 <!-- 1 -->
@@ -437,6 +454,37 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
  <div class="quiz" data-topic="newton"><h3>Teste dich</h3></div>
 </div></section>
 
+<!-- MERKEN -->
+<section id="merken"><div class="in">
+ <h2>🧠 So merkst du dir alles schnell und langfristig</h2>
+ <p class="lead">Lesen fühlt sich nach Lernen an, bringt aber am wenigsten. Diese Tricks sind wissenschaftlich gut untersucht und funktionieren wirklich:</p>
+ <div class="tips">
+  <div class="tip"><b>1 · Abrufen statt nochmal lesen</b><p>Dein Gehirn merkt sich, was es <b>hervorholen</b> muss. Deck die Formelkarte zu und schreib alles aus dem Kopf auf. Rechne Aufgaben, bevor du die Lösung anschaust. Jeder Versuch zählt, auch ein falscher.</p></div>
+  <div class="tip"><b>2 · Verteilt wiederholen</b><p>4 × 15 Minuten an 4 Tagen bleiben viel länger hängen als 1 Stunde am Abend vorher. Faustregel: <b>heute – morgen – in 2 Tagen – vor dem Test</b>. Genau dafür ist der Lernplan oben.</p></div>
+  <div class="tip"><b>3 · Mischen</b><p>Im Test kommen die Themen <b>durcheinander</b>. Darum üb mit „🎲 Gemischt“: Dann lernst du nicht nur rechnen, sondern auch <b>erkennen</b>, welche Formel passt. Das ist der halbe Test!</p></div>
+  <div class="tip"><b>4 · Erklären wie ein Lehrer</b><p>Erklär jemandem in einer Minute, warum der Bremsweg bei doppelter Geschwindigkeit viermal so lang ist, oder warum die Feder auf dem Mond gleich schnell fällt. Wo du stockst, ist deine Lücke.</p></div>
+  <div class="tip"><b>5 · Immer eine Skizze</b><p>Zeichne bei jeder Aufgabe ein kleines Bild mit Pfeilen: → für waagrecht, ↓ für senkrecht. Bild + Formel merkt man sich doppelt so gut wie nur die Formel.</p></div>
+  <div class="tip"><b>6 · Fehler sammeln</b><p>Schreib jede falsche Aufgabe auf einen Zettel („Fehler-Liste“). Zwei Tage später rechnest du genau diese noch einmal. Fehler, die man korrigiert, merkt man sich besonders gut.</p></div>
+  <div class="tip"><b>7 · Schlaf ist Lernzeit</b><p>Im Schlaf sortiert das Gehirn, was du gelernt hast, und speichert es. Am Abend vor dem Test kurz die Formelkarte durchgehen und dann <b>früh schlafen</b>. Durchlernen in der Nacht schadet mehr, als es nützt.</p></div>
+  <div class="tip"><b>8 · Kurze Einheiten, Handy weg</b><p>20 Minuten konzentriert, 5 Minuten Pause. Das Handy liegt in einem anderen Zimmer. Schon ein Blick auf eine Nachricht kostet Minuten, bis man wieder drin ist.</p></div>
+ </div>
+ <div class="box merk"><h3>Eselsbrücken für diesen Test</h3>
+  <ul>
+   <li><b>Merkdreieck:</b> s oben, v und t unten. Zuhalten, was du suchst: s = v · t, v = s / t, t = s / v.</li>
+   <li><b>„km/h ist die größere Zahl“:</b> m/s → km/h mal 3,6, sonst durch 3,6.</li>
+   <li><b>„Steigung = Speed, Fläche = Fahrstrecke“:</b> t-s-Diagramm: Steigung ist v. t-v-Diagramm: Fläche ist der Weg.</li>
+   <li><b>Quadrat-Familie:</b> Überall, wo ein ² steht (s = a·t²/2, s = v²/2a), gilt: doppelt → <b>vierfach</b>, dreifach → <b>neunfach</b>.</li>
+   <li><b>„Waagrecht wandert, senkrecht saust“:</b> Beim Wurf bleibt v<sub>x</sub> gleich, v<sub>y</sub> wird durch g immer schneller.</li>
+   <li><b>Beim Wurf immer zuerst die Zeit:</b> „Ohne Zeit kein Weit“: t aus der Höhe, dann die Weite.</li>
+   <li><b>Newton der Reihe nach, „TGW“:</b> <b>T</b>rägheit, <b>G</b>rundgesetz F = m·a, <b>W</b>echselwirkung (actio = reactio).</li>
+   <li><b>Plausibilitäts-Check:</b> Ein Auto mit 500 km/h? Ein Brunnen, 3 km tief? Dann ist irgendwo ein Fehler, meistens bei den Einheiten.</li>
+  </ul>
+ </div>
+ <div class="box"><h3>Am Testtag</h3>
+  <ol style="margin:4px 0 0;padding-left:22px"><li>Sobald du das Blatt hast: alle Formeln aus dem Kopf an den Rand schreiben. Dann sind sie „sicher“ und dein Kopf ist frei.</li><li>Zuerst die Aufgaben, die du sicher kannst. Das gibt Punkte und Ruhe.</li><li>Bei jeder Rechnung: Gegeben, Gesucht, Formel, Rechnung, Antwortsatz mit Einheit. Auch wenn das Ergebnis falsch ist, gibt der Weg Punkte.</li></ol>
+ </div>
+</div></section>
+
 <!-- SPICK -->
 <section id="spick"><div class="in">
  <h2>Formelkarte zum Auswendiglernen</h2>
@@ -462,10 +510,20 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
  </div>
 </div></section>
 
+<!-- UEBUNG -->
+<section id="uebung"><div class="in">
+ <h2>🎲 Neue Übungen auf Knopfdruck</h2>
+ <p class="lead">Jedes Mal eine neue Aufgabe mit anderen Zahlen, so oft du willst. Rechne auf Papier, gib dein Ergebnis ein (Komma oder Punkt). Beim ersten Fehler bekommst du einen Tipp und einen zweiten Versuch.</p>
+ <div class="gchips" id="gchips"></div>
+ <div class="gbox" id="gbox"></div>
+ <div class="grow2"><button type="button" class="btn" id="gnew">🎲 Neue Aufgabe</button><span class="ex" id="gstat"></span></div>
+ <p class="ex">Es wird mit g = 10 m/s² gerechnet. Kleine Rundungsunterschiede werden akzeptiert.</p>
+</div></section>
+
 <!-- PROBETEST -->
 <section id="probetest"><div class="in">
  <h2>Probetest: alles gemischt</h2>
- <p class="lead">15 zufällige Fragen aus allen Kapiteln. Mach ihn an mehreren Tagen, nicht nur am letzten Abend. Ziel: mindestens 13 von 15.</p>
+ <p class="lead">15 zufällige Fragen aus allen Kapiteln. Mach ihn an mehreren Tagen, nicht nur am letzten Abend. Ziel: mindestens 13 von 15. Für Rechenaufgaben mit immer neuen Zahlen: <a href="#uebung">🎲 Neue Übungen</a>.</p>
  <button class="btn" id="newTest" type="button">Neuen Probetest starten</button>
  <div class="quiz" id="mixed" style="border-style:solid"><h3>Probetest</h3></div>
 </div></section>
@@ -629,6 +687,76 @@ function sim(){const h=+$("#sh").value,v0=+$("#sv").value,al=+$("#sa").value*Mat
  const f=(x,d=2)=>x.toFixed(d).replace(".",","),vyE=vy-g*T,vE=Math.hypot(vx,vyE);
  $("#simres").innerHTML=`<div><b>${f(T)} s</b><span>Flugzeit</span></div><div><b>${f(R,1)} m</b><span>Wurfweite</span></div><div><b>${f(H,1)} m</b><span>größte Höhe</span></div><div><b>${f(vE,1)} m/s</b><span>Aufprall-Geschwindigkeit</span></div>`}
 ["#sh","#sv","#sa"].forEach(i=>$(i).addEventListener("input",sim));const simro=new ResizeObserver(sim);simro.observe(box);
+/* ===== Übungsgenerator: neue Aufgaben auf Knopfdruck ===== */
+const G=10,ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[Math.floor(Math.random()*a.length)];
+const fz=(x,d=2)=>{const r=Math.round(x*10**d)/10**d;return String(r).replace(".",",")};
+const GEN={
+gleichfoermig:[
+ ()=>{const v=pk([36,54,72,90,108,126,144]);return{q:`Ein Auto fährt ${v} km/h. Wie viel ist das in m/s?`,a:v/3.6,u:"m/s",s:[`km/h → m/s: durch 3,6`,`${v} : 3,6 = <b>${fz(v/3.6)} m/s</b>`]}},
+ ()=>{const v=pk([5,10,15,20,25,30,35]);return{q:`Ein Gepard läuft ${v} m/s. Wie viel km/h sind das?`,a:v*3.6,u:"km/h",s:[`m/s → km/h: mal 3,6`,`${v} · 3,6 = <b>${fz(v*3.6)} km/h</b>`]}},
+ ()=>{const v=pk([60,80,90,100,120]),m=pk([15,30,45,90]);return{q:`Ein Zug fährt ${m} Minuten lang mit ${v} km/h. Wie viele Kilometer legt er zurück?`,a:v*m/60,u:"km",s:[`Gegeben: v = ${v} km/h, t = ${m} min = ${fz(m/60)} h`,`s = v · t = ${v} · ${fz(m/60)} = <b>${fz(v*m/60)} km</b>`]}},
+ ()=>{const s=pk([100,200,400,800,1500]),t=ri(Math.round(s/9),Math.round(s/5));return{q:`Eine Läuferin schafft ${s} m in ${t} s. Wie groß ist ihre Durchschnittsgeschwindigkeit in m/s?`,a:s/t,u:"m/s",s:[`v = s / t`,`v = ${s} / ${t} = <b>${fz(s/t)} m/s</b>`]}}],
+diagramme:[
+ ()=>{const t1=ri(1,5)*5,dt=ri(2,6)*5,v=ri(2,8),s1=ri(1,6)*10;return{q:`Im t-s-Diagramm steigt die Linie gerade von (t = ${t1} s | s = ${s1} m) auf (t = ${t1+dt} s | s = ${s1+v*dt} m). Wie groß ist die Geschwindigkeit?`,a:v,u:"m/s",s:[`Geschwindigkeit = Steigung = Δs / Δt`,`Δs = ${s1+v*dt} − ${s1} = ${v*dt} m, Δt = ${dt} s`,`v = ${v*dt} / ${dt} = <b>${v} m/s</b>`]}},
+ ()=>{const v=ri(3,15),t=ri(4,20);return{q:`Im t-v-Diagramm ist ${t} s lang eine waagrechte Linie bei v = ${v} m/s. Welchen Weg legt der Körper zurück?`,a:v*t,u:"m",s:[`Weg = Fläche unter der Linie = Rechteck`,`s = v · t = ${v} · ${t} = <b>${v*t} m</b>`]}},
+ ()=>{const t=ri(2,8)*2,v=ri(2,10)*2;return{q:`Im t-v-Diagramm steigt v gleichmäßig in ${t} s von 0 auf ${v} m/s. Welchen Weg legt der Körper zurück?`,a:v*t/2,u:"m",s:[`Weg = Fläche unter der Linie = Dreieck`,`s = t · v / 2 = ${t} · ${v} / 2 = <b>${fz(v*t/2)} m</b>`]}},
+ ()=>{const s1=ri(2,9)*10,s2=ri(1,s1/10)*10;return{q:`Ein Radfahrer fährt ${s1} m nach vorne und dann ${s2} m zurück. Wie weit ist er am Ende vom Start entfernt?`,a:s1-s2,u:"m",s:[`Position mit Vorzeichen: vorwärts +, zurück −`,`${s1} − ${s2} = <b>${s1-s2} m</b> (gefahren ist er aber ${s1+s2} m!)`]}}],
+beschleunigt:[
+ ()=>{const v=pk([36,54,72,90,108]),t=pk([4,5,6,8,10]);return{q:`Ein Auto beschleunigt in ${t} s von 0 auf ${v} km/h. Wie groß ist die Beschleunigung?`,a:v/3.6/t,u:"m/s²",s:[`Zuerst umrechnen: ${v} km/h : 3,6 = ${fz(v/3.6)} m/s`,`a = Δv / Δt = ${fz(v/3.6)} / ${t} = <b>${fz(v/3.6/t)} m/s²</b>`]}},
+ ()=>{const a=pk([1.5,2,2.5,3,4,5]),t=ri(3,10);return{q:`Ein Motorrad startet mit a = ${fz(a)} m/s². Wie schnell ist es nach ${t} s (in m/s)?`,a:a*t,u:"m/s",s:[`v = a · t`,`v = ${fz(a)} · ${t} = <b>${fz(a*t)} m/s</b> (= ${fz(a*t*3.6,1)} km/h)`]}},
+ ()=>{const a=pk([1,2,3,4,5,6]),t=ri(2,10);return{q:`Ein Körper startet aus dem Stillstand mit a = ${a} m/s². Wie weit kommt er in ${t} s?`,a:a*t*t/2,u:"m",s:[`s = a · t² / 2`,`s = ${a} · ${t}² / 2 = ${a} · ${t*t} / 2 = <b>${fz(a*t*t/2)} m</b>`]}},
+ ()=>{const a=pk([2,2.5,3,4,5]),v=pk([10,15,20,25,30]);return{q:`Wie lange braucht ein Auto mit a = ${fz(a)} m/s², um aus dem Stand ${v} m/s zu erreichen?`,a:v/a,u:"s",s:[`v = a · t → umformen: t = v / a`,`t = ${v} / ${fz(a)} = <b>${fz(v/a)} s</b>`]}}],
+fall:[
+ ()=>{const t=ri(1,6);return{q:`Ein Stein fällt ${t} s lang frei (g = 10 m/s²). Wie tief ist er gefallen?`,a:G*t*t/2,u:"m",s:[`s = g · t² / 2`,`s = 10 · ${t}² / 2 = 10 · ${t*t} / 2 = <b>${G*t*t/2} m</b>`]}},
+ ()=>{const t=ri(1,6);return{q:`Wie schnell ist ein Stein nach ${t} s freiem Fall (g = 10 m/s²)?`,a:G*t,u:"m/s",s:[`v = g · t`,`v = 10 · ${t} = <b>${G*t} m/s</b> (= ${G*t*3.6} km/h)`]}},
+ ()=>{const t=ri(1,5),h=G*t*t/2;return{q:`Wie lange fällt ein Ball aus ${h} m Höhe (g = 10 m/s²)?`,a:t,u:"s",s:[`s = g · t² / 2 → t = √(2s / g)`,`t = √(2 · ${h} / 10) = √${2*h/G} = <b>${t} s</b>`]}},
+ ()=>{const T=pk([2,4,6,8]);return{q:`Ein Ball wird senkrecht hochgeworfen und landet nach ${T} s wieder. Wie hoch flog er (g = 10)?`,a:G*(T/2)**2/2,u:"m",s:[`Symmetrisch: ${T/2} s hinauf, ${T/2} s hinunter`,`Höhe = Fall aus ${T/2} s: s = 10 · ${T/2}² / 2 = <b>${G*(T/2)**2/2} m</b>`]}},
+ ()=>{const v=pk([10,20,30,40]);return{q:`Ein Ball wird mit ${v} m/s senkrecht nach oben geworfen (g = 10). Wie lange steigt er?`,a:v/G,u:"s",s:[`Oben ist v = 0. Jede Sekunde verliert er 10 m/s.`,`t = v / g = ${v} / 10 = <b>${v/G} s</b>`]}}],
+bremsweg:[
+ ()=>{const v=pk([36,54,72,90,108]),a=pk([4,5,6,8]);const vm=v/3.6;return{q:`Ein Auto fährt ${v} km/h und bremst mit a = ${a} m/s². Wie lang ist der Bremsweg?`,a:vm*vm/(2*a),u:"m",s:[`${v} km/h : 3,6 = ${fz(vm)} m/s`,`s = v² / (2a) = ${fz(vm)}² / (2 · ${a}) = ${fz(vm*vm)} / ${2*a} = <b>${fz(vm*vm/(2*a))} m</b>`]}},
+ ()=>{const s=pk([10,15,20,25,30,40]),k=pk([2,3]);return{q:`Bei 30 km/h ist der Bremsweg ${s} m. Wie lang ist er bei ${30*k} km/h (gleiche Bremsung)?`,a:s*k*k,u:"m",s:[`${k}-fache Geschwindigkeit → ${k}² = ${k*k}-facher Bremsweg`,`${s} · ${k*k} = <b>${s*k*k} m</b>`]}},
+ ()=>{const v=pk([36,54,72]),tr=pk([1,1.5,2]),a=pk([5,8]);const vm=v/3.6,rw=vm*tr,bw=vm*vm/(2*a);return{q:`Anhalteweg: ${v} km/h, Reaktionszeit ${fz(tr)} s, Bremsverzögerung ${a} m/s². Wie lang ist der gesamte Anhalteweg?`,a:rw+bw,u:"m",s:[`${v} km/h = ${fz(vm)} m/s`,`Reaktionsweg = v · t = ${fz(vm)} · ${fz(tr)} = ${fz(rw)} m`,`Bremsweg = v² / 2a = ${fz(vm*vm)} / ${2*a} = ${fz(bw)} m`,`Anhalteweg = <b>${fz(rw+bw)} m</b>`]}},
+ ()=>{const v=pk([20,30]),t=pk([4,5,6]);return{q:`Ein Auto bremst in ${t} s von ${v} m/s auf 0. Wie lang ist der Bremsweg?`,a:v*t/2,u:"m",s:[`a = ${v} / ${t} = ${fz(v/t)} m/s²`,`s = a · t² / 2 = ${fz(v/t)} · ${t*t} / 2 = <b>${fz(v*t/2)} m</b> (Kurzweg: v · t / 2)`]}}],
+vektoren:[
+ ()=>{const p=pk([[3,4],[6,8],[5,12],[8,6],[9,12]]);return{q:`Ein Boot fährt mit ${p[0]} m/s quer über einen Fluss, die Strömung ist ${p[1]} m/s. Wie schnell ist das Boot insgesamt?`,a:Math.hypot(p[0],p[1]),u:"m/s",s:[`rechter Winkel → Pythagoras`,`v = √(${p[0]}² + ${p[1]}²) = √${p[0]**2+p[1]**2} = <b>${fz(Math.hypot(p[0],p[1]))} m/s</b>`]}},
+ ()=>{const a=ri(2,9),b=ri(1,9);return{q:`Ein Schwimmer schwimmt mit ${a} m/s quer, die Strömung zieht mit ${b} m/s. Wie schnell ist er insgesamt?`,a:Math.hypot(a,b),u:"m/s",s:[`v = √(${a}² + ${b}²) = √${a*a+b*b} ≈ <b>${fz(Math.hypot(a,b))} m/s</b>`]}},
+ ()=>{const f=ri(100,250),w=ri(10,60);return{q:`Ein Flugzeug fliegt mit ${f} km/h, Gegenwind ${w} km/h. Wie schnell ist es über dem Boden?`,a:f-w,u:"km/h",s:[`Entgegengesetzt → abziehen`,`${f} − ${w} = <b>${f-w} km/h</b>`]}},
+ ()=>{const f=ri(3,9),w=ri(1,4);return{q:`Du gehst mit ${f} km/h in einem Zug nach vorne, der Zug fährt ${f*20} km/h. Wie schnell bist du für jemanden am Bahnsteig?`,a:f*21,u:"km/h",s:[`Gleiche Richtung → addieren`,`${f*20} + ${f} = <b>${f*21} km/h</b>`]}}],
+horizontal:[
+ ()=>{const t=ri(1,4),h=G*t*t/2,v=ri(3,15);return{q:`Ein Ball wird aus ${h} m Höhe waagrecht mit ${v} m/s geworfen (g = 10). Wie weit fliegt er?`,a:v*t,u:"m",s:[`1. Fallzeit aus der Höhe: t = √(2 · ${h} / 10) = ${t} s`,`2. Weite: s<sub>x</sub> = v₀ · t = ${v} · ${t} = <b>${v*t} m</b>`]}},
+ ()=>{const t=ri(1,4),v=ri(3,15);return{q:`Ein Stein wird waagrecht mit ${v} m/s geworfen und landet nach ${t} s (g = 10). Mit welcher Geschwindigkeit trifft er auf?`,a:Math.hypot(v,G*t),u:"m/s",s:[`v<sub>x</sub> = ${v} m/s (bleibt gleich)`,`v<sub>y</sub> = g · t = 10 · ${t} = ${G*t} m/s`,`v = √(${v}² + ${G*t}²) = √${v*v+G*G*t*t} ≈ <b>${fz(Math.hypot(v,G*t))} m/s</b>`]}},
+ ()=>{const t=ri(1,4),s=ri(2,10)*t;return{q:`Ein Ball rollt vom Tisch, fällt ${t} s und landet ${s} m vom Tisch entfernt (g = 10). Wie schnell rollte er vom Tisch?`,a:s/t,u:"m/s",s:[`waagrecht gleichförmig: v₀ = s<sub>x</sub> / t`,`v₀ = ${s} / ${t} = <b>${fz(s/t)} m/s</b>`]}},
+ ()=>{const t=ri(1,4);return{q:`Eine Kugel wird waagrecht abgeschossen und landet nach ${t} s (g = 10). Aus welcher Höhe wurde sie abgeschossen?`,a:G*t*t/2,u:"m",s:[`senkrecht = freier Fall (Unabhängigkeitsprinzip)`,`h = g · t² / 2 = 10 · ${t*t} / 2 = <b>${G*t*t/2} m</b>`]}}],
+schief:[
+ ()=>{const v=pk([10,20,30]);return{q:`Ein Ball wird vom Boden mit ${v} m/s unter 45° geworfen (g = 10, ohne Luft). Wie weit fliegt er?`,a:v*v/G,u:"m",s:[`Bei 45° gilt: w = v₀² / g (weil sin 90° = 1)`,`w = ${v}² / 10 = <b>${v*v/G} m</b>`]}},
+ ()=>{const vy=pk([10,15,20,25]);return{q:`Beim schiefen Wurf ist die senkrechte Startgeschwindigkeit v<sub>y</sub> = ${vy} m/s (g = 10). Wie hoch steigt der Ball?`,a:vy*vy/(2*G),u:"m",s:[`Steighöhe h = v<sub>y</sub>² / (2g)`,`h = ${vy}² / 20 = <b>${fz(vy*vy/(2*G))} m</b>`]}},
+ ()=>{const vx=ri(5,15),vy=pk([10,15,20]);return{q:`Ein Ball startet vom Boden mit v<sub>x</sub> = ${vx} m/s und v<sub>y</sub> = ${vy} m/s (g = 10). Wie weit fliegt er?`,a:vx*2*vy/G,u:"m",s:[`Steigzeit = v<sub>y</sub> / g = ${vy/G} s → Flugzeit = ${2*vy/G} s`,`Weite = v<sub>x</sub> · Flugzeit = ${vx} · ${2*vy/G} = <b>${fz(vx*2*vy/G)} m</b>`]}},
+ ()=>{const a=pk([15,20,25,30,35,40]);return{q:`Welcher andere Abwurfwinkel ergibt (ohne Luft, Boden zu Boden) dieselbe Weite wie ${a}°?`,a:90-a,u:"°",s:[`Komplementärwinkel: zusammen 90°`,`90° − ${a}° = <b>${90-a}°</b>`]}}],
+newton:[
+ ()=>{const m=pk([50,60,80,1000,1200,1500]),a=pk([1.5,2,2.5,3,4]);return{q:`Welche Kraft braucht man, um ${m} kg mit ${fz(a)} m/s² zu beschleunigen?`,a:m*a,u:"N",s:[`F = m · a`,`F = ${m} · ${fz(a)} = <b>${fz(m*a)} N</b>${m*a>=1000?` = ${fz(m*a/1000)} kN`:""}`]}},
+ ()=>{const m=pk([20,25,40,50,80]),F=m*pk([1,2,3,4,5]);return{q:`Eine Kraft von ${F} N zieht einen ${m}-kg-Schlitten (ohne Reibung). Wie groß ist die Beschleunigung?`,a:F/m,u:"m/s²",s:[`F = m · a → a = F / m`,`a = ${F} / ${m} = <b>${fz(F/m)} m/s²</b>`]}},
+ ()=>{const m=pk([0.5,2,5,12,45,70]);return{q:`Welche Gewichtskraft hat ein Körper mit ${fz(m)} kg auf der Erde (g = 10 m/s²)?`,a:m*G,u:"N",s:[`F<sub>G</sub> = m · g`,`F<sub>G</sub> = ${fz(m)} · 10 = <b>${fz(m*G)} N</b>`]}},
+ ()=>{const a=pk([2,4,5]),F=pk([400,600,1000,2000]);return{q:`Eine Kraft von ${F} N beschleunigt einen Körper mit ${a} m/s². Wie groß ist seine Masse?`,a:F/a,u:"kg",s:[`F = m · a → m = F / a`,`m = ${F} / ${a} = <b>${fz(F/a)} kg</b>`]}}]
+};
+const GN={gleichfoermig:"Gleichförmig",diagramme:"Diagramme",beschleunigt:"Beschleunigt",fall:"Freier Fall",bremsweg:"Bremsweg",vektoren:"Vektoren",horizontal:"Waagrechter Wurf",schief:"Schiefer Wurf",newton:"Newton & Kräfte"};
+let gT="mix",gCur=null,gSt={n:0,ok:0,row:0,best:0};
+try{const o=JSON.parse(localStorage.getItem("lc-phys-gen")||"null");if(o)gSt=Object.assign(gSt,o,{row:0})}catch(e){}
+const gSave=()=>{try{localStorage.setItem("lc-phys-gen",JSON.stringify(gSt))}catch(e){}};
+function gChips(){$("#gchips").innerHTML=[["mix","🎲 Gemischt"],...Object.entries(GN)].map(([k,n])=>`<button type="button" class="gchip${gT===k?" on":""}" data-k="${k}">${n}</button>`).join("")}
+function gNew(){const k=gT==="mix"?pk(Object.keys(GEN)):gT,t=pk(GEN[k])();gCur=Object.assign(t,{k,done:false,tries:0});
+ $("#gbox").innerHTML=`<div class="gk">${GN[k]}</div><p class="gq">${t.q}</p><div class="grow"><input id="gin" inputmode="decimal" autocomplete="off" placeholder="Ergebnis"><span class="gu">${t.u}</span><button type="button" class="btn" id="gchk">Prüfen</button></div><p class="gfb" id="gfb" aria-live="polite"></p><details class="sol" id="gsol"><summary>Lösungsweg anzeigen</summary><ol>${t.s.map(x=>`<li>${x}</li>`).join("")}</ol></details>`;
+ const i=$("#gin");i.focus({preventScroll:true});i.onkeydown=e=>{if(e.key==="Enter")gCheck()};$("#gchk").onclick=gCheck;gStat()}
+function gCheck(){if(!gCur||gCur.done)return;const raw=$("#gin").value.trim().replace(/\s/g,"").replace(",",".");if(!raw)return;const v=parseFloat(raw);if(isNaN(v)){$("#gfb").textContent="Bitte nur die Zahl eingeben (Komma geht auch).";return}
+ const ok=Math.abs(v-gCur.a)<=Math.max(.06,Math.abs(gCur.a)*.02);gCur.tries++;
+ if(ok){gCur.done=true;gSt.n++;gSt.ok++;gSt.row++;gSt.best=Math.max(gSt.best,gSt.row);$("#gfb").className="gfb good";$("#gfb").innerHTML=`✔ ${pk(["Richtig!","Stark!","Genau!","Perfekt!","Super gerechnet!"])} ${gSt.row>=3?`🔥 ${gSt.row} in Folge!`:""}`;$("#gsol").open=gCur.tries>1}
+ else if(gCur.tries===1){$("#gfb").className="gfb bad";const hint=Math.abs(v*3.6-gCur.a)<.1||Math.abs(v/3.6-gCur.a)<.1?"Tipp: Schau dir die Einheiten an, km/h oder m/s?":Math.abs(v*2-gCur.a)<.1||Math.abs(v/2-gCur.a)<.1?"Tipp: Hast du das „/ 2“ richtig gemacht?":"Noch nicht ganz. Schreib Gegeben, Gesucht und Formel auf und versuch es noch einmal!";$("#gfb").textContent=hint}
+ else{gCur.done=true;gSt.n++;gSt.row=0;$("#gfb").className="gfb bad";$("#gfb").innerHTML=`Richtig wäre <b>${fz(gCur.a)} ${gCur.u}</b>. Schau dir den Lösungsweg an und probier gleich eine neue Aufgabe von dieser Art.`;$("#gsol").open=true}
+ gSave();gStat()}
+function gStat(){$("#gstat").textContent=gSt.n?`Bisher ${gSt.ok} von ${gSt.n} richtig · beste Serie ${gSt.best}`:"Noch keine Aufgabe gerechnet."}
+$("#gchips").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;gT=b.dataset.k;gChips();gNew()};
+$("#gnew").onclick=gNew;gChips();gNew();
+document.querySelectorAll(".task[data-k]").forEach(el=>{if(!GEN[el.dataset.k])return;const b=document.createElement("button");b.type="button";b.className="btn gmore";b.textContent="🎲 Neue Aufgabe zu diesem Thema";b.onclick=()=>{gT=el.dataset.k;gChips();gNew();document.getElementById("uebung").scrollIntoView({behavior:"smooth"})};el.appendChild(b)});
+
 /* Tests */
 document.querySelectorAll(".quiz[data-topic]").forEach(b=>quiz(b,Q.filter(x=>x.t===b.dataset.topic)));
 function mixed(){const m=$("#mixed");m.innerHTML="<h3>Probetest</h3>";quiz(m,[...Q].sort(()=>Math.random()-.5).slice(0,15))}
