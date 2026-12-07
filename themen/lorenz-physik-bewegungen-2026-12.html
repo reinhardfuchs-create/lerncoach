@@ -153,6 +153,7 @@ details.fxd[open] summary::before{transform:rotate(90deg)}
 .fxf{font:700 20px/1.3 "Source Sans 3",sans-serif;color:var(--sea)}
 table.fxt{margin:6px 0 10px;font-size:15px}
 table.fxt td,table.fxt th{padding:5px 8px}
+table.fxt td b{white-space:nowrap}
 details.fxd p{margin:6px 0;font-size:16px}
 .fxb{background:var(--tint);border-radius:8px;padding:8px 12px}
 .fxa{background:color-mix(in srgb,var(--red) 9%,var(--card));border-radius:8px;padding:8px 12px}
@@ -264,9 +265,10 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
  <h2>3. Gleichmäßig beschleunigte Bewegung</h2>
  <p class="lead"><b>Beschleunigung</b> = wie schnell sich die Geschwindigkeit ändert. „Gleichmäßig“ heißt: In jeder Sekunde kommt <b>gleich viel</b> Geschwindigkeit dazu. a = 5 m/s² bedeutet: <b>jede Sekunde 5 m/s schneller</b>.</p>
  <div class="box merk"><h3>Formel-Karte (Start aus dem Stillstand)</h3>
-  <p class="f">a = Δv / Δt &nbsp;&nbsp;|&nbsp;&nbsp; v = a · t &nbsp;&nbsp;|&nbsp;&nbsp; s = a · t² / 2</p>
+  <p class="f">a = Δv / Δt &nbsp;&nbsp;|&nbsp;&nbsp; v = a · t &nbsp;&nbsp;|&nbsp;&nbsp; s = a · t² / 2 &nbsp;&nbsp;|&nbsp;&nbsp; s = v · t / 2</p>
+  <p style="margin:6px 0 0"><b>Zwei Formeln für den Weg, dasselbe Ergebnis:</b> Ist die <b>Beschleunigung a</b> gegeben, nimm s = a · t² / 2. Ist die <b>Endgeschwindigkeit v</b> gegeben, nimm s = v · t / 2. Beide gelten nur beim Start aus dem Stillstand (oder beim Bremsen bis zum Stillstand).</p>
   <p style="margin:6px 0 0">Einheit von a: <b>m/s²</b> („Meter pro Sekunde pro Sekunde“). Negative Beschleunigung = <b>Bremsen</b>.</p>
-  <p style="margin:6px 0 0"><b>Woher kommt s = a·t²/2?</b> Im t-v-Diagramm ist die Linie schräg (v = a·t). Die Fläche darunter ist ein <b>Dreieck</b>: Grundlinie t mal Höhe v durch 2 = v·t/2 = a·t·t/2 = a·t²/2.</p>
+  <p style="margin:6px 0 0"><b>Woher kommen die Weg-Formeln?</b> Im t-v-Diagramm ist die Linie schräg (v = a · t). Die Fläche darunter ist ein <b>Dreieck</b>: Grundlinie t mal Höhe v durch 2 → <b>s = v · t / 2</b>. Setzt man für v noch a · t ein: s = a · t · t / 2 → <b>s = a · t² / 2</b>.</p>
  </div>
  <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">a = Δv / Δt</span></summary>
  <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>a</b></td><td>Beschleunigung (acceleration)</td><td>m/s²</td></tr><tr><td><b>Δv</b></td><td>Änderung der Geschwindigkeit (Ende − Anfang)</td><td>m/s</td></tr><tr><td><b>Δt</b></td><td>dafür benötigte Zeit</td><td>s</td></tr></tbody></table>
@@ -283,7 +285,18 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
  <p><b>💡 Warum stimmt das?</b> Im t-v-Diagramm steigt die Linie schräg von 0 auf v = a · t. Der Weg ist die Fläche darunter, ein <b>Dreieck</b>: Grundlinie t · Höhe (a · t) / 2 = a · t² / 2. Das t kommt zweimal vor, darum das Quadrat.</p>
  <p><b>🔄 Umstellen:</b> a = 2 · s / t² &nbsp;|&nbsp; t = √(2 · s / a) (·2, durch a, Wurzel ziehen)</p>
  <p class="fxb"><b>✏️ Beispiel:</b> a = 3 m/s², t = 4 s: s = 3 · 4² / 2 = 3 · 16 / 2 = <b>24 m</b>.</p>
- <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Erst a · t rechnen und dann quadrieren: (3 · 4)² = 144 ist <b>falsch</b>. Nur t wird quadriert: zuerst 4² = 16, dann · 3, dann / 2.</p></details></div>
+ <p><b>🔗 Gleichwertig:</b> s = v · t / 2 (siehe nächste Formel), wenn statt a die Endgeschwindigkeit v gegeben ist.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Erst a · t rechnen und dann quadrieren: (3 · 4)² = 144 ist <b>falsch</b>. Nur t wird quadriert: zuerst 4² = 16, dann · 3, dann / 2.</p></details><details class="fxd" open><summary><span class="fxf">s = v · t / 2 &nbsp;(dieselbe Formel, nur mit v statt a)</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>s</b></td><td>zurückgelegter Weg</td><td>m</td></tr><tr><td><b>v</b></td><td><b>End</b>geschwindigkeit (nach der Zeit t)</td><td>m/s</td></tr><tr><td><b>t</b></td><td>Zeit</td><td>s</td></tr><tr><td><b>/ 2</b></td><td>„im Durchschnitt nur halb so schnell“</td><td>–</td></tr></tbody></table>
+ <p><b>💡 Warum / 2?</b> Wer gleichmäßig von 0 auf v beschleunigt, ist am Anfang 0 m/s schnell und am Ende v. Im <b>Durchschnitt</b> ist er also nur halb so schnell: (0 + v) / 2 = v / 2. Weg = Durchschnittsgeschwindigkeit · Zeit = <b>v / 2 · t</b>. Im t-v-Diagramm ist das die Dreiecksfläche (halbes Rechteck).</p>
+ <p><b>🔗 Zusammenhang:</b> Setzt man v = a · t ein, wird daraus s = a · t · t / 2 = <b>a · t² / 2</b>. Die beiden Weg-Formeln sind also <b>gleichwertig</b>, es kommt immer dasselbe heraus.</p>
+ <div class="scroll"><table class="fxt"><thead><tr><th>Gegeben ist …</th><th>dann nimm …</th><th>Beispiel (dasselbe Auto!)</th></tr></thead><tbody>
+  <tr><td>Endgeschwindigkeit v und Zeit t</td><td><b>s = v · t / 2</b></td><td>in 4 s aus dem Stand auf 20 m/s: s = 20 · 4 / 2 = <b>40 m</b></td></tr>
+  <tr><td>Beschleunigung a und Zeit t</td><td><b>s = a · t² / 2</b></td><td>4 s lang mit 5 m/s²: s = 5 · 4² / 2 = <b>40 m</b></td></tr>
+ </tbody></table></div>
+ <p><b>🔄 Umstellen:</b> v = 2 · s / t &nbsp;|&nbsp; t = 2 · s / v</p>
+ <p class="fxb"><b>✏️ Auch beim Bremsen bis zum Stillstand:</b> Ein Auto bremst in 4 s von 30 m/s auf 0: s = 30 · 4 / 2 = <b>60 m</b> (genau so hast du es in deinem Bremsweg-Beispiel gerechnet).</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Das <b>/ 2</b> vergessen und s = v · t rechnen. s = v · t (ohne / 2) gilt <b>nur</b>, wenn man die ganze Zeit gleich schnell fährt (gleichförmige Bewegung, Kapitel 1). Und: Beide Weg-Formeln gelten nur, wenn bei 0 gestartet (oder bis 0 gebremst) wird.</p></details></div>
  <div class="box"><h3>Der Quadrat-Effekt (wichtig!)</h3>
   <p style="margin:0">Bei a = 5 m/s²: nach 1 s → 2,5 m, nach 2 s → 10 m, nach 3 s → 22,5 m, nach 4 s → 40 m. Doppelte Zeit = <b>vierfacher</b> Weg, weil t <b>im Quadrat</b> steht. Im t-s-Diagramm wird daraus eine <b>Parabel</b> (Kurve, die immer steiler wird).</p>
  </div>
@@ -623,7 +636,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <div><b>Umrechnen</b><span>m/s → km/h: mal 3,6<br>km/h → m/s: durch 3,6</span></div>
   <div><b>t-s-Diagramm</b><span>Steigung = Geschwindigkeit</span></div>
   <div><b>t-v-Diagramm</b><span>Fläche unter der Linie = Weg</span></div>
-  <div><b>Beschleunigt</b><span>a = Δv / Δt<br>v = a · t<br>s = a · t² / 2</span></div>
+  <div><b>Beschleunigt</b><span>a = Δv / Δt<br>v = a · t<br>s = a · t² / 2<br>s = v · t / 2 (gleiches Ergebnis)<br><small>Weg-Formeln: nur ab Stillstand</small></span></div>
   <div><b>Freier Fall</b><span>g ≈ 9,81 ≈ 10 m/s²<br>v = g · t<br>s = g · t² / 2<br>t = √(2s / g)</span></div>
   <div><b>Bremsweg</b><span>s = v² / (2a)<br>doppelt so schnell → 4-facher Weg</span></div>
   <div><b>Luftwiderstand</b><span>hängt ab von: v, Schattenfläche, Luftdichte, Form (c<sub>w</sub>)</span></div>
@@ -695,6 +708,8 @@ const Q=[
 {t:"beschleunigt",q:"a = 2 m/s², aus dem Stand. Wie weit nach 10 s?",o:["100 m","20 m","200 m","10 m"],a:0,e:"s = a·t²/2 = 2·100/2 = 100 m."},
 {t:"beschleunigt",q:"Doppelte Zeit bei gleichmäßiger Beschleunigung aus dem Stand → Weg?",o:["4-fach","2-fach","gleich","halb"],a:0,e:"t steht im Quadrat: 2² = 4."},
 {t:"beschleunigt",q:"Was bedeutet eine negative Beschleunigung?",o:["Bremsen","Rückwärtsfahren","Stillstand","Fehler in der Rechnung"],a:0,e:"Die Geschwindigkeit nimmt ab."},
+{t:"beschleunigt",q:"Ein Auto kommt in 6 s aus dem Stand auf 20 m/s. Wie weit fährt es dabei?",o:["60 m","120 m","40 m","3,3 m"],a:0,e:"s = v · t / 2 = 20 · 6 / 2 = 60 m. Ohne / 2 (120 m) wäre es falsch, weil das Auto nicht die ganze Zeit 20 m/s fährt."},
+{t:"beschleunigt",q:"Wann darf man s = v · t (ohne / 2) rechnen?",o:["Nur wenn die Geschwindigkeit die ganze Zeit gleich bleibt","Immer","Nur beim Bremsen","Nur beim freien Fall"],a:0,e:"s = v · t gilt für gleichförmige Bewegung. Beim Beschleunigen aus dem Stand: s = v · t / 2."},
 {t:"beschleunigt",q:"In welcher Einheit wird Beschleunigung angegeben?",o:["m/s²","m/s","km/s","N"],a:0,e:"Meter pro Sekunde pro Sekunde."},
 {t:"fall",q:"Wie groß ist die Erd-Fallbeschleunigung g?",o:["ca. 9,81 m/s²","ca. 1,6 m/s²","ca. 3,6 m/s²","ca. 100 m/s²"],a:0,e:"Zum Rechnen oft g ≈ 10 m/s². 1,6 m/s² ist der Mond."},
 {t:"fall",q:"Ohne Luft: Fällt ein schwerer Hammer schneller als eine Feder?",o:["Nein, beide gleich schnell","Ja, der Hammer","Nein, die Feder","Das hängt vom Wetter ab"],a:0,e:"Bewiesen 1971 auf dem Mond."},
@@ -748,7 +763,7 @@ const Q=[
 const T={
 gleichfoermig:[["Ein Zug fährt 2 Stunden lang mit 90 km/h. Wie weit kommt er?","s = v · t = 90 km/h · 2 h = <b>180 km</b>"],["Usain Bolt lief 100 m in 9,58 s. Wie schnell war er im Schnitt (in m/s und km/h)?","v = s / t = 100 / 9,58 ≈ <b>10,4 m/s</b> · 3,6 ≈ <b>37,6 km/h</b>"],["Ein Schall braucht 3 s vom Blitz bis zu dir (v = 340 m/s). Wie weit ist das Gewitter weg?","s = v · t = 340 · 3 = <b>1.020 m ≈ 1 km</b>"]],
 diagramme:[["Ein t-v-Diagramm zeigt 10 s lang v = 8 m/s. Welcher Weg?","Fläche = Rechteck = 8 · 10 = <b>80 m</b>"],["Ein t-s-Diagramm: Von t = 5 s bis t = 15 s steigt s von 20 m auf 70 m. Geschwindigkeit?","v = Δs / Δt = (70 − 20) / (15 − 5) = 50 / 10 = <b>5 m/s</b>"],["Ein t-v-Diagramm: v steigt in 6 s gleichmäßig von 0 auf 12 m/s. Welcher Weg?","Fläche = Dreieck = 6 · 12 / 2 = <b>36 m</b> (a = 2 m/s², Kontrolle: 2 · 36 / 2 = 36 ✔)"]],
-beschleunigt:[["Ein Motorrad beschleunigt in 5 s von 0 auf 90 km/h. Wie groß ist a?","90 km/h : 3,6 = 25 m/s → a = 25 / 5 = <b>5 m/s²</b>"],["Wie weit kommt es dabei?","s = a · t² / 2 = 5 · 25 / 2 = <b>62,5 m</b>"],["Ein Auto (a = 3 m/s²) startet. Wie lange braucht es bis 27 m/s?","t = v / a = 27 / 3 = <b>9 s</b>"]],
+beschleunigt:[["Ein Motorrad beschleunigt in 5 s von 0 auf 90 km/h. Wie groß ist a?","90 km/h : 3,6 = 25 m/s → a = 25 / 5 = <b>5 m/s²</b>"],["Wie weit kommt es dabei?","s = a · t² / 2 = 5 · 25 / 2 = <b>62,5 m</b>. Oder mit der Endgeschwindigkeit: s = v · t / 2 = 25 · 5 / 2 = <b>62,5 m</b>, dasselbe!"],["Ein Auto (a = 3 m/s²) startet. Wie lange braucht es bis 27 m/s?","t = v / a = 27 / 3 = <b>9 s</b>"]],
 fall:[["Du lässt einen Stein in eine Schlucht fallen und hörst ihn nach 4 s aufschlagen (g = 10, Schall vernachlässigen). Wie tief?","s = g · t² / 2 = 10 · 16 / 2 = <b>80 m</b>"],["Wie lange fällt ein Apfel aus 5 m Höhe (g = 10)?","t = √(2 · 5 / 10) = √1 = <b>1 s</b>"],["Ein Ball wird mit 20 m/s senkrecht hochgeworfen (g = 10). Wie lange steigt er, wie hoch kommt er?","Steigzeit t = 20 / 10 = <b>2 s</b>; Höhe = Fall aus 2 s = 10 · 4 / 2 = <b>20 m</b>"]],
 bremsweg:[["Ein Auto fährt 72 km/h und bremst mit a = 8 m/s². Bremsweg?","72 : 3,6 = 20 m/s → s = 20² / (2 · 8) = 400 / 16 = <b>25 m</b>"],["Wie lang ist der Bremsweg bei 144 km/h (gleiches a)?","Doppelte Geschwindigkeit → 4-facher Bremsweg = <b>100 m</b> (40² / 16 = 100 ✔)"],["Wie lang ist der Anhalteweg bei 72 km/h mit 1 s Reaktionszeit?","Reaktionsweg = 20 · 1 = 20 m, Bremsweg = 25 m → <b>45 m</b>"]],
 vektoren:[["Ein Flugzeug fliegt mit 200 km/h nach Norden, der Wind weht mit 50 km/h nach Süden. Geschwindigkeit über Grund?","Entgegengesetzt: 200 − 50 = <b>150 km/h nach Norden</b>"],["Ein Schwimmer schwimmt mit 1,5 m/s quer über einen Fluss, Strömung 2 m/s. Gesamtgeschwindigkeit?","√(1,5² + 2²) = √(2,25 + 4) = √6,25 = <b>2,5 m/s</b>"],["Um welchen Winkel wird er abgetrieben (gegenüber quer)?","tan α = 2 / 1,5 = 1,33 → α ≈ <b>53°</b>"]],
@@ -831,6 +846,7 @@ diagramme:[
  ()=>{const t=ri(2,8)*2,v=ri(2,10)*2;return{q:`Im t-v-Diagramm steigt v gleichmäßig in ${t} s von 0 auf ${v} m/s. Welchen Weg legt der Körper zurück?`,a:v*t/2,u:"m",s:[`Weg = Fläche unter der Linie = Dreieck`,`s = t · v / 2 = ${t} · ${v} / 2 = <b>${fz(v*t/2)} m</b>`]}},
  ()=>{const s1=ri(2,9)*10,s2=ri(1,s1/10)*10;return{q:`Ein Radfahrer fährt ${s1} m nach vorne und dann ${s2} m zurück. Wie weit ist er am Ende vom Start entfernt?`,a:s1-s2,u:"m",s:[`Position mit Vorzeichen: vorwärts +, zurück −`,`${s1} − ${s2} = <b>${s1-s2} m</b> (gefahren ist er aber ${s1+s2} m!)`]}}],
 beschleunigt:[
+ ()=>{const t=pk([4,5,6,8,10]),v=pk([10,12,15,20,25,30]);return{q:`Ein Auto kommt in ${t} s gleichmäßig aus dem Stand auf ${v} m/s. Welchen Weg legt es dabei zurück?`,a:v*t/2,u:"m",s:[`Endgeschwindigkeit v ist gegeben → s = v · t / 2`,`s = ${v} · ${t} / 2 = <b>${fz(v*t/2)} m</b>`,`Kontrolle mit a: a = ${v} / ${t} = ${fz(v/t)} m/s², s = ${fz(v/t)} · ${t}² / 2 = ${fz(v*t/2)} m ✔`]}},
  ()=>{const v=pk([36,54,72,90,108]),t=pk([4,5,6,8,10]);return{q:`Ein Auto beschleunigt in ${t} s von 0 auf ${v} km/h. Wie groß ist die Beschleunigung?`,a:v/3.6/t,u:"m/s²",s:[`Zuerst umrechnen: ${v} km/h : 3,6 = ${fz(v/3.6)} m/s`,`a = Δv / Δt = ${fz(v/3.6)} / ${t} = <b>${fz(v/3.6/t)} m/s²</b>`]}},
  ()=>{const a=pk([1.5,2,2.5,3,4,5]),t=ri(3,10);return{q:`Ein Motorrad startet mit a = ${fz(a)} m/s². Wie schnell ist es nach ${t} s (in m/s)?`,a:a*t,u:"m/s",s:[`v = a · t`,`v = ${fz(a)} · ${t} = <b>${fz(a*t)} m/s</b> (= ${fz(a*t*3.6,1)} km/h)`]}},
  ()=>{const a=pk([1,2,3,4,5,6]),t=ri(2,10);return{q:`Ein Körper startet aus dem Stillstand mit a = ${a} m/s². Wie weit kommt er in ${t} s?`,a:a*t*t/2,u:"m",s:[`s = a · t² / 2`,`s = ${a} · ${t}² / 2 = ${a} · ${t*t} / 2 = <b>${fz(a*t*t/2)} m</b>`]}},
