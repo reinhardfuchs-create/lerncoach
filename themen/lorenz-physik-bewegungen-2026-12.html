@@ -142,6 +142,20 @@ details.sol p{margin:4px 0 0;background:var(--card);border-radius:8px;padding:8p
 .gbox details.sol ol{margin:6px 0 0;padding-left:22px;background:var(--tint);border-radius:8px;padding:8px 12px 8px 30px}
 .grow2{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .gmore{margin-top:10px;background:#f2a33a;color:#1b1b1b}
+.fx{margin:18px 0;background:color-mix(in srgb,var(--sea) 6%,var(--card));border:2px solid var(--sea);border-radius:12px;padding:12px 16px}
+.fx>h3{margin:0 0 8px;color:var(--sea)}
+details.fxd{border-top:1px solid var(--line);padding:6px 0}
+details.fxd:first-of-type{border-top:0}
+details.fxd summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px}
+details.fxd summary::-webkit-details-marker{display:none}
+details.fxd summary::before{content:"▸";color:var(--sea);font-size:18px;transition:transform .2s}
+details.fxd[open] summary::before{transform:rotate(90deg)}
+.fxf{font:700 20px/1.3 "Source Sans 3",sans-serif;color:var(--sea)}
+table.fxt{margin:6px 0 10px;font-size:15px}
+table.fxt td,table.fxt th{padding:5px 8px}
+details.fxd p{margin:6px 0;font-size:16px}
+.fxb{background:var(--tint);border-radius:8px;padding:8px 12px}
+.fxa{background:color-mix(in srgb,var(--red) 9%,var(--card));border-radius:8px;padding:8px 12px}
 footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.globe{max-width:260px;order:-1}.plan{grid-template-columns:1fr}.tz{grid-template-columns:1fr}.strip span{font-size:0}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--sea)}.stack td:empty{display:none}}
@@ -186,6 +200,17 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <p style="margin:6px 0 0"><b>Einheiten umrechnen:</b> m/s <b>· 3,6</b> → km/h &nbsp;|&nbsp; km/h <b>: 3,6</b> → m/s. Warum 3,6? 1 m/s = 3.600 m pro Stunde = 3,6 km/h.</p>
   <p style="margin:6px 0 0">Eselsbrücke: <b>km/h ist die größere Zahl</b> (30 m/s = 108 km/h). Wenn du in km/h umrechnest, muss die Zahl größer werden.</p>
  </div>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">v = s / t</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>v</b></td><td>Geschwindigkeit (velocity)</td><td>m/s oder km/h</td></tr><tr><td><b>s</b></td><td>Weg (Strecke, lat. spatium)</td><td>m oder km</td></tr><tr><td><b>t</b></td><td>Zeit (time)</td><td>s oder h</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Geschwindigkeit sagt, <b>wie viel Weg pro Zeit</b> zurückgelegt wird. „Pro“ heißt immer <b>geteilt durch</b>. 72 km/h bedeutet: In 1 Stunde schafft man 72 km. Darum steht in der Einheit selbst schon die Rechnung: km <b>/</b> h = Weg <b>/</b> Zeit.</p>
+ <p><b>🔄 Umstellen:</b> Mit dem <b>Merkdreieck</b>: s steht oben, v und t unten nebeneinander. Halte zu, was du suchst: s = v · t (beide unten → mal), v = s / t, t = s / v (oben durch unten).</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Ein Radfahrer fährt 12 km in 30 min. t = 30 min = 0,5 h → v = 12 km / 0,5 h = <b>24 km/h</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Einheiten mischen! Wer km durch Minuten teilt, bekommt „km pro Minute“, keine km/h. Erst alles in dieselben Einheiten bringen (m und s, oder km und h).</p></details><details class="fxd"><summary><span class="fxf">v (km/h) = v (m/s) · 3,6</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>3,6</b></td><td>Umrechnungszahl</td><td>ohne Einheit</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> 1 m/s heißt 1 Meter in 1 Sekunde. Eine Stunde hat 3.600 Sekunden, also schafft man 3.600 m = 3,6 km pro Stunde. Darum: 1 m/s = 3,6 km/h.</p>
+ <p><b>🔄 Umstellen:</b> m/s → km/h: <b>mal 3,6</b>. km/h → m/s: <b>durch 3,6</b>.</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> 90 km/h : 3,6 = <b>25 m/s</b>. 15 m/s · 3,6 = <b>54 km/h</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Falsche Richtung. Kontrolle: Die km/h-Zahl ist <b>immer die größere</b>. Kommt beim Umrechnen nach km/h eine kleinere Zahl heraus, hast du geteilt statt multipliziert.</p></details></div>
  <div class="box"><h3>Geschwindigkeit ist relativ</h3>
   <p style="margin:0">Die Geschwindigkeit hängt vom <b>Bezugssystem</b> ab. Du sitzt im Zug, der mit 100 km/h fährt. Für deinen Sitznachbarn bist du in Ruhe (0 km/h), für jemanden am Bahnsteig fährst du 100 km/h. Beides stimmt, es kommt darauf an, <b>von wo</b> man schaut.</p>
  </div>
@@ -205,6 +230,17 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <figure class="fig2"><svg id="ts" viewBox="0 0 360 250" role="img" aria-label="t-s-Diagramm aus der Mitschrift"></svg><figcaption><b>t-s-Diagramm</b> (dein Beispiel aus dem Heft)</figcaption></figure>
   <figure class="fig2"><svg id="tv" viewBox="0 0 360 250" role="img" aria-label="t-v-Diagramm zum selben Beispiel"></svg><figcaption><b>t-v-Diagramm</b> zur selben Bewegung</figcaption></figure>
  </div>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">v = Δs / Δt &nbsp;(Steigung im t-s-Diagramm)</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>Δ</b></td><td>„Delta“ = Änderung, Unterschied (Ende minus Anfang)</td><td>–</td></tr><tr><td><b>Δs</b></td><td>wie viel Weg dazugekommen ist</td><td>m</td></tr><tr><td><b>Δt</b></td><td>wie viel Zeit vergangen ist</td><td>s</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Im t-s-Diagramm ist ein Abschnitt umso <b>steiler</b>, je mehr Weg in derselben Zeit dazukommt, also je schneller man ist. Die Steigung „hinauf pro hinüber“ ist genau Δs / Δt = v.</p>
+ <p><b>🔄 Umstellen:</b> Zwei Punkte ablesen, dann: Δs = s<sub>Ende</sub> − s<sub>Anfang</sub>, Δt = t<sub>Ende</sub> − t<sub>Anfang</sub>, v = Δs / Δt.</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Abschnitt II: von (40 s | 50 m) bis (60 s | 250 m): Δs = 200 m, Δt = 20 s → v = <b>10 m/s</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Den <b>Endwert</b> statt der <b>Differenz</b> nehmen (250 / 60 statt 200 / 20). Immer zuerst „Ende minus Anfang“ rechnen. Fällt die Linie, wird Δs negativ: Der Körper fährt zurück.</p></details><details class="fxd"><summary><span class="fxf">s = Fläche unter der Linie im t-v-Diagramm</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>Rechteck</b></td><td>gleichförmig (waagrechte Linie)</td><td>s = v · t</td></tr><tr><td><b>Dreieck</b></td><td>gleichmäßig beschleunigt aus dem Stand</td><td>s = v · t / 2</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Fährst du 10 s lang mit 5 m/s, ist das Rechteck 10 breit und 5 hoch: Fläche 50 = 5 · 10 = v · t, also genau der Weg. Das gilt für jede Form: Weg = Fläche.</p>
+ <p><b>🔄 Umstellen:</b> Fläche in einfache Stücke zerlegen (Rechtecke, Dreiecke), einzeln ausrechnen, zusammenzählen.</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> v steigt in 6 s gleichmäßig von 0 auf 12 m/s: Dreieck = 6 · 12 / 2 = <b>36 m</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Beim Dreieck das <b>/ 2</b> vergessen. Ein Dreieck ist immer die Hälfte des Rechtecks drumherum.</p></details></div>
  <div class="scroll"><table><thead><tr><th>Abschnitt</th><th>Zeit</th><th>Weg-Änderung Δs</th><th>v = Δs / Δt</th><th>Was passiert?</th></tr></thead><tbody>
   <tr><td>I</td><td>0–40 s</td><td>+50 m</td><td>1,25 m/s</td><td>langsam vorwärts (flach)</td></tr>
   <tr><td>II</td><td>40–60 s</td><td>+200 m</td><td>10 m/s</td><td>schnell vorwärts (steil)</td></tr>
@@ -232,6 +268,22 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <p style="margin:6px 0 0">Einheit von a: <b>m/s²</b> („Meter pro Sekunde pro Sekunde“). Negative Beschleunigung = <b>Bremsen</b>.</p>
   <p style="margin:6px 0 0"><b>Woher kommt s = a·t²/2?</b> Im t-v-Diagramm ist die Linie schräg (v = a·t). Die Fläche darunter ist ein <b>Dreieck</b>: Grundlinie t mal Höhe v durch 2 = v·t/2 = a·t·t/2 = a·t²/2.</p>
  </div>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">a = Δv / Δt</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>a</b></td><td>Beschleunigung (acceleration)</td><td>m/s²</td></tr><tr><td><b>Δv</b></td><td>Änderung der Geschwindigkeit (Ende − Anfang)</td><td>m/s</td></tr><tr><td><b>Δt</b></td><td>dafür benötigte Zeit</td><td>s</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Beschleunigung ist „Geschwindigkeits-Änderung pro Sekunde“. a = 3 m/s² heißt: <b>jede Sekunde 3 m/s mehr</b>. Darum die komische Einheit: (m/s) / s = m/s².</p>
+ <p><b>🔄 Umstellen:</b> Δv = a · Δt, &nbsp;Δt = Δv / a (wieder das Merkdreieck mit Δv oben).</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Von 36 km/h auf 72 km/h in 4 s: 10 m/s → 20 m/s, Δv = 10 m/s → a = 10 / 4 = <b>2,5 m/s²</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> km/h nicht umgerechnet! Mit km/h kommt eine falsche Zahl heraus. Bremsen: Δv ist negativ → a ist negativ.</p></details><details class="fxd"><summary><span class="fxf">v = a · t &nbsp;(Start aus dem Stillstand)</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>v</b></td><td>Geschwindigkeit nach der Zeit t</td><td>m/s</td></tr><tr><td><b>a</b></td><td>Beschleunigung</td><td>m/s²</td></tr><tr><td><b>t</b></td><td>Zeit seit dem Start</td><td>s</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Jede Sekunde kommt a dazu. Nach t Sekunden also t-mal a. Das ist nur a = Δv / Δt umgestellt, mit Start bei v = 0.</p>
+ <p><b>🔄 Umstellen:</b> t = v / a, &nbsp;a = v / t</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> a = 4 m/s², nach 5 s: v = 4 · 5 = <b>20 m/s</b> = 72 km/h.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Mit s = a · t² / 2 verwechseln. <b>v</b> wächst einfach mit t, der <b>Weg</b> mit t².</p></details><details class="fxd"><summary><span class="fxf">s = a · t² / 2 &nbsp;(Start aus dem Stillstand)</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>s</b></td><td>zurückgelegter Weg</td><td>m</td></tr><tr><td><b>a</b></td><td>Beschleunigung</td><td>m/s²</td></tr><tr><td><b>t²</b></td><td>Zeit mal Zeit</td><td>s²</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Im t-v-Diagramm steigt die Linie schräg von 0 auf v = a · t. Der Weg ist die Fläche darunter, ein <b>Dreieck</b>: Grundlinie t · Höhe (a · t) / 2 = a · t² / 2. Das t kommt zweimal vor, darum das Quadrat.</p>
+ <p><b>🔄 Umstellen:</b> a = 2 · s / t² &nbsp;|&nbsp; t = √(2 · s / a) (·2, durch a, Wurzel ziehen)</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> a = 3 m/s², t = 4 s: s = 3 · 4² / 2 = 3 · 16 / 2 = <b>24 m</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Erst a · t rechnen und dann quadrieren: (3 · 4)² = 144 ist <b>falsch</b>. Nur t wird quadriert: zuerst 4² = 16, dann · 3, dann / 2.</p></details></div>
  <div class="box"><h3>Der Quadrat-Effekt (wichtig!)</h3>
   <p style="margin:0">Bei a = 5 m/s²: nach 1 s → 2,5 m, nach 2 s → 10 m, nach 3 s → 22,5 m, nach 4 s → 40 m. Doppelte Zeit = <b>vierfacher</b> Weg, weil t <b>im Quadrat</b> steht. Im t-s-Diagramm wird daraus eine <b>Parabel</b> (Kurve, die immer steiler wird).</p>
  </div>
@@ -255,6 +307,17 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <p style="margin:6px 0 0">Das sind dieselben Formeln wie in Kapitel 3, nur mit <b>g statt a</b>. Umformen nach t: ·2 → :g → Wurzel ziehen.</p>
   <p style="margin:6px 0 0"><b>Wichtig:</b> Ohne Luft fallen <b>alle Körper gleich schnell</b>, egal wie schwer: Feder und Hammer, Kugel und Blatt.</p>
  </div>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">s = g · t² / 2 &nbsp;und&nbsp; v = g · t</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>g</b></td><td>Fallbeschleunigung der Erde (gravity)</td><td>≈ 9,81 ≈ 10 m/s²</td></tr><tr><td><b>s</b></td><td>Fallhöhe / Fallweg</td><td>m</td></tr><tr><td><b>t</b></td><td>Fallzeit</td><td>s</td></tr><tr><td><b>v</b></td><td>Geschwindigkeit nach t Sekunden</td><td>m/s</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Der freie Fall ist einfach eine gleichmäßig beschleunigte Bewegung, bei der die Erde beschleunigt. Darum sind es <b>dieselben Formeln wie in Kapitel 3</b>, nur mit g statt a. Jede Sekunde wird ein fallender Körper 10 m/s schneller.</p>
+ <p><b>🔄 Umstellen:</b> Fallzeit aus der Höhe: s = g · t² / 2 → ·2 → 2s = g · t² → :g → t² = 2s / g → Wurzel → <b>t = √(2s / g)</b></p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Ein Stein fällt 3 s: s = 10 · 9 / 2 = <b>45 m</b>, v = 10 · 3 = <b>30 m/s</b> (108 km/h!). Aus 20 m Höhe: t = √(40 / 10) = √4 = <b>2 s</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Die Wurzel vergessen: t² = 4 heißt t = <b>2</b>, nicht 4. Und: Die Masse kommt in keiner Formel vor, weil alles gleich schnell fällt (ohne Luft).</p></details><details class="fxd"><summary><span class="fxf">Senkrechter Wurf nach oben: Steigzeit t = v₀ / g, Höhe h = v₀² / (2g)</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>v₀</b></td><td>Abwurfgeschwindigkeit („v null“ = am Anfang)</td><td>m/s</td></tr><tr><td><b>h</b></td><td>größte Höhe</td><td>m</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> g bremst den Ball jede Sekunde um 10 m/s, bis er oben 0 m/s hat. Bei v₀ = 30 m/s dauert das 3 s. Danach fällt er genauso lang wieder herunter: Der Wurf ist <b>symmetrisch</b>.</p>
+ <p><b>🔄 Umstellen:</b> v₀ = g · t<sub>Steig</sub> &nbsp;|&nbsp; Gesamtflugzeit = 2 · t<sub>Steig</sub></p>
+ <p class="fxb"><b>✏️ Beispiel:</b> v₀ = 20 m/s: Steigzeit 2 s, Höhe = 20² / 20 = <b>20 m</b> (Kontrolle: Fall aus 2 s = 10 · 4 / 2 = 20 m ✔).</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Glauben, oben sei die Beschleunigung null. Nein: <b>v</b> ist oben null, g wirkt die ganze Zeit.</p></details></div>
  <div class="box"><h3>Wurf nach oben (E 14)</h3>
   <p style="margin:0">Ein Ball wird senkrecht hochgeworfen und landet nach 6 s wieder. Die Bewegung ist <b>symmetrisch</b>: 3 s hinauf, 3 s hinunter. Jede Sekunde ändert sich die Geschwindigkeit um 10 m/s: 30 → 20 → 10 → <b>0 (oben)</b> → −10 → −20 → −30 m/s. Höhe = Fall aus 3 s: s = 10 · 3² / 2 = <b>45 m</b>. Abwurfgeschwindigkeit = g · 3 s = 30 m/s.</p>
  </div>
@@ -280,6 +343,17 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <p style="margin:6px 0 0"><b>Herleitung</b> (aus deiner Mitschrift): Bremszeit t = v / a in s = a·t²/2 einsetzen → s = a/2 · v²/a² = <b>v² / 2a</b>.</p>
   <p style="margin:6px 0 0"><b>Der Bremsweg steigt quadratisch mit der Geschwindigkeit:</b> doppelt so schnell → <b>4-facher</b> Bremsweg, dreimal so schnell → <b>9-facher</b> Bremsweg.</p>
  </div>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">s = v² / (2 · a)</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>s</b></td><td>Bremsweg</td><td>m</td></tr><tr><td><b>v</b></td><td>Geschwindigkeit beim Bremsbeginn</td><td>m/s</td></tr><tr><td><b>a</b></td><td>Bremsverzögerung (wie stark gebremst wird)</td><td>m/s²</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Zwei Formeln kombiniert: Die Bremszeit ist t = v / a. Das in s = a · t² / 2 eingesetzt: s = a · (v/a)² / 2 = a · v² / a² / 2 = <b>v² / (2a)</b>. Vorteil: Man braucht die Zeit nicht.<br>Bildlich: Wer doppelt so schnell ist, braucht doppelt so lange zum Bremsen <b>und</b> fährt dabei im Schnitt doppelt so schnell: 2 · 2 = <b>4-facher</b> Bremsweg.</p>
+ <p><b>🔄 Umstellen:</b> v = √(2 · a · s) (aus der Bremsspur die Geschwindigkeit berechnen, so macht es die Polizei!) &nbsp;|&nbsp; a = v² / (2s)</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> 50 km/h = 13,9 m/s, a = 6 m/s²: s = 13,9² / 12 = 193 / 12 ≈ <b>16 m</b>. Mit 100 km/h: ≈ <b>64 m</b> (4-mal so viel).</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Die <b>Klammer</b> vergessen: v² / 2 · a ist falsch gerechnet, richtig ist v² geteilt durch (2 · a). Und wieder: km/h zuerst in m/s!</p></details><details class="fxd"><summary><span class="fxf">Anhalteweg = Reaktionsweg + Bremsweg = v · t<sub>R</sub> + v² / (2a)</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>t<sub>R</sub></b></td><td>Reaktionszeit (ca. 1 s im Verkehr)</td><td>s</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Während der Reaktionszeit hat man noch nicht gebremst, man fährt gleichförmig weiter (Kapitel 1: s = v · t). Erst danach beginnt der Bremsweg.</p>
+ <p><b>🔄 Umstellen:</b> Beide Teile einzeln ausrechnen und addieren.</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> 20 m/s, 1 s Reaktion, a = 8 m/s²: 20 + 400 / 16 = 20 + 25 = <b>45 m</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Den Reaktionsweg vergessen, wenn nach dem <b>Anhalte</b>weg gefragt ist.</p></details></div>
  <div class="calc">
   <h3>Bremsweg-Rechner</h3>
   <div class="ctl"><label for="bv">Geschwindigkeit <output id="bvo"></output></label><input id="bv" type="range" min="10" max="150" step="5" value="50"></div>
@@ -304,6 +378,12 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
  <h2>6 · Ungleichmäßig beschleunigte Bewegung: Fall mit Luftwiderstand</h2>
  <p class="lead">In der Wirklichkeit bremst die <b>Luft</b>. Je schneller etwas fällt, desto stärker drückt die Luft dagegen. Irgendwann ist der Luftwiderstand so groß wie die Gewichtskraft: Dann wird der Körper <b>nicht mehr schneller</b>, er fällt mit gleichbleibender <b>Endgeschwindigkeit</b>.</p>
  <figure class="fig2"><svg id="lw" viewBox="0 0 520 250" role="img" aria-label="t-v-Diagramm: Fall ohne und mit Luftwiderstand"></svg><figcaption>Gestrichelt: ohne Luft (gerade Linie, gleichmäßig beschleunigt). Rot: mit Luft (Kurve wird flacher → ungleichmäßig beschleunigt, am Ende waagrecht).</figcaption></figure>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">F<sub>L</sub> wächst ungefähr mit v²</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>F<sub>L</sub></b></td><td>Luftwiderstandskraft</td><td>N (Newton)</td></tr><tr><td><b>v</b></td><td>Geschwindigkeit</td><td>m/s</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Je schneller man fällt, desto mehr Luftteilchen pro Sekunde muss man zur Seite drücken, und das auch noch heftiger. Darum wächst der Widerstand stark mit der Geschwindigkeit (doppelt so schnell → etwa 4-mal so viel Widerstand, wie beim Bremsweg).</p>
+ <p><b>🔄 Umstellen:</b> Keine Rechnung nötig. Wichtig ist der Ablauf: Am Anfang bremst die Luft kaum (fast freier Fall). Dann wird der Luftwiderstand größer, die Beschleunigung kleiner. Wenn <b>F<sub>L</sub> = F<sub>G</sub></b> (Gewichtskraft), ist die Gesamtkraft null → keine Beschleunigung mehr → konstante <b>Endgeschwindigkeit</b>.</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Fallschirmspringer: ohne Schirm ca. 200 km/h Endgeschwindigkeit, mit großem Schirm (riesige Schattenfläche) nur ca. 20 km/h.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Sagen „der Körper bleibt stehen“, wenn die Kräfte gleich sind. Nein: Er fällt weiter, aber <b>gleichbleibend schnell</b> (1. Newtonsches Axiom).</p></details></div>
  <div class="box merk"><h3>Merk dir: Die Luftwiderstandskraft hängt ab von …</h3>
   <ul><li><b>Geschwindigkeit</b> (je schneller, desto mehr, bei doppelter Geschwindigkeit ungefähr 4-mal so viel)</li><li><b>Schattenfläche</b> (Querschnittsfläche: Fallschirm offen = riesig)</li><li><b>Dichte der Luft</b> (oben im Gebirge dünner)</li><li><b>Form</b> (c<sub>w</sub>-Wert: Tropfenform klein, Fallschirm groß)</li></ul>
  </div>
@@ -330,6 +410,17 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
    <li><b>Im rechten Winkel:</b> Pythagoras! v<sub>ges</sub> = √(v₁² + v₂²). Den Winkel bekommst du mit tan α = Gegenkathete / Ankathete.</li>
   </ul>
  </div>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">v<sub>ges</sub> = √(v₁² + v₂²) &nbsp;(Pythagoras, bei rechtem Winkel)</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>v₁, v₂</b></td><td>die beiden Teil-Geschwindigkeiten, die im rechten Winkel zueinander stehen</td><td>m/s</td></tr><tr><td><b>v<sub>ges</sub></b></td><td>Gesamt-Geschwindigkeit (die schräge Seite)</td><td>m/s</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Hängt man die zwei Pfeile aneinander, entsteht ein <b>rechtwinkliges Dreieck</b>. Der Gesamtpfeil ist die längste Seite (Hypotenuse). Für die gilt der Satz des Pythagoras: a² + b² = c².</p>
+ <p><b>🔄 Umstellen:</b> Teilgeschwindigkeit gesucht: v₂ = √(v<sub>ges</sub>² − v₁²)</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> 3 m/s quer, 4 m/s Strömung: v = √(9 + 16) = √25 = <b>5 m/s</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Einfach addieren (3 + 4 = 7). Addieren darf man <b>nur</b>, wenn die Pfeile in dieselbe Richtung zeigen; entgegengesetzt: subtrahieren; im rechten Winkel: Pythagoras.</p></details><details class="fxd"><summary><span class="fxf">tan α = Gegenkathete / Ankathete</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>α</b></td><td>Winkel (alpha) zwischen Fahrtrichtung und Gesamtrichtung</td><td>°</td></tr><tr><td><b>tan</b></td><td>Tangens (Taste am Taschenrechner)</td><td>–</td></tr><tr><td><b>tan⁻¹</b></td><td>Umkehrung: aus dem Wert den Winkel holen (SHIFT + tan)</td><td>–</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Wie stark der Gesamtpfeil zur Seite kippt, hängt davon ab, wie groß die Strömung im Vergleich zur eigenen Geschwindigkeit ist. Genau dieses Verhältnis ist der Tangens.</p>
+ <p><b>🔄 Umstellen:</b> α = tan⁻¹(Gegenkathete / Ankathete)</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Boot 1 m/s quer, Fluss 5 m/s: tan α = 5 / 1 = 5 → α = tan⁻¹(5) ≈ <b>78,7°</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Gegen- und Ankathete vertauschen. Die <b>Ankathete</b> liegt am Winkel an (die Richtung, in die das Boot steuert), die <b>Gegenkathete</b> liegt gegenüber (die Strömung).</p></details></div>
  <figure class="fig2"><svg id="fluss" viewBox="0 0 520 230" role="img" aria-label="Boot überquert einen Fluss: Vektoraddition"></svg><figcaption>Das Boot fährt mit 1 m/s quer, der Fluss zieht mit 5 m/s. Zusammen: 5,1 m/s, schräg flussabwärts.</figcaption></figure>
  <div class="his"><div class="q">Deine Beispiele</div>
   <div class="a">„Zeitung: 10 m/s hinauf + 10 m/s seitlich = √(10² + 10²) = 14,14 m/s“</div><div class="good">✔ Richtig.</div>
@@ -364,6 +455,17 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <div class="cols2"><div><b>→ waagrecht (gleichförmig)</b><p class="f">s<sub>x</sub> = v₀ · t</p><p class="f">v<sub>x</sub> = v₀ (bleibt gleich!)</p></div><div><b>↓ senkrecht (freier Fall)</b><p class="f">s<sub>y</sub> = g · t² / 2</p><p class="f">v<sub>y</sub> = g · t</p></div></div>
   <p style="margin:6px 0 0"><b>Aufprallgeschwindigkeit:</b> v<sub>ges</sub> = √(v<sub>x</sub>² + v<sub>y</sub>²) (Pythagoras).<br><b>Lösungsweg:</b> Fast immer zuerst die <b>Fallzeit t aus der Höhe</b> (t = √(2h / g)), dann damit die Weite.</p>
  </div>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">Zwei Spalten: s<sub>x</sub> = v₀ · t &nbsp;|&nbsp; s<sub>y</sub> = g · t² / 2</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>x</b></td><td>waagrechte Richtung (→)</td><td>–</td></tr><tr><td><b>y</b></td><td>senkrechte Richtung (↓)</td><td>–</td></tr><tr><td><b>v₀</b></td><td>Abwurfgeschwindigkeit (waagrecht)</td><td>m/s</td></tr><tr><td><b>s<sub>x</sub></b></td><td>Wurfweite</td><td>m</td></tr><tr><td><b>s<sub>y</sub></b></td><td>Fallhöhe</td><td>m</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Unabhängigkeitsprinzip (Kapitel 8): Waagrecht wirkt keine Kraft → <b>gleichförmig</b> (Kapitel 1). Senkrecht zieht die Erde → <b>freier Fall</b> (Kapitel 4). Der Wurf ist also nur zwei alte Bekannte gleichzeitig! Das Einzige, was beide verbindet, ist die <b>Zeit t</b>.</p>
+ <p><b>🔄 Umstellen:</b> Typischer Weg: Höhe bekannt → <b>t = √(2h / g)</b> → Weite s<sub>x</sub> = v₀ · t. Weite und Zeit bekannt → v₀ = s<sub>x</sub> / t.</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Klippe 45 m, v₀ = 8 m/s: t = √(90 / 10) = 3 s → s<sub>x</sub> = 8 · 3 = <b>24 m</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Die Weite mit der Höhe ausrechnen wollen, ohne vorher t zu bestimmen. Merke: <b>„Ohne Zeit kein Weit.“</b></p></details><details class="fxd"><summary><span class="fxf">Aufprall: v<sub>x</sub> = v₀, &nbsp;v<sub>y</sub> = g · t, &nbsp;v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>v<sub>x</sub></b></td><td>waagrechte Geschwindigkeit (bleibt immer gleich)</td><td>m/s</td></tr><tr><td><b>v<sub>y</sub></b></td><td>senkrechte Geschwindigkeit (wächst wie beim Fall)</td><td>m/s</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Beim Aufprall hat der Körper zwei Geschwindigkeiten gleichzeitig, die im rechten Winkel stehen. Die Gesamtgeschwindigkeit ist wieder <b>Pythagoras</b> (Kapitel 7).</p>
+ <p><b>🔄 Umstellen:</b> v<sub>y</sub> = √(v² − v<sub>x</sub>²), falls die Gesamtgeschwindigkeit gegeben ist.</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> v₀ = 8 m/s, Fallzeit 3 s: v<sub>y</sub> = 30 m/s → v = √(64 + 900) = √964 ≈ <b>31 m/s</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> v<sub>x</sub> + v<sub>y</sub> einfach addieren (8 + 30 = 38). Falsch, weil die Pfeile im rechten Winkel stehen.</p></details></div>
  <div class="sim">
   <h3>Wurf-Simulator</h3>
   <p class="ex" style="margin-top:0">Verändere Abwurfhöhe, Geschwindigkeit und Winkel. Für den waagrechten Wurf: Winkel 0°. Die Punkte zeigen die Position jede halbe Sekunde (g = 10 m/s²).</p>
@@ -403,6 +505,17 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <p style="margin:0">v<sub>x</sub> = v₀ · cos α &nbsp;|&nbsp; v<sub>y</sub> = v₀ · sin α &nbsp;|&nbsp; Steigzeit t = v<sub>y</sub> / g &nbsp;|&nbsp; Steighöhe h = v<sub>y</sub>² / (2g) &nbsp;|&nbsp; Wurfweite w = v₀² · sin(2α) / g</p>
   <p style="margin:6px 0 0"><b>Beispiel:</b> v₀ = 20 m/s, α = 45°: v<sub>x</sub> = v<sub>y</sub> ≈ 14,1 m/s, Steigzeit 1,41 s, Flugzeit 2,83 s, Höhe 10 m, Weite <b>40 m</b> (g = 10). Probier es im Simulator oben aus (Höhe 0, v₀ 20, Winkel 45°)!</p>
  </div>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">v<sub>x</sub> = v₀ · cos α &nbsp;|&nbsp; v<sub>y</sub> = v₀ · sin α</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>α</b></td><td>Abwurfwinkel</td><td>°</td></tr><tr><td><b>cos, sin</b></td><td>Kosinus, Sinus (Taschenrechner)</td><td>–</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Der schräge Abwurfpfeil v₀ wird in einen waagrechten und einen senkrechten Teil <b>zerlegt</b>, wie die zwei Seiten eines rechtwinkligen Dreiecks. Flacher Winkel → großer waagrechter Teil, steiler Winkel → großer senkrechter Teil.</p>
+ <p><b>🔄 Umstellen:</b> Kontrolle: v<sub>x</sub>² + v<sub>y</sub>² = v₀² (Pythagoras)</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> v₀ = 20 m/s, α = 30°: v<sub>x</sub> = 20 · 0,87 ≈ 17,3 m/s, v<sub>y</sub> = 20 · 0,5 = 10 m/s.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Taschenrechner im falschen Modus (RAD statt <b>DEG</b>). Test: sin 30 muss 0,5 ergeben.</p></details><details class="fxd"><summary><span class="fxf">Steigzeit t = v<sub>y</sub> / g, &nbsp;Steighöhe h = v<sub>y</sub>² / (2g), &nbsp;Wurfweite w = v<sub>x</sub> · 2t</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>t</b></td><td>Zeit bis zum höchsten Punkt</td><td>s</td></tr><tr><td><b>h</b></td><td>größte Höhe</td><td>m</td></tr><tr><td><b>w</b></td><td>Wurfweite (Boden zu Boden)</td><td>m</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Senkrecht ist es ein Wurf nach oben (Kapitel 4): g bremst v<sub>y</sub> bis 0, dann fällt der Ball gleich lang zurück → Flugzeit 2t. Waagrecht fliegt er währenddessen gleichförmig mit v<sub>x</sub> weiter.</p>
+ <p><b>🔄 Umstellen:</b> Kurzformel für die Weite: w = v₀² · sin(2α) / g. Bei 45° ist sin 90° = 1, das ist der größte Wert → <b>45° fliegt am weitesten</b>.</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> v<sub>x</sub> = 12 m/s, v<sub>y</sub> = 15 m/s: t = 1,5 s, h = 225 / 20 ≈ 11,3 m, w = 12 · 3 = <b>36 m</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Mit der Steigzeit statt der <b>ganzen</b> Flugzeit (2t) die Weite rechnen.</p></details></div>
  <div class="box"><h3>Warum im Sport nicht 45°? (Buch S. 54/55)</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Sportart</th><th>Winkel (laut Mitschrift)</th><th>Warum?</th></tr></thead><tbody>
    <tr><td>Weitsprung</td><td>ca. 20°</td><td>Bei steilerem Absprung müsste man langsamer anlaufen, man verliert mehr Geschwindigkeit, als man durch den Winkel gewinnt.</td></tr>
@@ -433,6 +546,22 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <div class="ax"><b>2. Grundgesetz (Aktionsprinzip)</b><p class="f">F = m · a</p><p>Für jede Geschwindigkeitsänderung braucht man eine <b>Kraft</b>. Doppelte Masse → doppelte Kraft für dieselbe Beschleunigung.</p><small>Einheit: <b>1 Newton (N) = 1 kg · m/s²</b>. 1.000 N = 1 kN.</small></div>
   <div class="ax"><b>3. Wechselwirkungsgesetz (actio = reactio)</b><p>Übt ein Körper A eine Kraft auf B aus, übt B eine <b>gleich große, entgegengesetzte</b> Kraft auf A aus. Kräfte treten immer <b>paarweise</b> auf.</p><small>Beispiele: Rakete stößt Gas nach hinten → wird nach vorne gedrückt. Vom Skateboard abspringen → Board rollt nach hinten.</small></div>
  </div>
+ <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">F = m · a</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>F</b></td><td>Kraft (force)</td><td>N (Newton)</td></tr><tr><td><b>m</b></td><td>Masse</td><td>kg</td></tr><tr><td><b>a</b></td><td>Beschleunigung</td><td>m/s²</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Je <b>schwerer</b> etwas ist und je <b>schneller</b> man es beschleunigen will, desto mehr Kraft braucht man. Einen Einkaufswagen schiebt man leicht an, ein Auto nicht. Daraus ist die Einheit definiert: 1 N ist die Kraft, die 1 kg mit 1 m/s² beschleunigt.</p>
+ <p><b>🔄 Umstellen:</b> Merkdreieck mit F oben: m = F / a, &nbsp;a = F / m</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Ein 1.200-kg-Auto beschleunigt mit 2,5 m/s²: F = 1200 · 2,5 = <b>3.000 N = 3 kN</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Masse in Gramm oder Tonnen einsetzen. Immer in <b>kg</b> umrechnen (1 t = 1.000 kg, 500 g = 0,5 kg).</p></details><details class="fxd"><summary><span class="fxf">F<sub>G</sub> = m · g</span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>F<sub>G</sub></b></td><td>Gewichtskraft (mit der die Erde zieht)</td><td>N</td></tr><tr><td><b>g</b></td><td>Fallbeschleunigung</td><td>≈ 10 m/s² (genau 9,81)</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Das ist F = m · a, nur mit der Beschleunigung, die die Erde jedem Körper gibt: g. Darum wiegt 1 kg auf der Erde ca. 10 N, auf dem Mond (g = 1,6) nur 1,6 N. Die <b>Masse</b> bleibt gleich, die <b>Gewichtskraft</b> ändert sich.</p>
+ <p><b>🔄 Umstellen:</b> m = F<sub>G</sub> / g</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Du mit 50 kg: F<sub>G</sub> = 50 · 10 = <b>500 N</b>.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Im Alltag sagt man „ich wiege 50 Kilo“, physikalisch ist das die <b>Masse</b>. Das Gewicht (die Kraft) wird in <b>Newton</b> angegeben.</p></details><details class="fxd"><summary><span class="fxf">actio = reactio: F<sub>A auf B</sub> = − F<sub>B auf A</sub></span></summary>
+ <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>−</b></td><td>Minus = genau entgegengesetzte Richtung</td><td>–</td></tr></tbody></table>
+ <p><b>💡 Warum stimmt das?</b> Man kann nicht drücken, ohne zurückgedrückt zu werden. Stößt du dich im Schwimmbad vom Beckenrand ab, drückst du gegen die Wand, und die Wand drückt dich gleich stark weg.</p>
+ <p><b>🔄 Umstellen:</b> Keine Rechnung: Die Gegenkraft hat <b>denselben Betrag</b> und die <b>entgegengesetzte Richtung</b>, sie wirkt aber auf den <b>anderen</b> Körper.</p>
+ <p class="fxb"><b>✏️ Beispiel:</b> Eine Rakete stößt Gas nach hinten aus, das Gas drückt die Rakete nach vorne.</p>
+ <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Glauben, die beiden Kräfte heben sich auf. Nein, sie wirken auf <b>verschiedene</b> Körper, darum können sich beide bewegen.</p></details></div>
  <div class="box merk"><h3>Kräfte: das Wichtigste</h3>
   <ul>
    <li><b>Gewichtskraft:</b> F<sub>G</sub> = m · g. Ein Körper mit 1 kg wird mit ca. <b>10 N</b> (9,81 N) nach unten gezogen. Du mit 50 kg: ca. 500 N.</li>
