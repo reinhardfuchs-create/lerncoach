@@ -124,7 +124,7 @@ details.sol p{margin:4px 0 0;background:var(--card);border-radius:8px;padding:8p
 .spick{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:14px 0}
 .spick div{background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--sea);border-radius:8px;padding:8px 12px}
 .spick b{display:block;font:700 18px "Barlow Condensed",sans-serif;color:var(--sea)}
-.spick span{font-size:15px}
+.spick span{font-size:15px;line-height:1.6;display:block}
 .tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .tip{background:var(--card);border:1.5px solid var(--line);border-left:5px solid #f2a33a;border-radius:10px;padding:10px 14px}
 .tip b{font:700 19px "Barlow Condensed",sans-serif;color:var(--sea)}.tip p{margin:4px 0 0;font-size:16px}
@@ -619,20 +619,20 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
  <h2>Formelkarte zum Auswendiglernen</h2>
  <p class="lead"><b>Lern-Trick:</b> Lies die Karte, decke sie zu und schreib alle Formeln auswendig auf ein leeres Blatt. Vergleiche. Was fehlt, morgen wieder. So wandert es ins Langzeitgedächtnis.</p>
  <div class="spick">
-  <div><b>Gleichförmig</b><span>v = s / t · s = v · t</span></div>
-  <div><b>Umrechnen</b><span>m/s · 3,6 = km/h · km/h : 3,6 = m/s</span></div>
+  <div><b>Gleichförmig</b><span>v = s / t<br>s = v · t<br>t = s / v</span></div>
+  <div><b>Umrechnen</b><span>m/s → km/h: mal 3,6<br>km/h → m/s: durch 3,6</span></div>
   <div><b>t-s-Diagramm</b><span>Steigung = Geschwindigkeit</span></div>
   <div><b>t-v-Diagramm</b><span>Fläche unter der Linie = Weg</span></div>
-  <div><b>Beschleunigt</b><span>a = Δv / Δt · v = a · t · s = a · t² / 2</span></div>
-  <div><b>Freier Fall</b><span>g ≈ 9,81 ≈ 10 m/s² · s = g · t² / 2 · t = √(2s / g)</span></div>
-  <div><b>Bremsweg</b><span>s = v² / (2a) · doppelt so schnell → 4-facher Weg</span></div>
-  <div><b>Luftwiderstand</b><span>hängt ab von v, Schattenfläche, Luftdichte, Form (c<sub>w</sub>)</span></div>
-  <div><b>Vektoren</b><span>Pfeile aneinanderhängen · rechter Winkel: √(a² + b²), tan α</span></div>
+  <div><b>Beschleunigt</b><span>a = Δv / Δt<br>v = a · t<br>s = a · t² / 2</span></div>
+  <div><b>Freier Fall</b><span>g ≈ 9,81 ≈ 10 m/s²<br>v = g · t<br>s = g · t² / 2<br>t = √(2s / g)</span></div>
+  <div><b>Bremsweg</b><span>s = v² / (2a)<br>doppelt so schnell → 4-facher Weg</span></div>
+  <div><b>Luftwiderstand</b><span>hängt ab von: v, Schattenfläche, Luftdichte, Form (c<sub>w</sub>)</span></div>
+  <div><b>Vektoren</b><span>Pfeile aneinanderhängen<br>rechter Winkel: v = √(v₁² + v₂²)<br>Winkel: tan α = Gegenkathete / Ankathete</span></div>
   <div><b>Unabhängigkeit</b><span>→ und ↓ getrennt rechnen, dann zusammensetzen</span></div>
-  <div><b>Waagrechter Wurf</b><span>s<sub>x</sub> = v₀ · t · s<sub>y</sub> = g · t² / 2 · v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span></div>
-  <div><b>Schiefer Wurf</b><span>Parabel · oben v<sub>y</sub> = 0 · beste Weite bei 45°</span></div>
-  <div><b>Newton</b><span>1. Trägheit · 2. F = m · a · 3. actio = reactio</span></div>
-  <div><b>Gewichtskraft</b><span>F<sub>G</sub> = m · g · 1 kg ≈ 10 N · 1 N = 1 kg · m/s²</span></div>
+  <div><b>Waagrechter Wurf</b><span>s<sub>x</sub> = v₀ · t<br>s<sub>y</sub> = g · t² / 2<br>v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span></div>
+  <div><b>Schiefer Wurf</b><span>Bahn = Parabel<br>oben ist v<sub>y</sub> = 0<br>größte Weite bei 45°</span></div>
+  <div><b>Newton</b><span>1. Trägheitsgesetz<br>2. F = m · a<br>3. actio = reactio</span></div>
+  <div><b>Gewichtskraft</b><span>F<sub>G</sub> = m · g<br>1 kg ≈ 10 N<br>1 N = 1 kg · m/s²</span></div>
  </div>
  <div class="box"><h3>Rechenaufgaben richtig aufschreiben (gibt Punkte!)</h3>
   <ol style="margin:4px 0 0;padding-left:22px"><li><b>Gegeben:</b> alle Werte, sofort in m, s, m/s umrechnen</li><li><b>Gesucht:</b> was ist gefragt?</li><li><b>Formel</b> hinschreiben, dann umformen</li><li><b>Einsetzen</b> und rechnen</li><li><b>Antwortsatz mit Einheit</b> (und kurz prüfen: Ist das Ergebnis realistisch?)</li></ol>
