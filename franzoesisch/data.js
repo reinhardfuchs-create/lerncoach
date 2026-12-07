@@ -37,7 +37,7 @@ topics: [
   <p>⚠️ un/une/des/du → <b>de</b>: <i>J'ai un chien. → Je n'ai <b>pas de</b> chien.</i></p>`},
  {id:"questions", n:"Fragen stellen", icon:"❓",
   rappel:`<p>Drei Arten, dieselbe Frage zu stellen:</p>
-  <p>1. Stimme heben: <i>Tu viens ?</i> · 2. <b>Est-ce que</b>: <i>Est-ce que tu viens ?</i> · 3. Umstellen: <i>Viens-tu ?</i></p>
+  <p>1. Stimme heben: <i>Tu viens ?</i><br>2. <b>Est-ce que</b>: <i>Est-ce que tu viens ?</i><br>3. Umstellen: <i>Viens-tu ?</i></p>
   <p><b>Fragewörter</b>: où (wo/wohin) · quand (wann) · comment (wie) · pourquoi (warum, Antwort: parce que) · qui (wer) · combien (wie viel) · <b>qu'est-ce que</b> (was) · quel/quelle (welche/r)</p>
   <p><i>Où est-ce que tu habites ? Qu'est-ce que tu fais ? Quelle heure est-il ?</i></p>`},
  {id:"pc_avoir", n:"Passé composé mit avoir", icon:"⏪",

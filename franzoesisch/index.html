@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Français">
 <meta name="theme-color" content="#1d2f6f">
-<title>Français avec Elsa · Lerncoach</title>
+<title>Français avec Elsa – Lerncoach</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Französisch-Coach: Reise durch Frankreich, jeden Tag eine Postkarte */
@@ -306,7 +306,7 @@ function finish(){$("#fb").classList.remove("on");const first=!doneToday(),d=tod
  const before=lvl().L;save();const after=lvl().L,up=after[1]!==before[1]&&first;
  const pct=M.ok+M.no?Math.round(M.ok/(M.ok+M.no)*100):100,vt=vocabToday();
  const msg=pct===100?"Perfekte Runde! Wahnsinn! 🤩":pct>=80?"Starke Leistung! 💪":pct>=60?"Gut gemacht, du wirst immer besser!":"Dranbleiben lohnt sich, jede Runde macht dich besser!";
- $("#app").innerHTML=`<div class="wrap" style="padding-top:28px"><div class="card sum"><h2>Mission accomplie !</h2><p>${msg}</p><div class="stars pop">+${M.stars} ⭐</div><p class="note">${M.ok} richtig · ${M.no} zum Üben${M.best>=3?` · beste Combo 🔥×${M.best}`:""}${M.rev?` · ${M.rev} Revanche gewonnen`:""}</p>${streakMsg?`<p><b>${streakMsg}</b></p>`:""}${up?`<p><b>Neues Level: ${after[2]} ${after[1]}!</b></p>`:""}</div>
+ $("#app").innerHTML=`<div class="wrap" style="padding-top:28px"><div class="card sum"><h2>Mission accomplie !</h2><p>${msg}</p><div class="stars pop">+${M.stars} ⭐</div><p class="note">${M.ok} richtig | ${M.no} zum Üben${M.best>=3?` | beste Combo 🔥×${M.best}`:""}${M.rev?` | ${M.rev} Revanche gewonnen`:""}</p>${streakMsg?`<p><b>${streakMsg}</b></p>`:""}${up?`<p><b>Neues Level: ${after[2]} ${after[1]}!</b></p>`:""}</div>
  ${newCard!=null?`<div class="card"><h3 style="margin-bottom:10px">📬 Du hast Post!</h3><div class="flip">${pcard(newCard)}</div><p class="note" style="margin:10px 0 0">Sprich den Satz auf der Karte laut nach: <button class="w" id="sayc" style="border:0;background:var(--tint);border-radius:8px;padding:2px 8px;font-weight:800;color:var(--bleu2)">🔊 anhören</button></p></div>`:""}
  ${vt?"":`<a class="big blue" href="../vokabeln/index.html?lang=fr" style="margin-bottom:10px">📚 Jetzt noch 5 Minuten Vokabeln</a>`}<button class="big ${vt?"":"green"}" id="home">Fertig</button></div>`;
  tone(true);confetti(first?48:20);if(up)setTimeout(()=>confetti(40,["🏆","⭐","🎉"]),900);
