@@ -47,8 +47,10 @@ mark.lch[data-c=g]{background:#ffe066}mark.lch[data-c=n]{background:#a6e9b4}mark
 .lctoast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:60;background:#1d2730;color:#fff;border-radius:12px;padding:12px 16px;font:600 15px/1.4 "Source Sans 3",system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center}
 .lctoast button{font:inherit;background:#fff;color:#1d2730;border:0;border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer;flex:none}
 .lcmmb{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;font:700 16px "Source Sans 3",system-ui,sans-serif;background:#ffe066;color:#1d2730;border:2px solid #1d2730;border-radius:999px;padding:10px 18px;min-height:48px;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
-body.lc-mm section[id]{touch-action:none;-webkit-user-select:none;user-select:none;cursor:text}
+body.lc-mm section[id]{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:text}
+body.lc-mm.lc-pen section[id]{touch-action:none}
 body.lc-mm section[id] .lcn canvas{touch-action:none}
+.lcbar .tx:disabled{opacity:.45}
 ::highlight(lcprev){background-color:var(--lcprev,#ffe066);color:#111}
 .lcbar.lcmm .sw[aria-pressed=true]{transform:scale(1.12)}
 @media print{.lcmmb{display:none!important}}
@@ -84,7 +86,7 @@ function restore(){let lost=0;for(const h of HL){const root=document.getElementB
 
 function addHL(range,c){const root=rootOf(range.commonAncestorContainer);if(!root)return;const o=rangeToOffsets(range,root);if(!o)return;const txt=joined(o.L),q=txt.slice(o.s,o.e);if(!q.trim())return;
  const id="h"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);const h={id,r:root.id,c,q,s:o.s,pre:txt.slice(Math.max(0,o.s-32),o.s),suf:txt.slice(o.e,o.e+32)};
- HL.push(h);ls.set(KH,HL);wrap(root,o.s,o.e,id,c);updFab()}
+ HL.push(h);ls.set(KH,HL);wrap(root,o.s,o.e,id,c);updFab();return id}
 function delHL(id){for(const m of document.querySelectorAll(`mark.lch[data-id="${id}"]`)){const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize()}HL=HL.filter(h=>h.id!==id);ls.set(KH,HL);updFab()}
 function recolor(id,c){for(const m of document.querySelectorAll(`mark.lch[data-id="${id}"]`))m.dataset.c=c;const h=HL.find(x=>x.id===id);if(h){h.c=c;ls.set(KH,HL)}}
 
@@ -101,7 +103,7 @@ bar.addEventListener("mousedown",e=>e.preventDefault());
 bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.a==="x"){hideBar();return}
  if(bar.dataset.mode==="old"&&curMark){if(b.dataset.a==="del")delHL(curMark);else if(b.dataset.c)recolor(curMark,b.dataset.c);hideBar();return}
- if(b.dataset.c&&lastRange){addHL(lastRange,b.dataset.c);const s=getSelection();if(s)s.removeAllRanges();lastRange=null;hideBar();if(!ls.get("lc-hl-tip",0)){ls.set("lc-hl-tip",1);toast("Markiert! Antippen der Markierung: Farbe ändern oder entfernen. Alle Markierungen: Knopf unten rechts.")}}});
+ if(b.dataset.c&&lastRange){const nid=addHL(lastRange,b.dataset.c);if(nid)undoStack.push(nid);const s=getSelection();if(s)s.removeAllRanges();lastRange=null;hideBar();if(!ls.get("lc-hl-tip",0)){ls.set("lc-hl-tip",1);toast("Markiert! Antippen der Markierung: Farbe ändern oder entfernen. Alle Markierungen: Knopf unten rechts.")}}});
 document.addEventListener("selectionchange",()=>{if(mmOn)return;const s=getSelection();if(!s||s.rangeCount===0||s.isCollapsed){if(bar.dataset.mode==="new")setTimeout(()=>{const s2=getSelection();if(!s2||s2.isCollapsed)hideBar()},250);return}
  const r=s.getRangeAt(0),a=rootOf(r.startContainer),b=rootOf(r.endContainer);if(!a||a!==b||skipped(r.commonAncestorContainer))return;
  if(!r.toString().trim())return;lastRange=r.cloneRange();showBar("new")});
@@ -110,12 +112,12 @@ document.addEventListener("click",e=>{const m=e.target.closest&&e.target.closest
 /* =================== MARKER-MODUS (über den Text streichen) =================== */
 const mmBtn=document.createElement("button");mmBtn.type="button";mmBtn.className="lcmmb";mmBtn.textContent="🖍 Markieren";document.body.appendChild(mmBtn);
 const mmBar=document.createElement("div");mmBar.className="lcbar lcmm";mmBar.setAttribute("role","toolbar");mmBar.setAttribute("aria-label","Marker-Modus");document.body.appendChild(mmBar);
-let mmOn=false,mmCol=ls.get("lc-mm-col","g");
-function mmDraw(){mmBar.innerHTML=`<span>🖍 Streichen:</span>`+Object.entries(COL).map(([k,[n,c]])=>`<button type="button" class="sw" data-c="${k}" aria-label="${n}" aria-pressed="${k===mmCol}" style="background:${c}${k===mmCol?";outline:3px solid #ffd34d;outline-offset:2px":""}"></button>`).join("")+`<button type="button" class="tx" data-a="off">Fertig</button>`}
-function mmSet(on){mmOn=on;document.body.classList.toggle("lc-mm",on);mmBar.classList.toggle("on",on);mmBtn.style.display=on?"none":"";fab.style.visibility=on?"hidden":"";if(on){hideBar();mmDraw();if(!ls.get("lc-mm-tip",0)){ls.set("lc-mm-tip",1);toast("Marker an: Mit dem Stift (oder Finger, waagrecht) über den Text streichen. Zum Scrollen mit dem Finger senkrecht wischen. „Fertig“ schaltet den Marker aus.","Los geht's")}}}
+let undoStack=[],mmOn=false,mmCol=ls.get("lc-mm-col","g");
+function mmDraw(){mmBar.innerHTML=`<span>🖍 Streichen:</span>`+Object.entries(COL).map(([k,[n,c]])=>`<button type="button" class="sw" data-c="${k}" aria-label="${n}" aria-pressed="${k===mmCol}" style="background:${c}${k===mmCol?";outline:3px solid #ffd34d;outline-offset:2px":""}"></button>`).join("")+`<button type="button" class="tx" data-a="undo" aria-label="Letzte Markierung rückgängig"${undoStack.length?"":" disabled"}>↶ Zurück</button><button type="button" class="tx" data-a="off">Fertig</button>`}
+function mmSet(on){mmOn=on;document.body.classList.toggle("lc-mm",on);document.body.classList.toggle("lc-pen",!!penSeen);mmBar.classList.toggle("on",on);mmBtn.style.display=on?"none":"";fab.style.visibility=on?"hidden":"";if(on){hideBar();mmDraw();if(!ls.get("lc-mm-tip",0)){ls.set("lc-mm-tip",1);toast("Marker an: Mit dem Stift (oder Finger, waagrecht) über den Text streichen. Zum Scrollen mit dem Finger senkrecht wischen. „Fertig“ schaltet den Marker aus.","Los geht's")}}}
 mmBtn.onclick=()=>mmSet(true);
 mmBar.addEventListener("pointerdown",e=>e.preventDefault());
-mmBar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a==="off"){mmSet(false);return}if(b.dataset.c){mmCol=b.dataset.c;ls.set("lc-mm-col",mmCol);mmDraw()}});
+mmBar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a==="off"){mmSet(false);return}if(b.dataset.a==="undo"){const id=undoStack.pop();if(id)delHL(id);mmDraw();return}if(b.dataset.c){mmCol=b.dataset.c;ls.set("lc-mm-col",mmCol);mmDraw()}});
 
 function caretAt(x,y){if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);return p&&p.offsetNode?[p.offsetNode,p.offset]:null}if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);return r?[r.startContainer,r.startOffset]:null}return null}
 const WORD=/[\p{L}\p{N}\-]/u;
@@ -125,7 +127,7 @@ const HLAPI=!!(window.CSS&&CSS.highlights&&window.Highlight);
 function preview(r){if(HLAPI){CSS.highlights.delete("lcprev");if(r){document.documentElement.style.setProperty("--lcprev",COL[mmCol][1]);CSS.highlights.set("lcprev",new Highlight(r))}}else{const s=getSelection();s.removeAllRanges();if(r)s.addRange(r)}}
 let drag=null,mom=0;
 document.addEventListener("pointerdown",e=>{if(!mmOn||e.button>0)return;const sec=e.target.closest&&e.target.closest("section[id]");if(!sec||e.target.closest(".lcn,.lcbar"))return;
- if(e.pointerType==="pen"&&!penSeen){penSeen=1;ls.set("lc-pen",1)}
+ if(e.pointerType==="pen"&&!penSeen){penSeen=1;ls.set("lc-pen",1);document.body.classList.add("lc-pen")}
  cancelAnimationFrame(mom);
  const onText=!skipped(e.target);
  const fingerScroll=e.pointerType==="touch"&&(penSeen||!onText);
@@ -133,12 +135,12 @@ document.addEventListener("pointerdown",e=>{if(!mmOn||e.button>0)return;const se
 document.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
  if(!drag.moved&&Math.hypot(dx,dy)<8)return;drag.moved=true;
  if(drag.mode==="undecided")drag.mode=Math.abs(dy)>Math.abs(dx)*1.4?"scroll":"mark";
- if(drag.mode==="scroll"){const now=performance.now(),d=e.clientY-drag.ly;window.scrollBy(0,-d);drag.v=-d/Math.max(1,now-drag.lt);drag.ly=e.clientY;drag.lt=now;return}
+ if(drag.mode==="scroll"){if(!document.body.classList.contains("lc-pen"))return;const now=performance.now(),d=e.clientY-drag.ly;window.scrollBy({top:-d,behavior:"instant"});drag.v=-d/Math.max(1,now-drag.lt);drag.ly=e.clientY;drag.lt=now;return}
  if(!drag.start)return;const c=caretAt(e.clientX,e.clientY);if(!c)return;const r=mkRange(drag.start,c);if(!r)return;
  if(rootOf(r.startContainer)!==drag.sec||rootOf(r.endContainer)!==drag.sec)return;drag.range=r;preview(r);e.preventDefault()},true);
 function dragEnd(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
- if(d.mode==="scroll"&&d.moved){let v=d.v*16;const step=()=>{if(Math.abs(v)<.5)return;window.scrollBy(0,v);v*=.94;mom=requestAnimationFrame(step)};mom=requestAnimationFrame(step);return}
- preview(null);if(d.mode==="mark"&&d.range&&!d.range.collapsed&&d.range.toString().trim()){addHL(d.range,mmCol);const s=getSelection();if(s)s.removeAllRanges()}}
+ if(d.mode==="scroll"&&d.moved){if(!document.body.classList.contains("lc-pen"))return;let v=d.v*16;const step=()=>{if(Math.abs(v)<.5)return;window.scrollBy({top:v,behavior:"instant"});v*=.95;mom=requestAnimationFrame(step)};mom=requestAnimationFrame(step);return}
+ preview(null);if(d.mode==="mark"&&d.range&&!d.range.collapsed&&d.range.toString().trim()){const id=addHL(d.range,mmCol);if(id){undoStack.push(id);mmDraw()}const s=getSelection();if(s)s.removeAllRanges()}}
 document.addEventListener("pointerup",dragEnd,true);document.addEventListener("pointercancel",dragEnd,true);
 document.addEventListener("click",e=>{if(mmOn&&e.target.closest&&e.target.closest("section[id]")&&!e.target.closest("mark.lch,button,a,summary,input,textarea,select,[role=button],.lcn,label"))e.stopPropagation()},true);
 
