@@ -46,6 +46,12 @@ mark.lch[data-c=g]{background:#ffe066}mark.lch[data-c=n]{background:#a6e9b4}mark
 .lcn .hint{padding:0 14px 10px;font:14px "Source Sans 3",system-ui,sans-serif;color:var(--mute,#666)}
 .lctoast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:60;background:#1d2730;color:#fff;border-radius:12px;padding:12px 16px;font:600 15px/1.4 "Source Sans 3",system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3);max-width:min(560px,calc(100vw - 24px));display:flex;gap:12px;align-items:center}
 .lctoast button{font:inherit;background:#fff;color:#1d2730;border:0;border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer;flex:none}
+.lcmmb{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;font:700 16px "Source Sans 3",system-ui,sans-serif;background:#ffe066;color:#1d2730;border:2px solid #1d2730;border-radius:999px;padding:10px 18px;min-height:48px;box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer}
+body.lc-mm section[id]{touch-action:none;-webkit-user-select:none;user-select:none;cursor:text}
+body.lc-mm section[id] .lcn canvas{touch-action:none}
+::highlight(lcprev){background-color:var(--lcprev,#ffe066);color:#111}
+.lcbar.lcmm .sw[aria-pressed=true]{transform:scale(1.12)}
+@media print{.lcmmb{display:none!important}}
 @media print{.lcbar,.lcfab,.lclist,.lcn .tb,.lcn .hint{display:none!important}}
 `;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -96,10 +102,45 @@ bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return
  if(b.dataset.a==="x"){hideBar();return}
  if(bar.dataset.mode==="old"&&curMark){if(b.dataset.a==="del")delHL(curMark);else if(b.dataset.c)recolor(curMark,b.dataset.c);hideBar();return}
  if(b.dataset.c&&lastRange){addHL(lastRange,b.dataset.c);const s=getSelection();if(s)s.removeAllRanges();lastRange=null;hideBar();if(!ls.get("lc-hl-tip",0)){ls.set("lc-hl-tip",1);toast("Markiert! Antippen der Markierung: Farbe ändern oder entfernen. Alle Markierungen: Knopf unten rechts.")}}});
-document.addEventListener("selectionchange",()=>{const s=getSelection();if(!s||s.rangeCount===0||s.isCollapsed){if(bar.dataset.mode==="new")setTimeout(()=>{const s2=getSelection();if(!s2||s2.isCollapsed)hideBar()},250);return}
+document.addEventListener("selectionchange",()=>{if(mmOn)return;const s=getSelection();if(!s||s.rangeCount===0||s.isCollapsed){if(bar.dataset.mode==="new")setTimeout(()=>{const s2=getSelection();if(!s2||s2.isCollapsed)hideBar()},250);return}
  const r=s.getRangeAt(0),a=rootOf(r.startContainer),b=rootOf(r.endContainer);if(!a||a!==b||skipped(r.commonAncestorContainer))return;
  if(!r.toString().trim())return;lastRange=r.cloneRange();showBar("new")});
 document.addEventListener("click",e=>{const m=e.target.closest&&e.target.closest("mark.lch");if(!m)return;const s=getSelection();if(s&&!s.isCollapsed)return;curMark=m.dataset.id;showBar("old")});
+
+/* =================== MARKER-MODUS (über den Text streichen) =================== */
+const mmBtn=document.createElement("button");mmBtn.type="button";mmBtn.className="lcmmb";mmBtn.textContent="🖍 Markieren";document.body.appendChild(mmBtn);
+const mmBar=document.createElement("div");mmBar.className="lcbar lcmm";mmBar.setAttribute("role","toolbar");mmBar.setAttribute("aria-label","Marker-Modus");document.body.appendChild(mmBar);
+let mmOn=false,mmCol=ls.get("lc-mm-col","g");
+function mmDraw(){mmBar.innerHTML=`<span>🖍 Streichen:</span>`+Object.entries(COL).map(([k,[n,c]])=>`<button type="button" class="sw" data-c="${k}" aria-label="${n}" aria-pressed="${k===mmCol}" style="background:${c}${k===mmCol?";outline:3px solid #ffd34d;outline-offset:2px":""}"></button>`).join("")+`<button type="button" class="tx" data-a="off">Fertig</button>`}
+function mmSet(on){mmOn=on;document.body.classList.toggle("lc-mm",on);mmBar.classList.toggle("on",on);mmBtn.style.display=on?"none":"";fab.style.visibility=on?"hidden":"";if(on){hideBar();mmDraw();if(!ls.get("lc-mm-tip",0)){ls.set("lc-mm-tip",1);toast("Marker an: Mit dem Stift (oder Finger, waagrecht) über den Text streichen. Zum Scrollen mit dem Finger senkrecht wischen. „Fertig“ schaltet den Marker aus.","Los geht's")}}}
+mmBtn.onclick=()=>mmSet(true);
+mmBar.addEventListener("pointerdown",e=>e.preventDefault());
+mmBar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a==="off"){mmSet(false);return}if(b.dataset.c){mmCol=b.dataset.c;ls.set("lc-mm-col",mmCol);mmDraw()}});
+
+function caretAt(x,y){if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);return p&&p.offsetNode?[p.offsetNode,p.offset]:null}if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);return r?[r.startContainer,r.startOffset]:null}return null}
+const WORD=/[\p{L}\p{N}\-]/u;
+function snap(r){const s=r.startContainer,e=r.endContainer;if(s.nodeType===3){let o=r.startOffset;while(o>0&&WORD.test(s.data[o-1]))o--;r.setStart(s,o)}if(e.nodeType===3){let o=r.endOffset;while(o<e.data.length&&WORD.test(e.data[o]))o++;r.setEnd(e,o)}return r}
+function mkRange(a,b){const r=document.createRange();try{r.setStart(a[0],a[1]);r.setEnd(b[0],b[1]);if(r.collapsed&&!(a[0]===b[0]&&a[1]===b[1])){r.setStart(b[0],b[1]);r.setEnd(a[0],a[1])}}catch(e){return null}return snap(r)}
+const HLAPI=!!(window.CSS&&CSS.highlights&&window.Highlight);
+function preview(r){if(HLAPI){CSS.highlights.delete("lcprev");if(r){document.documentElement.style.setProperty("--lcprev",COL[mmCol][1]);CSS.highlights.set("lcprev",new Highlight(r))}}else{const s=getSelection();s.removeAllRanges();if(r)s.addRange(r)}}
+let drag=null,mom=0;
+document.addEventListener("pointerdown",e=>{if(!mmOn||e.button>0)return;const sec=e.target.closest&&e.target.closest("section[id]");if(!sec||e.target.closest(".lcn,.lcbar"))return;
+ if(e.pointerType==="pen"&&!penSeen){penSeen=1;ls.set("lc-pen",1)}
+ cancelAnimationFrame(mom);
+ const onText=!skipped(e.target);
+ const fingerScroll=e.pointerType==="touch"&&(penSeen||!onText);
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,ly:e.clientY,lt:performance.now(),v:0,mode:fingerScroll?"scroll":(e.pointerType==="touch"?"undecided":"mark"),sec,start:onText?caretAt(e.clientX,e.clientY):null,range:null,moved:false}},true);
+document.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.moved&&Math.hypot(dx,dy)<8)return;drag.moved=true;
+ if(drag.mode==="undecided")drag.mode=Math.abs(dy)>Math.abs(dx)*1.4?"scroll":"mark";
+ if(drag.mode==="scroll"){const now=performance.now(),d=e.clientY-drag.ly;window.scrollBy(0,-d);drag.v=-d/Math.max(1,now-drag.lt);drag.ly=e.clientY;drag.lt=now;return}
+ if(!drag.start)return;const c=caretAt(e.clientX,e.clientY);if(!c)return;const r=mkRange(drag.start,c);if(!r)return;
+ if(rootOf(r.startContainer)!==drag.sec||rootOf(r.endContainer)!==drag.sec)return;drag.range=r;preview(r);e.preventDefault()},true);
+function dragEnd(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;
+ if(d.mode==="scroll"&&d.moved){let v=d.v*16;const step=()=>{if(Math.abs(v)<.5)return;window.scrollBy(0,v);v*=.94;mom=requestAnimationFrame(step)};mom=requestAnimationFrame(step);return}
+ preview(null);if(d.mode==="mark"&&d.range&&!d.range.collapsed&&d.range.toString().trim()){addHL(d.range,mmCol);const s=getSelection();if(s)s.removeAllRanges()}}
+document.addEventListener("pointerup",dragEnd,true);document.addEventListener("pointercancel",dragEnd,true);
+document.addEventListener("click",e=>{if(mmOn&&e.target.closest&&e.target.closest("section[id]")&&!e.target.closest("mark.lch,button,a,summary,input,textarea,select,[role=button],.lcn,label"))e.stopPropagation()},true);
 
 /* Übersicht aller Markierungen */
 const fab=document.createElement("button");fab.type="button";fab.className="lcfab";document.body.appendChild(fab);
