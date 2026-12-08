@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geschichte-Test: Erster Weltkrieg und Zwischenkriegszeit – Lerncoach</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Elsa | Geschichte-Test 10.12.2026
+   VOICE: freundlich, klar, spannend erzählt; kurze Sätze, jeder Fachbegriff erklärt
+   IDEA: eine Domino-Kette von 1914 bis 1934: jeder Stein stößt den nächsten an
+   PICTURE: fallende Dominosteine mit Jahreszahlen
+   COLOUR and TYPE: Elsas Beere (#9a2f5a), Papier-Ton für Merkhilfen, Petrol für Verknüpfungen; Barlow Condensed + Source Sans 3
+   LAYOUT: Kopf mit Countdown, Überblick, Zeitstrahl, 9 Kapitel in 3 Stufen, Begriffe, Personen, Spiel, Probetest */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1720);--ink:light-dark(#0f1c26,#e7eef3);--mute:light-dark(#4c5d69,#9db0bd);--sea:light-dark(#9a2f5a,#f28dbb);--seabg:light-dark(#9a2f5a,#3a1426);--tint:light-dark(#f8ebf1,#2a1520);--line:light-dark(#d9c9d1,#3a2a33);--red:light-dark(#c62f25,#ff7a6e);--ok:light-dark(#1d7a4c,#6fd3a0);--card:light-dark(#ffffff,#10212c);--paper:light-dark(#fbf4e4,#2b2414);--paperline:light-dark(#d9b96a,#8a7337);--petrol:light-dark(#1f6f78,#7fd3dc);--petroltint:light-dark(#e6f3f4,#12303a);--lag-r:light-dark(#c62f25,#ff7a6e);--lag-s:light-dark(#2b2b2b,#d0d0d0);--lag-b:light-dark(#1f56a8,#8ab4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3,h4{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(30px,4vw,42px);color:var(--sea)}h3{font-size:24px;margin:22px 0 8px}h4{font-size:20px;margin:14px 0 4px}
+a{color:var(--sea)}
+p{margin:8px 0}
+.topbar{background:var(--bg);padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600}.topbar a{text-decoration:none;color:var(--sea);display:inline-flex;align-items:center;min-height:44px}
+.hero{background:var(--seabg);color:#fff;padding:clamp(24px,4vw,52px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero p{max-width:62ch;color:#f6dfe9}
+.count{display:inline-flex;align-items:baseline;gap:10px;margin-top:14px;background:#fff;color:#0f1c26;border-left:6px solid #d1342a;border-radius:8px;padding:10px 16px;font-weight:600}
+.count b{font:700 30px "Barlow Condensed",sans-serif;color:#9a2f5a}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.plan div{background:rgba(255,255,255,.12);border-radius:8px;padding:10px 12px;font-size:15px;color:#fbeef4;border:2px solid transparent}
+.plan div.now{border-color:#ffd34d;background:rgba(255,255,255,.2)}
+.plan b{display:block;color:#fff;font-size:16px}
+.domino{width:100%;max-width:470px;justify-self:center}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--sea);color:var(--sea)}
+nav a.t{background:var(--tint)}
+.mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(5vw,16px);background:var(--tint);font-size:15px}
+.mode button{font:600 15px "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.in{max-width:900px;margin:0 auto}
+.kick{font:700 15px "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.lead{font-size:19px;max-width:70ch}
+.lvl{display:inline-block;font:700 13px "Source Sans 3",sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin:18px 0 6px}
+.lvl.g{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.lvl.y{background:color-mix(in srgb,#d99a00 22%,var(--card));color:light-dark(#8a5d00,#ffd34d)}
+.l1{background:var(--card);border:2.5px solid var(--sea);border-radius:12px;padding:12px 18px}
+.l1 ul{margin:4px 0;padding-left:20px}.l1 li{margin:4px 0}
+details.l3{border:1.5px dashed var(--line);border-radius:12px;padding:4px 16px;margin:16px 0}
+details.l3>summary{cursor:pointer;font-weight:700;color:var(--sea);min-height:44px;display:flex;align-items:center;gap:8px}
+details.l3[open]{padding-bottom:12px}
+body.kurz .l2,body.kurz details.l3,body.kurz .quiz,body.kurz .his,body.kurz .lvl.y,body.kurz .opt{display:none}
+.merk{background:var(--paper);border:2px solid var(--paperline);border-radius:12px;padding:12px 18px;margin:16px 0}
+.merk h4{margin-top:0;color:light-dark(#7a5a10,#e8c66a)}
+.merk h4::before{content:"💡 "}
+.link{background:var(--petroltint);border-left:6px solid var(--petrol);border-radius:0 12px 12px 0;padding:10px 16px;margin:16px 0}
+.link h4{margin-top:0;color:var(--petrol)}.link h4::before{content:"🔗 "}
+.his{border-left:5px solid var(--line);background:var(--card);border-radius:0 10px 10px 0;padding:10px 16px;margin:12px 0;font-size:16px}
+.his b.t{display:block;font:700 19px "Barlow Condensed",sans-serif;color:var(--sea)}
+.ok{color:var(--ok);font-weight:700}.fix{color:var(--red);font-weight:700}
+.vid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.vid a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--red);color:#fff;border-radius:8px;padding:10px 14px;font-weight:600;min-height:44px}
+.vid a::before{content:"";border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--sea)}
+.scroll{overflow-x:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.panel h4{margin-top:0}
+.panel ul{margin:4px 0;padding-left:18px}
+.camp{border-radius:12px;padding:12px 14px;color:#fff}
+.camp h4{margin:0 0 6px;font-size:22px}.camp ul{margin:0;padding-left:18px}
+.camp.mm{background:light-dark(#3f4d5a,#3a4652)}.camp.en{background:light-dark(#9a2f5a,#6d2342)}
+.lager{border-top:8px solid var(--c);background:var(--card);border-radius:12px;padding:12px 14px;border-inline:1.5px solid var(--line);border-bottom:1.5px solid var(--line)}
+.lager h4{margin-top:0;color:var(--c)}
+.lager dl{margin:0;font-size:15px}.lager dt{font-weight:700;margin-top:6px}.lager dd{margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:12px 0}
+.chain span{background:var(--card);border:2px solid var(--sea);border-radius:10px;padding:8px 12px;font-weight:600;font-size:15px;display:flex;align-items:center}
+.chain i{font-style:normal;color:var(--sea);font-weight:700;display:flex;align-items:center}
+.stairs{list-style:none;margin:14px 0;padding:0;counter-reset:s}
+.stairs li{position:relative;margin:0 0 8px;padding:10px 14px 10px 56px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;margin-left:calc(var(--i)*14px)}
+.stairs li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--sea);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.stairs b{color:var(--sea)}
+@media(max-width:640px){.stairs li{margin-left:0}}
+.fig{margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:15px;color:var(--mute);padding:6px 4px 0}
+.quiz{margin-top:22px;border:2px dashed var(--sea);border-radius:12px;padding:16px 18px}
+.quiz h3{margin-top:0}
+.qq{margin:14px 0 0}
+.qq p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opts button{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
+.opts button:focus-visible,.btn:focus-visible,.fc:focus-visible,.yb:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opts button.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.ex{margin:6px 0 0;font-size:16px;color:var(--mute)}
+.score{font-weight:700;color:var(--sea);margin-top:12px;font-size:18px}
+.btn{font:600 16px "Source Sans 3",sans-serif;background:var(--sea);color:var(--bg);border:0;border-radius:8px;padding:12px 18px;min-height:44px;cursor:pointer}
+.btn.s{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.tl{list-style:none;padding:0;margin:10px 0}
+.tl .ph{font:700 22px "Barlow Condensed",sans-serif;color:#fff;background:var(--pc);border-radius:10px 10px 0 0;padding:8px 14px;margin-top:14px}
+.tl .ph small{font:600 14px "Source Sans 3",sans-serif;opacity:.9;display:block}
+.tl ul{list-style:none;margin:0;padding:6px 0 6px 0;border-left:4px solid var(--pc);background:var(--card);border-radius:0 0 10px 0}
+.tl li button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:5.6em 1fr;gap:8px;width:100%;padding:8px 14px;cursor:pointer;min-height:44px}
+.tl li button:hover,.tl li button:focus-visible{background:var(--tint)}
+.tl li button b{color:var(--pc);font-family:"Barlow Condensed",sans-serif;font-size:19px}
+.tl li .more{display:none;padding:0 14px 10px calc(5.6em + 22px);font-size:16px;color:var(--mute)}
+.tl li.open .more{display:block}
+.tl li .more a{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:14px}
+.fc{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;min-height:110px;cursor:pointer;display:flex;flex-direction:column;gap:6px;position:relative}
+.fc b{font:700 21px "Barlow Condensed",sans-serif;color:var(--sea);padding-right:26px}
+.fc span{font-size:15px;display:none}.fc.open span{display:block}
+.fc small{color:var(--mute);font-size:13px}
+.fc.open{border-color:var(--sea);background:var(--tint)}
+.fc.known{border-color:var(--ok)}
+.fc.known::after{content:"✓";position:absolute;right:12px;top:10px;color:var(--ok);font-weight:700;font-size:20px}
+.fc .kb{display:none;gap:6px;margin-top:4px}.fc.open .kb{display:flex}
+.fc .kb i{font-style:normal;font-weight:600;font-size:14px;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--card)}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.filt button{font:600 14px "Source Sans 3",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;min-height:40px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.person{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.person h4{margin:0;color:var(--sea);font-size:22px}
+.person .hook{font-weight:700;color:var(--petrol);font-size:15px}
+.person ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.game{background:var(--card);border:2.5px solid var(--sea);border-radius:14px;padding:16px 18px;margin-top:14px}
+.game .ev{font:700 clamp(24px,4vw,32px)/1.1 "Barlow Condensed",sans-serif;margin:8px 0 12px}
+.years{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.yb{font:700 18px "Barlow Condensed",sans-serif;color:var(--ink);background:var(--tint);border:1.5px solid var(--line);border-radius:8px;min-height:46px;cursor:pointer}
+.yb.r{background:var(--ok);color:#fff;border-color:var(--ok)}.yb.w{background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:560px){.years{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.prog{color:var(--mute);font-size:15px}
+.fb{min-height:1.6em;font-weight:600;margin-top:10px}
+.write{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.write p{margin:0 0 8px;font-weight:700}
+.write textarea{width:100%;min-height:90px;font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px}
+.write .sol{display:none;background:var(--tint);border-radius:8px;padding:10px 12px;margin-top:8px;font-size:16px}
+.write.show .sol{display:block}
+.write .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.links ul{margin:0;padding-left:20px}.links li{margin:5px 0}.links small{color:var(--mute)}
+.wiz{counter-reset:w;list-style:none;padding:0;margin:10px 0}
+.wiz li{counter-increment:w;position:relative;padding:8px 0 8px 44px}
+.wiz li::before{content:counter(w);position:absolute;left:0;top:6px;width:32px;height:32px;border-radius:50%;background:var(--petrol);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.poster{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.poster h4{margin-top:0}
+.poster .tag{display:inline-block;background:var(--tint);border-radius:6px;padding:1px 7px;margin:2px 2px 0 0;font-size:14px}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.domino{order:-1;max-width:340px}.plan{grid-template-columns:1fr}.two,.three{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700;color:var(--sea)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="topbar"><a href="../index.html#elsa/geschichte">← Lerncoach › Elsa › Geschichte</a></div>
+<header class="hero">
+ <div>
+  <h1>Geschichte-Test: Erster Weltkrieg und Zwischenkriegszeit</h1>
+  <p>20 Jahre, die Europa verändert haben: von den Schüssen in Sarajevo 1914 bis zum Bürgerkrieg in Österreich 1934. Du lernst zuerst das große Ganze, dann immer mehr Details. Jedes Kapitel hat drei Stufen, eine Merkhilfe und eine Verknüpfung zu anderen Kapiteln.</p>
+  <div class="count"><b id="cd">–</b><span id="cdt">bis zum Test am Donnerstag, 10. Dezember</span></div>
+  <div class="plan" id="plan">
+   <div data-d="2026-12-08"><b>Di 8.12.</b>Überblick, Zeitstrahl, Teil A: Kapitel 1–4 (Erster Weltkrieg)</div>
+   <div data-d="2026-12-09"><b>Mi 9.12.</b>Teil B: Kapitel 5–9, dann Begriffe und Personen. Abends: Zeitreise-Spiel und Probetest</div>
+   <div data-d="2026-12-10"><b>Do 10.12. früh</b>10 Minuten: Domino-Kette aufsagen, Modus „Nur Überblick“ durchlesen. Viel Glück!</div>
+  </div>
+ </div>
+ <svg class="domino" viewBox="0 0 480 330" role="img" aria-label="Domino-Kette: 1914 Krieg, 1918 Zerfall, 1922 Inflation, 1929 Krise, 1933 Parlament aus, 1934 Bürgerkrieg">
+<line x1="10" y1="240" x2="470" y2="240" stroke="rgba(255,255,255,.5)" stroke-width="3"/>
+<g font-family="Barlow Condensed,sans-serif" font-weight="700" text-anchor="middle">
+<g transform="translate(40 240) rotate(62)"><rect x="-19" y="-130" width="38" height="130" rx="6" fill="#fff"/><circle cx="0" cy="-95" r="5" fill="#9a2f5a"/><circle cx="0" cy="-35" r="5" fill="#9a2f5a"/><line x1="-13" y1="-65" x2="13" y2="-65" stroke="#9a2f5a" stroke-width="2"/></g>
+<text x="40" y="270" fill="#fff" font-size="22">1914</text><text x="40" y="294" fill="#ffd34d" font-size="17">Krieg</text>
+<g transform="translate(120 240) rotate(46)"><rect x="-19" y="-130" width="38" height="130" rx="6" fill="#fff"/><circle cx="0" cy="-95" r="5" fill="#9a2f5a"/><circle cx="0" cy="-35" r="5" fill="#9a2f5a"/><line x1="-13" y1="-65" x2="13" y2="-65" stroke="#9a2f5a" stroke-width="2"/></g>
+<text x="120" y="270" fill="#fff" font-size="22">1918</text><text x="120" y="294" fill="#ffd34d" font-size="17">Zerfall</text>
+<g transform="translate(200 240) rotate(32)"><rect x="-19" y="-130" width="38" height="130" rx="6" fill="#fff"/><circle cx="0" cy="-95" r="5" fill="#9a2f5a"/><circle cx="0" cy="-35" r="5" fill="#9a2f5a"/><line x1="-13" y1="-65" x2="13" y2="-65" stroke="#9a2f5a" stroke-width="2"/></g>
+<text x="200" y="270" fill="#fff" font-size="22">1922</text><text x="200" y="294" fill="#ffd34d" font-size="17">Inflation</text>
+<g transform="translate(280 240) rotate(19)"><rect x="-19" y="-130" width="38" height="130" rx="6" fill="#fff"/><circle cx="0" cy="-95" r="5" fill="#9a2f5a"/><circle cx="0" cy="-35" r="5" fill="#9a2f5a"/><line x1="-13" y1="-65" x2="13" y2="-65" stroke="#9a2f5a" stroke-width="2"/></g>
+<text x="280" y="270" fill="#fff" font-size="22">1929</text><text x="280" y="294" fill="#ffd34d" font-size="17">Krise</text>
+<g transform="translate(360 240) rotate(8)"><rect x="-19" y="-130" width="38" height="130" rx="6" fill="#fff"/><circle cx="0" cy="-95" r="5" fill="#9a2f5a"/><circle cx="0" cy="-35" r="5" fill="#9a2f5a"/><line x1="-13" y1="-65" x2="13" y2="-65" stroke="#9a2f5a" stroke-width="2"/></g>
+<text x="360" y="270" fill="#fff" font-size="22">1933</text><text x="360" y="294" fill="#ffd34d" font-size="15">Parlament</text>
+<g transform="translate(440 240) rotate(0)"><rect x="-19" y="-130" width="38" height="130" rx="6" fill="#ffd34d"/><circle cx="0" cy="-95" r="5" fill="#9a2f5a"/><circle cx="0" cy="-35" r="5" fill="#9a2f5a"/><line x1="-13" y1="-65" x2="13" y2="-65" stroke="#9a2f5a" stroke-width="2"/></g>
+<text x="440" y="270" fill="#fff" font-size="22">1934</text><text x="446" y="294" fill="#ffd34d" font-size="15">Bürgerkrieg</text>
+<text x="160" y="318" fill="#fff" font-size="15" font-family="Source Sans 3,sans-serif" font-weight="600" opacity=".85">jeder Stein stößt den nächsten an →</text></g></svg>
+</header>
+
+<nav aria-label="Kapitel"><div class="scroll">
+ <a class="t" href="#ueberblick">Überblick</a><a class="t" href="#zeitstrahl">Zeitstrahl</a><a href="#k1">1 Weg in den Krieg</a><a href="#k2">2 Schrecken des Kriegs</a><a href="#k3">3 Kriegsende und Folgen</a><a href="#k4">4 Neue Staaten</a><a href="#k5">5 Österreich nach 1918</a><a href="#k6">6 Wahlplakate</a><a href="#k7">7 Inflation</a><a href="#k8">8 Wirtschaftsmacht USA</a><a href="#k9">9 Weg in den Bürgerkrieg</a><a class="t" href="#personen">Personen</a><a class="t" href="#begriffe">57 Begriffe</a><a class="t" href="#verknuepfen">Verknüpfungen</a><a class="t" href="#merken">Merktipps</a><a class="t" href="#zeitreise">Zeitreise-Spiel</a><a class="t" href="#probetest">Probetest</a>
+</div></nav>
+<div class="mode" role="group" aria-label="Ansicht">
+ <span>Ansicht:</span><button type="button" id="mAll" aria-pressed="true">Alles (Überblick + Details)</button><button type="button" id="mKurz" aria-pressed="false">Nur Überblick (schnell wiederholen)</button>
+</div>
+
+<!-- ========== ÜBERBLICK ========== -->
+<section id="ueberblick"><div class="in">
+ <p class="kick">Start hier</p>
+ <h2>Die ganze Geschichte in 60 Sekunden</h2>
+ <p class="lead">Lies diese sieben Sätze laut vor. Wenn du sie frei erzählen kannst, hast du das Gerüst für den ganzen Test. Alles andere sind Details, die du an dieses Gerüst hängst.</p>
+ <ol class="wiz">
+  <li><b>1914</b> wird in Sarajevo der österreichische Thronfolger erschossen. Weil Europa in zwei Bündnisse geteilt ist, wird daraus ein Weltkrieg. Alle glauben: „Bis Weihnachten sind wir zurück.“</li>
+  <li>Stattdessen wird es ein <b>moderner Krieg</b> mit Schützengräben, Giftgas und Materialschlachten wie Verdun. Zu Hause hungern die Menschen.</li>
+  <li><b>1917</b> treten die USA in den Krieg ein, Russland steigt nach der Revolution aus. <b>1918</b> verlieren Deutschland und Österreich-Ungarn.</li>
+  <li>Österreich-Ungarn zerfällt in <b>neue Staaten</b>. Am 12. November 1918 wird die Republik Deutschösterreich ausgerufen. Der Vertrag von <b>Saint-Germain</b> (1919) verbietet den Anschluss an Deutschland.</li>
+  <li>Das kleine Österreich hat kaum Kohle, Essen und Geld. Das Geld wird wertlos (<b>Inflation</b>, 1922). Erst der <b>Schilling</b> (1925) hilft.</li>
+  <li>Die Menschen sind in drei <b>Lager</b> gespalten: Sozialdemokraten, Christlichsoziale, Deutschnationale. Sie haben eigene bewaffnete Gruppen. <b>1929</b> löst der Börsenkrach in New York eine Weltwirtschaftskrise aus.</li>
+  <li>Not und Hass wachsen: <b>1927</b> brennt der Justizpalast, <b>1933</b> schaltet Kanzler Dollfuß das Parlament aus, <b>1934</b> herrscht Bürgerkrieg. Die Demokratie ist am Ende.</li>
+ </ol>
+ <div class="merk">
+  <h4>Das Bild für den ganzen Stoff: eine Domino-Kette</h4>
+  <p>Jedes Ereignis stößt das nächste an: <b>Krieg</b> → <b>Zerfall</b> → <b>Not und Inflation</b> → <b>Wirtschaftskrise</b> → <b>Hass und Gewalt</b> → <b>Ende der Demokratie</b>. Wenn du im Test nicht weiterweißt, frag dich: „Welcher Dominostein hat diesen umgeworfen und welchen wirft er um?“ Genau das meint deine Lehrerin mit „Zusammenhänge erklären“.</p>
+ </div>
+ <div class="two">
+  <div class="panel"><h4>Teil A: Erster Weltkrieg (1914–1918)</h4><ul><li><a href="#k1">1 Der Weg in den Krieg</a>: Ursachen, Anlass, Bündnisse</li><li><a href="#k2">2 Die Schrecken des modernen Kriegs</a>: Fronten, Waffen, Heimatfront</li><li><a href="#k3">3 Kriegsende und Folgen für Österreich</a>: Republik, Friedensverträge</li><li><a href="#k4">4 Europa: neue Staaten</a></li></ul></div>
+  <div class="panel"><h4>Teil B: Zwischenkriegszeit (1918–1934)</h4><ul><li><a href="#k5">5 Österreich nach 1918</a>: Probleme, drei Lager</li><li><a href="#k6">6 Wahlplakate untersuchen</a></li><li><a href="#k7">7 Inflation</a>: Krone, Hyperinflation, Schilling</li><li><a href="#k8">8 Die Wirtschaftsmacht USA</a>: Boom, Krach, New Deal</li><li><a href="#k9">9 Der Weg in den Bürgerkrieg</a></li></ul></div>
+ </div>
+ <div class="merk">
+  <h4>Die vier „Jahreszeiten“ der 20 Jahre</h4>
+  <p><b>⛈ Gewitter (1914–1918):</b> der Krieg. <b>❄ Eiskalter Winter (1918–1922):</b> Zerfall, Hunger, Inflation. <b>🌱 Kurzer Frühling (1922–1929):</b> Völkerbund-Kredit, Schilling, „Goldene 20er“ in den USA. <b>🌪 Sturm (1929–1934):</b> Weltwirtschaftskrise, Gewalt, Bürgerkrieg, Diktatur.</p>
+ </div>
+</div></section>
+
+<!-- ========== ZEITSTRAHL ========== -->
+<section id="zeitstrahl"><div class="in">
+ <p class="kick">Überblick</p>
+ <h2>Zeitstrahl 1914–1934</h2>
+ <p class="lead">Tippe auf ein Ereignis: Du bekommst eine Kurz-Erklärung und den Weg zum passenden Kapitel. Die Farben zeigen die vier „Jahreszeiten“.</p>
+ <div id="tl" class="tl"></div>
+ <div class="merk">
+  <h4>9 Jahreszahlen als Anker</h4>
+  <p><b>14</b> Krieg beginnt | <b>18</b> Krieg aus, Republik | <b>19</b> Friedensverträge | <b>22</b> Hyperinflation | <b>25</b> Schilling | <b>27</b> Justizpalast brennt | <b>29</b> Börsenkrach | <b>33</b> Parlament ausgeschaltet | <b>34</b> Bürgerkrieg</p>
+  <p>Eselsbrücken: <b>1918 auf 1919</b>: „Erst Waffen weg, dann Unterschrift.“ <b>1925</b>: „Bei 25 werden 4 Nullen gestrichen“ (10.000 Kronen = 1 Schilling). <b>1929</b>: Die 9 sieht aus wie ein Kurs, der nach unten kippt. <b>33 und 34</b>: zwei Jahre hintereinander, zwei Schritte ins Ende der Demokratie.</p>
+ </div>
+</div></section>
+
+<!-- ========== K1 ========== -->
+<section id="k1"><div class="in">
+ <p class="kick">Teil A | Erster Weltkrieg | Kapitel 1</p>
+ <h2>1. Der Weg in den Krieg: „Mit Jubel in die Hölle“</h2>
+ <span class="lvl g">Stufe 1: Das Wichtigste</span>
+ <div class="l1"><ul>
+  <li><b>Ursachen</b> (das „Pulverfass“): Imperialismus, Nationalismus, Bündnissystem, internationale Krisen.</li>
+  <li><b>Anlass</b> (der „Funke“): Am <b>28. Juni 1914</b> wird Thronfolger <b>Franz Ferdinand</b> mit seiner Frau in <b>Sarajevo</b> erschossen. Österreich-Ungarn stellt Serbien ein Ultimatum und erklärt am 28. Juli den Krieg (<b>Julikrise</b>).</li>
+  <li>Zwei Bündnisse stehen sich gegenüber: <b>Mittelmächte</b> (Deutsches Reich, Österreich-Ungarn) gegen <b>Entente</b>/Alliierte (Frankreich, Großbritannien, Russland).</li>
+  <li>Viele jubeln und glauben: „Bis Weihnachten ist der Krieg vorbei.“</li>
+ </ul></div>
+
+ <span class="lvl y">Stufe 2: Genauer</span>
+ <div class="l2">
+  <h3>Ursache oder Anlass? Der wichtigste Unterschied</h3>
+  <p>Stell dir ein <b>Pulverfass</b> vor. Es wurde über Jahre gefüllt: Die Großmächte wollten Kolonien und Macht (<b>Imperialismus</b>), jedes Volk hielt sich für das beste (<b>Nationalismus</b>), es gab immer wieder <b>Krisen</b> auf dem Balkan. Und die Staaten hatten sich in <b>Bündnissen</b> versprochen, einander zu helfen. Das war wie eine Kette: Erklärt einer den Krieg, müssen die Partner automatisch mitmachen („automatische Kriegserklärung“).</p>
+  <p>Der <b>Funke</b> war das Attentat von Sarajevo. Ohne Pulverfass hätte der Funke nur ein kleines Feuer gemacht. Mit Pulverfass explodierte ganz Europa.</p>
+  <h3>Wer gegen wen?</h3>
+  <div class="two">
+   <div class="camp mm"><h4>Mittelmächte</h4><ul><li>Deutsches Reich</li><li>Österreich-Ungarn</li><li>später: Osmanisches Reich (Türkei), Bulgarien</li></ul><p style="margin:8px 0 0;font-size:15px">Liegen in der <b>Mitte</b> Europas, daher der Name.</p></div>
+   <div class="camp en"><h4>Entente = Alliierte</h4><ul><li>Frankreich, Großbritannien, Russland</li><li>dazu u. a. Serbien, Belgien</li><li>1915 Italien, 1917 USA</li></ul><p style="margin:8px 0 0;font-size:15px">„Entente“ ist französisch für „Einvernehmen“.</p></div>
+  </div>
+  <p><b>Achtung Falle Italien:</b> Italien war mit Deutschland und Österreich-Ungarn im <b>Dreibund</b>, blieb 1914 aber neutral. 1915 wechselte es zur Entente, weil ihm <b>Südtirol und Triest</b> versprochen wurden.</p>
+  <h3>Was wollten die Staaten? (Kriegsziele)</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Staat</th><th>Ziel</th></tr></thead><tbody>
+   <tr><td>Deutsches Reich</td><td>Gebiete im Westen und Osten gewinnen („Siegfrieden“), Vormacht in Europa</td></tr>
+   <tr><td>Österreich-Ungarn</td><td>Abrechnung mit Serbien, Zusammenhalt des Vielvölkerstaates, ab 1915 Abrechnung mit Italien</td></tr>
+   <tr><td>Frankreich</td><td>Elsass-Lothringen zurückgewinnen (1871 an Deutschland verloren)</td></tr>
+   <tr><td>Großbritannien</td><td>Gleichgewicht in Europa wiederherstellen (kein Land soll zu mächtig sein)</td></tr>
+   <tr><td>Russland</td><td>Macht nach Süden ausdehnen (Balkan, Meerengen); 1917 Kriegsaustritt</td></tr>
+   <tr><td>Italien (ab 1915)</td><td>Trentino und Südtirol gewinnen</td></tr>
+   <tr><td>USA (ab 1917)</td><td>Schnelles Kriegsende durch Hilfe für Großbritannien und Frankreich</td></tr>
+  </tbody></table></div>
+  <h3>Der Schlieffenplan</h3>
+  <p>Deutschland fürchtete einen Krieg an zwei Fronten. Der Plan: <b>1.</b> Blitzschnell durch das <b>neutrale Belgien</b> nach Frankreich und es besiegen. <b>2.</b> Dann mit voller Kraft gegen Russland. Der Plan scheiterte schon im September 1914 an der <b>Marne</b>, kurz vor Paris (mehr in Kapitel 2).</p>
+ </div>
+ <details class="l3"><summary>Stufe 3: Profi-Details (für die volle Punktzahl)</summary>
+  <ul>
+   <li><b>Stimmung vor dem Krieg:</b> Frühjahr 1914 erlebten viele als schöne, friedliche Zeit mit Wirtschaftsaufschwung und technischem Fortschritt. Darum wirkte der Krieg wie ein „Abenteuer“.</li>
+   <li><b>Der Weg im Juli 1914:</b> 23. Juli Ultimatum an Serbien, 28. Juli Kriegserklärung Österreich-Ungarns an Serbien. Danach erklären sich die Bündnispartner in wenigen Tagen gegenseitig den Krieg; Deutschland marschiert in Belgien ein.</li>
+   <li><b>Warum heißt der Krieg „Urkatastrophe des 20. Jahrhunderts“?</b> Weil aus ihm viele spätere Katastrophen folgten: Zerfall von Reichen, Wirtschaftskrisen, Diktaturen und schließlich der Zweite Weltkrieg.</li>
+  </ul>
+  <div class="his"><b class="t">Aus deinen Unterlagen („Mit Jubel in die Hölle“, Teil 1)</b>
+   <span class="ok">✔</span> Frühjahr 1914: fröhlich, friedlich, Wirtschaftsaufschwung. <span class="ok">✔</span> 28. Juni: Attentat in Sarajevo auf Franz Ferdinand und Gattin. <span class="ok">✔</span> Schlieffenplan: über das neutrale Belgien nach Frankreich. <span class="ok">✔</span> „Bis Weihnachten“. Alles richtig! Ergänze beim Schlieffenplan noch Schritt 2: danach gegen Russland.</div>
+ </details>
+ <div class="vid"><a href="https://www.youtube.com/watch?v=KblOZtuoDPE&amp;t=1199s" target="_blank" rel="noopener">Video: 100 Jahre Erster Weltkrieg – Mit Jubel in die Hölle (ZDFzeit)</a></div>
+ <div class="merk">
+  <h4>Merkhilfen</h4>
+  <p><b>Pulverfass NIBI:</b> <b>N</b>ationalismus, <b>I</b>mperialismus, <b>B</b>ündnisse, <b>I</b>nternationale Krisen. Der Funke: Sarajevo.</p>
+  <p><b>Entente = „FGR“ = „Freunde gegen den Rest“:</b> Frankreich, Großbritannien, Russland.</p>
+  <p><b>Mittelmächte</b> = die beiden in der <b>Mitte</b> der Landkarte: Deutschland und Österreich-Ungarn.</p>
+ </div>
+ <div class="link"><h4>Verknüpfung</h4><p>Das Versprechen an Italien (Südtirol) wird 1919 im Vertrag von Saint-Germain eingelöst → <a href="#k3">Kapitel 3</a>. Und der Gedanke „Bündnisse verhindern Krieg“ ging schief. Nach 1945 versuchte Europa es anders: mit der europäischen Einigung (EU), die du in Geografie gelernt hast.</p></div>
+ <div class="quiz" data-k="k1"></div>
+</div></section>
+
+<!-- ========== K2 ========== -->
+<section id="k2"><div class="in">
+ <p class="kick">Teil A | Erster Weltkrieg | Kapitel 2</p>
+ <h2>2. Die Schrecken des „modernen Kriegs“</h2>
+ <span class="lvl g">Stufe 1: Das Wichtigste</span>
+ <div class="l1"><ul>
+  <li>An der <b>Westfront</b> wird aus dem Bewegungskrieg ein <b>Stellungskrieg</b>: 700 km Schützengräben vom Ärmelkanal bis zur Schweiz. Zwischen den Gräben liegt das <b>Niemandsland</b>.</li>
+  <li><b>Materialschlachten</b> mit neuen Waffen: Maschinengewehre, schwere Kanonen, Giftgas, Panzer (Tanks), Flugzeuge, U-Boote. Beispiel: <b>Verdun 1916</b>, ca. 700.000 Opfer.</li>
+  <li>An der <b>Heimatfront</b> hungern die Menschen, Frauen arbeiten in den Fabriken.</li>
+  <li><b>1917</b> treten die <b>USA</b> wegen des uneingeschränkten U-Boot-Kriegs auf Seite der Alliierten ein. Das entscheidet den Krieg.</li>
+ </ul></div>
+
+ <span class="lvl y">Stufe 2: Genauer</span>
+ <div class="l2">
+  <h3>Die vier Fronten</h3>
+  <figure class="fig">
+   <svg viewBox="0 0 520 330" role="img" aria-label="Schema der Fronten rund um Österreich-Ungarn und Deutschland">
+    <rect x="190" y="120" width="150" height="90" rx="12" fill="var(--sea)"/>
+    <text x="265" y="158" text-anchor="middle" fill="var(--bg)" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="21">Mittelmächte</text>
+    <text x="265" y="182" text-anchor="middle" fill="var(--bg)" font-family="Source Sans 3,sans-serif" font-size="14">Deutschland, Ö-U</text>
+    <g font-family="Source Sans 3,sans-serif" font-size="14" fill="var(--ink)">
+     <rect x="8" y="118" width="150" height="94" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+     <text x="83" y="140" text-anchor="middle" font-weight="700" fill="var(--sea)" font-size="17">Westfront</text>
+     <text x="83" y="160" text-anchor="middle">Belgien, Frankreich</text><text x="83" y="178" text-anchor="middle">Stellungskrieg</text><text x="83" y="196" text-anchor="middle">Verdun, Marne</text>
+     <rect x="372" y="118" width="140" height="94" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+     <text x="442" y="140" text-anchor="middle" font-weight="700" fill="var(--sea)" font-size="17">Ostfront</text>
+     <text x="442" y="160" text-anchor="middle">gegen Russland</text><text x="442" y="178" text-anchor="middle">Bewegungskrieg</text><text x="442" y="196" text-anchor="middle">Ende 1918</text>
+     <rect x="96" y="242" width="160" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+     <text x="176" y="264" text-anchor="middle" font-weight="700" fill="var(--sea)" font-size="17">Südfront (ab 1915)</text>
+     <text x="176" y="284" text-anchor="middle">gegen Italien</text><text x="176" y="302" text-anchor="middle">Isonzo, Dolomiten</text>
+     <rect x="278" y="242" width="160" height="80" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+     <text x="358" y="264" text-anchor="middle" font-weight="700" fill="var(--sea)" font-size="17">Südostfront</text>
+     <text x="358" y="284" text-anchor="middle">Balkan, gegen Serbien</text><text x="358" y="302" text-anchor="middle">1915 besiegt</text>
+     <rect x="160" y="10" width="210" height="70" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 4"/>
+     <text x="265" y="34" text-anchor="middle" font-weight="700" fill="var(--sea)" font-size="17">Seekrieg</text>
+     <text x="265" y="54" text-anchor="middle">britische Seeblockade</text><text x="265" y="70" text-anchor="middle">deutscher U-Boot-Krieg</text>
+    </g>
+    <g stroke="var(--sea)" stroke-width="3" fill="none"><line x1="190" y1="165" x2="160" y2="165"/><line x1="340" y1="165" x2="370" y2="165"/><line x1="230" y1="210" x2="200" y2="240"/><line x1="300" y1="210" x2="330" y2="240"/><line x1="265" y1="120" x2="265" y2="82"/></g>
+   </svg>
+   <figcaption>Schema (keine echte Karte): Österreichische Truppen kämpften vor allem an der <b>Ostfront</b>, der <b>Südostfront</b> und der <b>Südfront</b>.</figcaption>
+  </figure>
+  <h3>Warum ein Stellungskrieg?</h3>
+  <p>Im August 1914 marschierten deutsche Truppen durch das neutrale Belgien nach Frankreich. Doch englische Truppen griffen früher an als erwartet. Kurz vor Paris, am Fluss <b>Marne</b>, blieb der Angriff stecken. Beide Seiten <b>gruben sich ein</b>. Ab da kämpfte man jahrelang um wenige Meter Boden, mit riesigen Verlusten. Keine Armee schaffte den Durchbruch.</p>
+  <figure class="fig">
+   <svg viewBox="0 0 560 190" role="img" aria-label="Querschnitt: zwei Schützengräben mit Stacheldraht und dem Niemandsland dazwischen">
+    <rect x="0" y="80" width="560" height="110" fill="light-dark(#b58b5a,#5a4229)"/>
+    <rect x="0" y="0" width="560" height="80" fill="light-dark(#dcecf5,#14303f)"/>
+    <path d="M40 80 v55 h60 v-55" fill="light-dark(#7a5a35,#3a2a18)"/><path d="M460 80 v55 h60 v-55" fill="light-dark(#7a5a35,#3a2a18)"/>
+    <g stroke="var(--ink)" stroke-width="2" fill="none"><path d="M120 70 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10"/><path d="M380 70 l10 -10 l10 10 l10 -10 l10 10 l10 -10 l10 10"/></g>
+    <g fill="light-dark(#8f6a40,#4a3620)"><ellipse cx="250" cy="84" rx="26" ry="8"/><ellipse cx="320" cy="86" rx="20" ry="7"/><ellipse cx="285" cy="92" rx="14" ry="5"/></g>
+    <g font-family="Source Sans 3,sans-serif" font-size="14" fill="var(--ink)" text-anchor="middle" font-weight="700">
+     <text x="70" y="160" fill="#fff">Graben</text><text x="490" y="160" fill="#fff">Graben</text>
+     <text x="150" y="48">Stacheldraht</text><text x="410" y="48">Stacheldraht</text>
+     <text x="280" y="40" fill="var(--red)">NIEMANDSLAND</text><text x="280" y="60" font-weight="400">Granattrichter, oft nur wenige Meter bis ½ km</text>
+    </g>
+   </svg>
+   <figcaption>So sah der Stellungskrieg im Querschnitt aus. Wer ins Niemandsland ging, wurde sofort beschossen.</figcaption>
+  </figure>
+  <h3>Neue Waffen: der Krieg der Maschinen</h3>
+  <p>Schwere Kanonen, Granatwerfer, <b>Maschinengewehre</b>, Handgranaten, <b>Giftgas</b> (erstmals 1915 von den Deutschen eingesetzt; Folgen: verätzte Lungen, Blindheit), <b>Tanks</b> (Panzer), Flugzeuge und <b>U-Boote</b>. Die Technik beherrschte den Krieg, die Zahl der Opfer stieg ins Unermessliche.</p>
+  <h3>Verdun 1916: die „Hölle von Verdun“</h3>
+  <p>Mit gigantischem Aufwand an Kriegsmaterial versuchten die Deutschen 1916, die französische Festung Verdun zu erobern. Ergebnis nach 10 Monaten: ca. <b>700.000 Opfer</b> (Tote, Vermisste, Verwundete) auf beiden Seiten, aber die Front hatte sich kaum bewegt. Zurück blieb eine Kraterlandschaft wie auf dem Mond. Laut Video lebte ein Soldat dort im Frühjahr 1916 im Schnitt nur <b>14 Tage</b>. Darum heißt es <b>Materialschlacht</b>: Es zählte nicht mehr Geschick, sondern die Menge an Granaten.</p>
+  <h3>Die Heimatfront</h3>
+  <p>Der Krieg traf auch die Menschen zu Hause („Hinterland“): Die <b>Seeblockade</b> der Briten, fehlende Arbeitskräfte auf den Bauernhöfen und Transportprobleme machten das Essen knapp. Mehl und Getreide wurden <b>rationiert</b>, viele hungerten. Durch Unterernährung und schlechte Hygiene breiteten sich Krankheiten aus. Die wehrfähigen Männer waren an der Front, also übernahmen <b>Frauen</b> ihre Arbeit, auch in Rüstungsfabriken.</p>
+  <h3>1917: Die USA entscheiden den Krieg</h3>
+  <div class="chain"><span>Britische Seeblockade</span><i>→</i><span>Mittelmächten fehlen Rohstoffe und Essen</span><i>→</i><span>Deutschland: uneingeschränkter U-Boot-Krieg (auch neutrale Schiffe)</span><i>→</i><span>Amerikaner sterben</span><i>→</i><span>April 1917: USA treten ein</span></div>
+  <p>Ein zweiter Grund: Die Entente hatte bei den USA <b>riesige Kredite</b> aufgenommen. Hätte sie verloren, wäre das Geld weg gewesen. Die USA lieferten gewaltige Mengen Kriegsgerät, im Sommer 1918 standen rund <b>600.000 amerikanische Soldaten</b> in Frankreich. Anfang November 1918 war der Krieg für die Mittelmächte verloren.</p>
+ </div>
+ <details class="l3"><summary>Stufe 3: Profi-Details und Lösungen zu deinem Arbeitsblatt</summary>
+  <h4>Drei Schicksale aus dem Video</h4>
+  <div class="scroll"><table class="stack"><thead><tr><th>Person</th><th>Rolle</th><th>Haltung zu Beginn</th><th>Schicksal</th></tr></thead><tbody>
+   <tr><td>Kurt Hopfer</td><td>Leutnant, Berufssoldat</td><td>will fürs Vaterland sterben</td><td>stirbt 1916 bei Verdun</td></tr>
+   <tr><td>Käthe Kollwitz</td><td>Künstlerin (Bildhauerin), Mutter von zwei Soldaten</td><td>lässt ihren Sohn Peter in den Krieg ziehen</td><td>Peter fällt; sie fragt, ob die Jugend aller Länder betrogen wurde</td></tr>
+   <tr><td>Karl Rosner</td><td>Soldat</td><td>kein Fan des Krieges</td><td>überlebt, wird Rechtsanwalt</td></tr>
+  </tbody></table></div>
+  <p><b>Käthe Kollwitz' Frage „betrogen?“</b> bedeutet: Man hatte den jungen Männern erzählt, der Krieg sei ehrenvoll und schnell vorbei. In Wahrheit starben sie sinnlos für die Ziele der Mächtigen.</p>
+  <p><b>Bilanz laut Video:</b> ca. 15 Millionen Tote und 20 Millionen Verwundete.</p>
+  <p><b>Brief des Soldaten Johann Müller:</b> Von 240 Mann seiner Kompanie waren nach einem Tag nur noch 40 da. Er schreibt: „Jetzt weiß ich, was Krieg ist.“ Solche Quellen zeigen das „wahre Gesicht“ des Kriegs im Gegensatz zum Jubel von 1914.</p>
+  <h4>Lösungen zu „Die Schrecken eines modernen Krieges“ (Fragen 4–10, bei dir noch leer)</h4>
+  <ol start="4">
+   <li><b>Wo kämpften österreichische Truppen?</b> An der Ostfront gegen Russland, an der Südostfront gegen Serbien (Balkan) und ab 1915 an der Südfront gegen Italien (Isonzo, Dolomiten).</li>
+   <li><b>Warum trat Italien bei den Alliierten ein?</b> Ihm wurden für den Sieg österreichische Gebiete versprochen: Südtirol und Triest.</li>
+   <li><b>Welche Mittel wurden eingesetzt?</b> Schwere Kanonen, Granatwerfer, Maschinengewehre, Handgranaten, Giftgas, Tanks, U-Boote, Flugzeuge.</li>
+   <li><b>Warum verhängte GB eine Seeblockade?</b> Um den Mittelmächten den Nachschub an Rohstoffen und Lebensmitteln abzuschneiden.</li>
+   <li><b>Wie reagierte Deutschland?</b> Mit dem uneingeschränkten U-Boot-Krieg: Deutsche U-Boote griffen in britischen Gewässern alle Schiffe an, auch neutrale Handelsschiffe.</li>
+   <li><b>Wann, auf welcher Seite, warum traten die USA ein?</b> 1917 (April), auf Seite der Alliierten, weil beim U-Boot-Krieg Amerikaner getötet wurden und weil die Entente bei den USA hohe Kredite hatte.</li>
+   <li><b>Warum war das ein großer Vorteil?</b> Die USA lieferten riesige Mengen Kriegsgerät und schickten frische, bestens ausgerüstete Soldaten (600.000 bis Sommer 1918), während die Mittelmächte erschöpft waren.</li>
+  </ol>
+  <div class="his"><b class="t">Aus deinen Unterlagen: kleine Korrektur</b>
+   Bei den neutralen Staaten hast du <span class="fix">Belgien</span> eingetragen. Belgien war zwar neutral, wurde aber 1914 von Deutschland überfallen und kämpfte dann auf Seite der Entente. Neutral blieben z. B. <span class="ok">Niederlande, Schweiz, Spanien, Norwegen, Schweden, Dänemark</span>. Deine Antworten zum Schlieffenplan, zur Marne und zum Stellungskrieg sind <span class="ok">richtig</span>.</div>
+ </details>
+ <div class="merk">
+  <h4>Merkhilfen</h4>
+  <p><b>Bewegungskrieg vs. Stellungskrieg:</b> Bewegung = die Front wandert (Osten). Stellung = die Front „steht“ wie festgeklebt (Westen).</p>
+  <p><b>Die Fronten als Kompass um Österreich:</b> Westen = Frankreich, Osten = Russland, Süden = Italien, Südosten = Serbien.</p>
+  <p><b>USA-Eintritt = „U + K“:</b> <b>U</b>-Boot-Krieg und <b>K</b>redite.</p>
+ </div>
+ <div class="link"><h4>Verknüpfung</h4><p>Die Kredite der USA an Europa tauchen 1929 wieder auf: Als die US-Banken ihr Geld zurückforderten, kam die Krise nach Europa → <a href="#k8">Kapitel 8</a>. Und viele Soldaten behielten nach dem Krieg ihre Waffen: Daraus entstanden die Wehrverbände → <a href="#k9">Kapitel 9</a>.</p></div>
+ <div class="quiz" data-k="k2"></div>
+</div></section>
+
+<!-- ========== K3 ========== -->
+<section id="k3"><div class="in">
+ <p class="kick">Teil A | Erster Weltkrieg | Kapitel 3</p>
+ <h2>3. Kriegsende und die Folgen für Österreich</h2>
+ <span class="lvl g">Stufe 1: Das Wichtigste</span>
+ <div class="l1"><ul>
+  <li>1916 stirbt Kaiser <b>Franz Joseph I.</b>, Nachfolger wird <b>Karl I.</b> (der letzte Kaiser).</li>
+  <li>1917: <b>Russische Revolution</b>, 1918 Frieden von <b>Brest-Litowsk</b> (Russland steigt aus). US-Präsident <b>Wilson</b> stellt die <b>14 Punkte</b> vor (Selbstbestimmungsrecht der Völker).</li>
+  <li>Waffenstillstand: Österreich-Ungarn am <b>3. November 1918</b>, Deutsches Reich am <b>11. November 1918</b> = Kriegsende.</li>
+  <li><b>12. November 1918:</b> Ausrufung der Republik <b>Deutschösterreich</b>. Die Herrschaft der Habsburger ist zu Ende.</li>
+  <li>Friedensverträge 1919: <b>Saint-Germain</b> (Österreich, unterschrieben von <b>Karl Renner</b>), <b>Versailles</b> (Deutschland).</li>
+ </ul></div>
+
+ <span class="lvl y">Stufe 2: Genauer</span>
+ <div class="l2">
+  <h3>1916–1918: Das Ende rückt näher</h3>
+  <p>Am <b>21. November 1916</b> starb Kaiser Franz Joseph nach 68 Jahren Regierung. Sein Nachfolger <b>Karl I.</b> versuchte mit geheimen Verhandlungen einen <b>Sonderfrieden</b> für Österreich-Ungarn. Das scheiterte unter anderem an den Gebietsforderungen <b>Italiens</b>. Im <b>April 1917</b> traten die USA in den Krieg ein. In Russland führte die Revolution 1917 zur Abdankung von <b>Zar Nikolaus II.</b>; im März 1918 schloss Russland mit den Mittelmächten den Frieden von <b>Brest-Litowsk</b> und verlor große Gebiete.</p>
+  <h3>Wilsons 14 Punkte</h3>
+  <p>1918 legte US-Präsident <b>Woodrow Wilson</b> einen Friedensplan mit 14 Punkten vor. Kernidee: das <b>Selbstbestimmungsrecht der Völker</b>. Jedes Volk soll selbst bestimmen, in welchem Staat es lebt. Für die Völker Österreich-Ungarns war zunächst nur eine „autonome Entwicklung“ geplant, nicht ausdrücklich die Auflösung der Monarchie. Doch die Völker gründeten im Herbst 1918 selbst ihre Staaten.</p>
+  <h3>Der Vertrag von Saint-Germain (10. September 1919)</h3>
+  <p>Die Bedingungen bestimmten die <b>Siegermächte</b>, Österreich durfte kaum mitreden. Karl Renner unterschrieb:</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Bestimmung</th><th>Was heißt das?</th></tr></thead><tbody>
+   <tr><td>Anschlussverbot</td><td>Österreich darf sich nicht an Deutschland anschließen. Der Name „Deutschösterreich“ ist verboten → „Republik Österreich“.</td></tr>
+   <tr><td>Böhmen und Mähren</td><td>samt deutschsprachigen Grenzgebieten an die <b>Tschechoslowakei</b></td></tr>
+   <tr><td>Untersteiermark, Teile Kärntens</td><td>an das Königreich der Serben, Kroaten und Slowenen (später <b>Jugoslawien</b>)</td></tr>
+   <tr><td>Südtirol, Kanaltal</td><td>an <b>Italien</b></td></tr>
+   <tr><td>Keine Wehrpflicht</td><td>nur ein Berufsheer von <b>30.000 Mann</b></td></tr>
+   <tr><td>Reparationen</td><td>Wiedergutmachung für Kriegsschäden</td></tr>
+  </tbody></table></div>
+  <h3>Der Vertrag von Versailles (1919) mit Deutschland</h3>
+  <p>Deutschland musste Gebiete abtreten (<b>Elsass-Lothringen an Frankreich</b>), seine Armee verkleinern und Reparationen zahlen. Der <b>Kriegsschuldartikel</b> machte Deutschland und seine Verbündeten für alle Schäden verantwortlich. Weil Deutschland nicht mitverhandeln durfte, nannte man ihn „<b>Diktatfrieden</b>“.</p>
+ </div>
+ <details class="l3"><summary>Stufe 3: Profi-Details</summary>
+  <ul>
+   <li>Der Waffenstillstand Österreich-Ungarns (3.11.1918) wurde in der Villa Giusti bei Padua geschlossen, der deutsche (11.11.1918) in Compiègne in Frankreich. Der <b>11. November 1918</b> gilt als Ende des Ersten Weltkriegs.</li>
+   <li>Am 11. November 1918 verzichtete Karl I. auf „jeden Anteil an den Staatsgeschäften“, am Tag danach wurde die Republik ausgerufen (Foto im AB: „Hoch die Republik“ vor dem Parlament).</li>
+   <li>Die Friedensverträge folgten erst Monate nach dem Waffenstillstand: zuerst Waffen nieder, dann verhandeln.</li>
+   <li>Erst 1919 gab es die ersten Wahlen in der Republik (Februar 1919), erstmals durften auch <b>Frauen</b> wählen.</li>
+  </ul>
+  <div class="his"><b class="t">Aus deinen Unterlagen („Der Erste Weltkrieg und seine Folgen“)</b>
+   Alle 26 Lücken sind <span class="ok">richtig</span>. Gut, dass du „Brest-Litowsk“ bei Nummer 20 ausgebessert hast: Richtig ist <span class="ok">Saint-Germain-en-Laye</span>. Diese Verwechslung passiert oft, darum die Merkhilfe unten!</div>
+ </details>
+ <div class="merk">
+  <h4>Merkhilfen: Welcher Vertrag für wen?</h4>
+  <p><b>Brest</b>-Litowsk liegt im <b>Osten</b> → Frieden mit <b>Russland</b> (1918).</p>
+  <p><b>Versailles</b> ist das Schloss der französischen Könige → Frankreich holt sich von <b>Deutschland</b> Elsass-Lothringen zurück.</p>
+  <p><b>Saint-GERMain</b> klingt fast wie „German“ (= deutsch). Genau das wird <b>Österreich</b> verboten: der Anschluss an das „German“-Land Deutschland. Unterschrieben hat <b>Renner</b> („Renner rennt nach Paris“).</p>
+  <p><b>Saint-Germain in einem Satz:</b> „4 Verbote und 1 Rechnung“: kein Anschluss, kein Böhmen/Mähren, kein Südtirol, keine Wehrpflicht, dafür Reparationen.</p>
+ </div>
+ <div class="link"><h4>Verknüpfung</h4><p>Das Selbstbestimmungsrecht erklärt die vielen <a href="#k4">neuen Staaten</a>. Dass Österreich es selbst <b>nicht</b> nutzen durfte (Anschlussverbot), machte die Deutschnationalen stark → <a href="#k5">Kapitel 5</a>. Karl Renner kennst du bald zweimal: 1918 erster Staatskanzler und 1945 wieder Gründer einer Republik (der Zweiten).</p></div>
+ <div class="quiz" data-k="k3"></div>
+</div></section>
+
+<!-- ========== K4 ========== -->
+<section id="k4"><div class="in">
+ <p class="kick">Teil A | Erster Weltkrieg | Kapitel 4 | Buch S. 11</p>
+ <h2>4. Europa: neue Staaten nach dem Ersten Weltkrieg</h2>
+ <span class="lvl g">Stufe 1: Das Wichtigste</span>
+ <div class="l1"><ul>
+  <li>Durch die Friedensverträge entstanden neue Staaten. Drei große Reiche zerfielen oder schrumpften: <b>Österreich-Ungarn</b>, das <b>Russische Reich</b>, das <b>Osmanische Reich</b>.</li>
+  <li>Die 9 neuen (oder wiedererrichteten) Staaten von Nord nach Süd: <b>Finnland, Estland, Lettland, Litauen, Polen, Tschechoslowakei, Österreich, Ungarn, Königreich der Serben, Kroaten und Slowenen</b> (später Jugoslawien).</li>
+  <li>Die neuen Grenzen sicherten den Frieden <b>nicht</b>, sondern sorgten für neue Konflikte.</li>
+ </ul></div>
+ <span class="lvl y">Stufe 2: Genauer</span>
+ <div class="l2">
+  <h3>Wie Österreich-Ungarn zerfiel</h3>
+  <figure class="fig">
+   <svg viewBox="0 0 560 300" role="img" aria-label="Österreich-Ungarn zerfällt in neue Staaten und Gebiete an Nachbarn">
+    <circle cx="150" cy="150" r="118" fill="var(--tint)" stroke="var(--sea)" stroke-width="3"/>
+    <text x="150" y="140" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="26" fill="var(--sea)">Österreich-</text>
+    <text x="150" y="168" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="26" fill="var(--sea)">Ungarn 1914</text>
+    <text x="150" y="192" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="14" fill="var(--mute)">Vielvölkerstaat</text>
+    <g fill="none" stroke="var(--sea)" stroke-width="2.5"><path d="M268 150 C300 150 300 34 330 34"/><path d="M268 150 C300 150 300 80 330 80"/><path d="M268 150 C300 150 300 126 330 126"/><path d="M268 150 H330"/><path d="M268 150 C300 150 300 174 330 174"/><path d="M268 150 C300 150 300 220 330 220"/><path d="M268 150 C300 150 300 266 330 266"/></g>
+    <g font-family="Source Sans 3,sans-serif" font-size="15" fill="var(--ink)">
+     <text x="338" y="39"><tspan font-weight="700">Österreich</tspan> (neu, klein)</text>
+     <text x="338" y="85"><tspan font-weight="700">Ungarn</tspan> (neu)</text>
+     <text x="338" y="131"><tspan font-weight="700">Tschechoslowakei</tspan> (neu)</text>
+     <text x="338" y="155"><tspan font-weight="700">Polen</tspan> (wieder, mit Galizien)</text>
+     <text x="338" y="179"><tspan font-weight="700">SHS / Jugoslawien</tspan> (neu)</text>
+     <text x="338" y="225"><tspan font-weight="700">Rumänien</tspan> (wird größer)</text>
+     <text x="338" y="271"><tspan font-weight="700">Italien</tspan> (Südtirol, Triest)</text>
+    </g>
+   </svg>
+   <figcaption>Wohin die Teile Österreich-Ungarns gingen (vereinfacht).</figcaption>
+  </figure>
+  <h3>Die 9 Staaten auf deinem Arbeitsblatt</h3>
+  <div class="scroll"><table class="stack"><thead><tr><th>Nr.</th><th>Staat</th><th>Entstanden aus</th></tr></thead><tbody>
+   <tr><td>1</td><td>Finnland</td><td>Russisches Reich</td></tr>
+   <tr><td>2</td><td>Estland</td><td>Russisches Reich (Baltikum)</td></tr>
+   <tr><td>3</td><td>Lettland</td><td>Russisches Reich (Baltikum)</td></tr>
+   <tr><td>4</td><td>Litauen</td><td>Russisches Reich (Baltikum)</td></tr>
+   <tr><td>5</td><td>Polen</td><td>Teile von Russland, Deutschland und Österreich-Ungarn (wiedererrichtet)</td></tr>
+   <tr><td>6</td><td>Tschechoslowakei</td><td>Österreich-Ungarn (Böhmen, Mähren, Slowakei)</td></tr>
+   <tr><td>7</td><td>Österreich</td><td>Österreich-Ungarn</td></tr>
+   <tr><td>8</td><td>Ungarn</td><td>Österreich-Ungarn</td></tr>
+   <tr><td>9</td><td>Königreich der Serben, Kroaten und Slowenen (SHS, später Jugoslawien)</td><td>Serbien + südslawische Gebiete Österreich-Ungarns</td></tr>
+  </tbody></table></div>
+  <p><b>Nicht gesucht</b> sind Staaten, die es 1914 schon gab und die nur ihre Grenzen oder Staatsform änderten, z. B. Rumänien, Italien, Deutschland, Türkei (früher Osmanisches Reich), Sowjetunion (ab 1922, früher Russisches Reich).</p>
+  <h3>Warum gab es neue Konflikte?</h3>
+  <p>In fast jedem neuen Staat lebten <b>Minderheiten</b>, z. B. viele Deutschsprachige in der Tschechoslowakei oder Ungarn in Rumänien. Sie fühlten sich ungerecht behandelt. Die Verlierer (Deutschland, Österreich, Ungarn) wollten die Verträge rückgängig machen. Das wurde später ein Grund für neue Kriege.</p>
+ </div>
+ <details class="l3"><summary>Stufe 3: Profi-Details: Karten lesen und interpretieren</summary>
+  <p>Deine Lehrerin sagt: Abbildungen und Karten genau beschreiben und interpretieren können. So gehst du bei den beiden Karten (1914 und 1921) vor:</p>
+  <ol>
+   <li><b>Thema und Zeit:</b> „Die Karten zeigen Europas Staaten 1914 und 1921.“</li>
+   <li><b>Beschreiben:</b> „1914 gab es große Reiche (Österreich-Ungarn, Russisches Reich, Deutsches Reich, Osmanisches Reich). 1921 sind Österreich-Ungarn und das Russische Reich verschwunden, dazwischen liegen viele kleinere Staaten.“</li>
+   <li><b>Interpretieren:</b> „Grund sind die Friedensverträge und das Selbstbestimmungsrecht. Die neuen Grenzen schufen aber Minderheiten und neue Konflikte.“</li>
+  </ol>
+  <div class="his"><b class="t">Aus deinen Unterlagen („Europa: neue Staaten“)</b> Alle 9 Staaten <span class="ok">richtig</span>. Prima, dass du bei Nr. 9 „→ Jugoslawien“ dazugeschrieben hast!</div>
+ </details>
+ <div class="merk">
+  <h4>Merksatz von Nord nach Süd</h4>
+  <p><b>F</b>inn <b>E</b>rzählt <b>L</b>ustige <b>L</b>ügen, <b>P</b>aula <b>T</b>aucht <b>O</b>hne <b>U</b>nterwasser-<b>J</b>acke.</p>
+  <p>= <b>F</b>innland, <b>E</b>stland, <b>L</b>ettland, <b>L</b>itauen, <b>P</b>olen, <b>T</b>schechoslowakei, <b>Ö</b>sterreich, <b>U</b>ngarn, <b>J</b>ugoslawien (SHS).</p>
+  <p>Baltikum von oben nach unten ist zufällig alphabetisch: <b>E</b>stland, <b>L</b>ettland, <b>Li</b>tauen.</p>
+ </div>
+ <div class="link"><h4>Verknüpfung</h4><p>Neue Grenzen = Probleme für das kleine Österreich: Kunden, Kohle und Häfen lagen plötzlich im Ausland → <a href="#k5">Kapitel 5</a>.</p></div>
+ <div class="quiz" data-k="k4"></div>
+</div></section>
+
+<!-- ========== K5 ========== -->
+<section id="k5"><div class="in">
+ <p class="kick">Teil B | Zwischenkriegszeit | Kapitel 5</p>
+ <h2>5. Österreich nach 1918: ein schwieriger Neubeginn</h2>
+ <span class="lvl g">Stufe 1: Das Wichtigste</span>
+ <div class="l1"><ul>
+  <li><b>6 Probleme:</b> Kohlemangel, Lebensmittelmangel (Hunger), kein Meerzugang mehr, Arbeitslosigkeit und Betriebsschließungen, Inflation, politische Unsicherheit.</li>
+  <li><b>3 politische Lager:</b> sozialdemokratisch (rot), christlichsozial (schwarz), deutschnational (blau).</li>
+  <li>1919/20 regierten Sozialdemokraten und Christlichsoziale gemeinsam in einer <b>Koalition</b>. 1920 zerbrach sie.</li>
+ </ul></div>
+ <span class="lvl y">Stufe 2: Genauer</span>
+ <div class="l2">
+  <h3>A: Wirtschaftliche Probleme</h3>
+  <p>Österreich-Ungarn war ein großer gemeinsamer Wirtschaftsraum. Plötzlich lagen <b>Kohlegruben</b> (Böhmen) und <b>Kornkammern</b> (Ungarn) im Ausland, und ohne Kohle gab es keine Heizung, keine Eisenbahn, keine Fabrik. Viele Menschen hungerten. Mit Triest ging der direkte <b>Meerzugang</b> verloren. Viele Kunden und Zulieferer der Betriebe gehörten zu anderen Staaten (<b>Absatzprobleme</b>) → Betriebsschließungen und <b>Arbeitslosigkeit</b>. Dazu kamen die <b>Inflation</b> und <b>politische Unsicherheit</b> (Grenzen, Versorgung und Regeln der neuen Republik waren unklar).</p>
+  <p><b>Wichtig für die genaue Antwort:</b> Handel über die neuen Grenzen war nicht unmöglich, er musste nur unter neuen Bedingungen organisiert werden. Und nicht alle Probleme entstanden erst 1918: Hunger gab es schon im Krieg.</p>
+  <h3>B: Die drei politischen Lager</h3>
+  <p>Ein <b>Lager</b> verband Menschen mit ähnlichen politischen Vorstellungen, oft mit eigenen Vereinen und Zeitungen.</p>
+  <div class="three">
+   <div class="lager" style="--c:var(--lag-r)"><h4>Sozialdemokratisch</h4><dl><dt>Partei</dt><dd>Sozialdemokratische Arbeiterpartei (SDAP)</dd><dt>Ziele</dt><dd>soziale Rechte, sozialistische Gesellschaftsordnung</dd><dt>Wähler</dt><dd>Arbeiterschaft in den Städten</dd><dt>Personen</dt><dd>Otto Bauer, Karl Renner</dd><dt>Wehrverband</dt><dd>Republikanischer Schutzbund</dd></dl></div>
+   <div class="lager" style="--c:var(--lag-s)"><h4>Christlichsozial</h4><dl><dt>Partei</dt><dd>Christlichsoziale Partei (CS)</dd><dt>Ziele</dt><dd>katholische Werte, Privateigentum, gegen Sozialismus</dd><dt>Wähler</dt><dd>Bauernschaft, katholisches Bürgertum, Gewerbe</dd><dt>Personen</dt><dd>Ignaz Seipel (später Dollfuß)</dd><dt>Wehrverband</dt><dd>Heimwehr (arbeitete mit CS)</dd></dl></div>
+   <div class="lager" style="--c:var(--lag-b)"><h4>Deutschnational</h4><dl><dt>Parteien</dt><dd>Großdeutsche Volkspartei (GDVP, 1920), Landbund</dd><dt>Ziele</dt><dd>Anschluss an Deutschland; GDVP völkisch und antisemitisch</dd><dt>Wähler</dt><dd>Teile von Bürgertum und Beamtenschaft; Landbund: Bauernschaft</dd><dt>Personen</dt><dd>keine zum Auswendiglernen</dd></dl></div>
+  </div>
+  <p><b>Wichtig für ein genaues Bild:</b> Lager ≠ Partei ≠ Berufsgruppe. Das Modell zeigt Schwerpunkte, nicht jeden Menschen: Nicht jeder Arbeiter wählte sozialdemokratisch. Antisemitismus gab es auch in anderen Lagern. Und trotz aller Gegensätze regierten SDAP und CS 1919/20 gemeinsam.</p>
+ </div>
+ <details class="l3"><summary>Stufe 3: Profi-Details</summary>
+  <ul>
+   <li><b>„Der Staat, den keiner wollte“:</b> Viele glaubten 1918 nicht, dass das kleine Österreich allein überleben kann. Darum wollten fast alle Parteien zuerst den Anschluss an Deutschland, den Saint-Germain verbot.</li>
+   <li>Nach dem Ende der Koalition 1920 regierten bürgerliche Parteien (CS mit Partnern), die Sozialdemokraten waren in <b>Opposition</b>. Die Lager standen sich immer feindlicher gegenüber.</li>
+   <li>Im Oktober 1920 wurde die Bundesverfassung beschlossen: Österreich wurde eine demokratische Republik mit gewähltem <b>Nationalrat</b>.</li>
+   <li>Bild im AB „Für 10.000 Kronen bekam man …“: 1914 noch ein Haus, wenige Jahre später nur noch Kleinigkeiten → Inflation (Kapitel 7).</li>
+  </ul>
+  <div class="his"><b class="t">Aus deinen Unterlagen: kleine Korrekturen</b>
+   Feld 2: Du hast „Lebensmittelappetit“ geschrieben. Gemeint ist <span class="ok">Lebensmittelmangel / Hunger</span>. Die Partei heißt <span class="fix">SDAB</span> → <span class="ok">SDAP</span> (Sozialdemokratische <b>A</b>rbeiter<b>p</b>artei). Alles andere stimmt!</div>
+ </details>
+ <div class="merk">
+  <h4>Merkhilfen</h4>
+  <p><b>Die 6 Probleme: „Keine Lust Mehr Auf Inflation und Politik“</b> = <b>K</b>ohle, <b>L</b>ebensmittel, <b>M</b>eer, <b>A</b>rbeit, <b>I</b>nflation, <b>P</b>olitik.</p>
+  <p><b>Lager-Farben:</b> Rot = Arbeiter (rote Fahne), Schwarz = Kirche (schwarzer Talar des Priesters Seipel), Blau = deutschnational. Das Drei-Lager-Modell verwendet man bis heute, um Österreichs Parteien zu beschreiben.</p>
+  <p><b>Personen zuordnen:</b> „Bauer und Renner sind rot, Seipel trägt schwarz.“</p>
+ </div>
+ <div class="link"><h4>Verknüpfung</h4><p>Jedes Lager bekommt später einen bewaffneten Arm: Schutzbund (rot) und Heimwehr (schwarz). Das ist der Weg in den <a href="#k9">Bürgerkrieg</a>. Wie die Lager um Wähler warben, siehst du an den <a href="#k6">Wahlplakaten</a>.</p></div>
+ <div class="quiz" data-k="k5"></div>
+</div></section>
+
+<!-- ========== K6 ========== -->
+<section id="k6"><div class="in">
+ <p class="kick">Teil B | Zwischenkriegszeit | Kapitel 6</p>
+ <h2>6. Wahlplakate untersuchen</h2>
+ <span class="lvl g">Stufe 1: Das Wichtigste</span>
+ <div class="l1"><ul>
+  <li>Methode in 3 Schritten: <b>1. Betrachten</b> (Bild und Schrift), <b>2. Beschreiben</b> (sichtbare Details), <b>3. Deuten</b> (Wirkung, mit Beleg aus dem Bild).</li>
+  <li>Immer <b>Beobachtung</b> („Ich sehe …“) und <b>Vermutung</b> („Das soll zeigen …“) trennen.</li>
+  <li>Prüffrage: „Welches Bilddetail stützt meine Deutung?“</li>
+ </ul></div>
+ <span class="lvl y">Stufe 2: Genauer</span>
+ <div class="l2">
+  <h3>Der Satzbaukasten für die Deutung</h3>
+  <p class="panel"><b>„Das Detail … lässt sich als … deuten, weil …“</b><br>Beschreibung: Figuren, Gegenstände, Farben, Anordnung, Schrift.<br>Deutung: Botschaft, angesprochene Gefühle (Angst, Stolz, Wut, Hoffnung), gewünschte Reaktion (Wählt uns!).</p>
+  <h3>Die drei Plakate von deinem Arbeitsblatt</h3>
+  <div class="three">
+   <div class="poster"><h4>A | Bürgerlich-demokratische Partei</h4>
+    <p><b>Ich sehe:</b> Mehrere Männer (einer mit <span class="tag">6 Handwerksschürze</span>) stemmen gemeinsam einen schweren Fahnenmast hoch, <span class="tag">10 österreichische Fahne</span> rot-weiß-rot.</p>
+    <p><b>Deutung:</b> Die Fahne lässt sich als das neue Österreich deuten, das am Boden liegt. Die Männer aus verschiedenen Berufen zeigen: Nur gemeinsam können wir den Staat wieder aufrichten. Gefühl: Stolz, Zusammenhalt.</p></div>
+   <div class="poster"><h4>B | Sozialdemokratische Wahlwerbung</h4>
+    <p><b>Ich sehe:</b> Auf einer <span class="tag">2 Kaiserkrone</span> sitzen ein <span class="tag">4 kaiserlicher Offizier</span>, ein <span class="tag">7 reicher Mann</span> und ein <span class="tag">8 Priester</span>. Darunter in Rot: „Sozialdemokratisch!“</p>
+    <p><b>Deutung:</b> Die drei stehen für die alten Mächte: Militär, Reichtum, Kirche. Sie haben unter dem Kaiser auf Kosten der einfachen Leute gelebt. Botschaft: Wählt sozialdemokratisch, damit die alte Ordnung nicht zurückkommt.</p></div>
+   <div class="poster"><h4>C | Christlichsoziale Wahlwerbung</h4>
+    <p><b>Ich sehe:</b> Ein Mann mit <span class="tag">5 roter Arbeitermütze</span> rennt mit <span class="tag">1 brennender Fackel</span> und <span class="tag">3 Bombe</span> auf <span class="tag">9 Wien</span> zu. Text: „Wenn ihr den nicht wollt, so wählet christlichsozial“.</p>
+    <p><b>Deutung:</b> Die rote Mütze steht für einen linken Revolutionär. Fackel und Bombe zeigen Zerstörung. Das Plakat macht <b>Angst</b> vor einer Revolution wie in Russland. Botschaft: Nur die Christlichsozialen schützen euch.</p></div>
+  </div>
+ </div>
+ <details class="l3"><summary>Stufe 3: Profi-Details: So schreibst du eine volle Antwort</summary>
+  <p><b>Musterantwort Plakat C:</b> „Auf dem Plakat sieht man einen Mann mit roter Arbeitermütze, der mit einer brennenden Fackel und einer Bombe auf die Stadt Wien zuläuft. Darunter steht ‚Wenn ihr den nicht wollt, so wählet christlichsozial‘. Die rote Mütze lässt sich als Zeichen für einen linken Revolutionär deuten, weil Rot die Farbe der Arbeiterbewegung ist. Fackel und Bombe sollen zeigen, dass er Wien zerstören will. Das Plakat will Angst machen und die Wähler dazu bringen, die Christlichsozialen als Schutz zu wählen.“</p>
+  <p><b>Typische Wörter für Gefühle:</b> Angst, Bedrohung, Wut, Stolz, Hoffnung, Gemeinschaft, Neid.</p>
+  <p><b>Plakate verraten die Lager:</b> Die Sozialdemokraten greifen die alten Mächte an (Kaiser, Reiche, Kirche). Die Christlichsozialen warnen vor den „Roten“. Beide arbeiten mit <b>Feindbildern</b>. Genau diese Feindschaft führt später in den Bürgerkrieg.</p>
+  <div class="his"><b class="t">Aus deinen Unterlagen</b> Deine Beschreibungen sind <span class="ok">gut</span> (4 Personen, Fahne, Retro-Stil; Kaiserkrone, Offizier, reicher Mann, Priester; Arbeitermütze, Bombe, Fackel). Bei B und C fehlt noch die <b>Interpretation</b>: Nimm die Deutungen oben als Vorlage und schreib sie in eigenen Worten dazu.</div>
+ </details>
+ <div class="merk">
+  <h4>Merkhilfe: „Sehen – Sagen – Sinn – Stütze“</h4>
+  <p><b>Sehen</b> (genau schauen) → <b>Sagen</b> (beschreiben, was da ist) → <b>Sinn</b> (deuten) → <b>Stütze</b> (welches Detail beweist es?).</p>
+ </div>
+ <div class="link"><h4>Verknüpfung</h4><p>Die gleiche Methode brauchst du bei Zeitungsartikeln (Arbeiterzeitung gegen Reichspost) in <a href="#k9">Kapitel 9</a> und bei Karten in <a href="#k4">Kapitel 4</a>. Immer fragen: Wer hat das gemacht, und was will er bei mir erreichen?</p></div>
+ <div class="quiz" data-k="k6"></div>
+</div></section>
+
+<!-- ========== K7 ========== -->
+<section id="k7"><div class="in">
+ <p class="kick">Teil B | Zwischenkriegszeit | Kapitel 7</p>
+ <h2>7. Inflation: heute und in der Zwischenkriegszeit</h2>
+ <span class="lvl g">Stufe 1: Das Wichtigste</span>
+ <div class="l1"><ul>
+  <li><b>Inflation</b> = Das Geld verliert an Wert. Für denselben Betrag bekommt man immer weniger, die Preise werden teurer.</li>
+  <li>Man misst sie mit dem <b>Warenkorb</b> (ca. 750 typische Dinge) und dem <b>Verbraucherpreisindex</b>.</li>
+  <li>Österreich nach 1918: Der Staat ließ immer mehr <b>Kronen drucken</b> → <b>Hyperinflation</b>, Höhepunkt <b>1922</b>. Viele verloren ihre Ersparnisse.</li>
+  <li>Rettung: Hilfskredit vom <b>Völkerbund</b> (1922) + Sparen → <b>1925 Schilling</b>: 10.000 Kronen = 1 Schilling.</li>
+ </ul></div>
+ <span class="lvl y">Stufe 2: Genauer</span>
+ <div class="l2">
+  <h3>Teil 1: Wie misst man Inflation?</h3>
+  <p>Fachleute füllen einen gedachten Einkaufswagen, den <b>Warenkorb</b>, mit rund 750 typischen Dingen: Brot, Kleidung, Handytarif, Miete. Jedes Monat wird geprüft, wie viel alles zusammen kostet, und mit früher verglichen. Die Messzahl dafür heißt <b>Verbraucherpreisindex (VPI)</b>. Das macht man heute noch genauso!</p>
+  <h3>Teil 2: Die Geldentwertung in Österreich</h3>
+  <div class="chain"><span>1918: kleines Österreich, hohe Schulden</span><i>→</i><span>kein Essen, keine Kohle, der Staat braucht Geld</span><i>→</i><span>Staat druckt immer mehr Kronen</span><i>→</i><span>mehr Geld, aber nicht mehr Waren</span><i>→</i><span>Preise steigen rasend: Hyperinflation 1922</span></div>
+  <p>Ein Laib Brot kostete plötzlich Tausende Kronen. Die Menschen trugen ihr Geld in Taschen und Körben zum Einkaufen. Wer gespart hatte, verlor fast alles, weil das Geld auf der Bank über Nacht nichts mehr wert war.</p>
+  <div class="chain"><span>1922: großer Hilfskredit vom Völkerbund (Kanzler Seipel)</span><i>→</i><span>strenge Sparmaßnahmen</span><i>→</i><span>1925: neue, stabile Währung Schilling</span></div>
+  <h3>Der Kreislauf der Inflation (von deinem AB)</h3>
+  <figure class="fig">
+   <svg viewBox="0 0 520 395" role="img" aria-label="Kreislauf der Inflation: steigende Preise, steigende Lohnforderungen, fehlende Kaufkraft, Zahlungsprobleme, Bankrott und Insolvenz, Arbeitslosigkeit steigt, wieder steigende Preise">
+<defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--sea)"/></marker></defs>
+<g fill="none" stroke="var(--sea)" stroke-width="3" marker-end="url(#a7)">
+<path d="M330 87 Q347 77 344 93"/>
+<path d="M414 157 Q430 195 414 233"/>
+<path d="M344 297 Q347 313 330 303"/>
+<path d="M190 303 Q173 313 176 297"/>
+<path d="M106 233 Q90 195 106 157"/>
+<path d="M176 93 Q173 77 190 87"/>
+</g><g font-family="Source Sans 3,sans-serif" font-size="16" font-weight="700" fill="var(--ink)" text-anchor="middle">
+<rect x="185" y="28" width="150" height="54" rx="10" fill="var(--tint)" stroke="var(--sea)"/><text x="260" y="51">steigende</text><text x="260" y="71">Preise</text>
+<rect x="339" y="98" width="150" height="54" rx="10" fill="var(--tint)" stroke="var(--sea)"/><text x="414" y="121">steigende</text><text x="414" y="141">Lohnforderungen</text>
+<rect x="339" y="238" width="150" height="54" rx="10" fill="var(--tint)" stroke="var(--sea)"/><text x="414" y="261">fehlende</text><text x="414" y="281">Kaufkraft</text>
+<rect x="185" y="308" width="150" height="54" rx="10" fill="var(--tint)" stroke="var(--sea)"/><text x="260" y="331">Zahlungsprobleme</text><text x="260" y="351" font-weight="400" font-size="14">(auch Firmen)</text>
+<rect x="31" y="238" width="150" height="54" rx="10" fill="var(--tint)" stroke="var(--sea)"/><text x="106" y="261">Bankrott und</text><text x="106" y="281">Insolvenz</text>
+<rect x="31" y="98" width="150" height="54" rx="10" fill="var(--tint)" stroke="var(--sea)"/><text x="106" y="121">Arbeitslosigkeit</text><text x="106" y="141">steigt</text>
+</g><text x="260" y="203" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="26" fill="var(--sea)">Teufelskreis</text></svg>
+   <figcaption>Ein Teufelskreis: Jeder Schritt macht den nächsten schlimmer.</figcaption>
+  </figure>
+ </div>
+ <details class="l3"><summary>Stufe 3: Profi-Details</summary>
+  <ul>
+   <li><b>Warum druckt ein Staat Geld?</b> Weil er Ausgaben hat (Lebensmittel, Kohle, Beamte, Schulden aus dem Krieg), aber kaum Einnahmen. Kurzfristig hilft Drucken, langfristig macht es das Geld wertlos.</li>
+   <li><b>Wer gewinnt, wer verliert?</b> Verlierer: Sparer, Rentner, Menschen mit fixem Lohn. Gewinner: wer Schulden hatte (die wurden mit wertlosem Geld bezahlt) oder Sachwerte besaß (Häuser, Gold).</li>
+   <li><b>Genfer Sanierung 1922:</b> Der Völkerbund gab Österreich den Kredit, verlangte dafür aber strenge Sparmaßnahmen (z. B. Abbau von Beamten). Die Inflation hörte auf, aber die Arbeitslosigkeit stieg.</li>
+   <li><b>Heute:</b> Auch heute gibt es Inflation (z. B. 2022/23 deutlich über 5 % in Österreich), aber keine Hyperinflation. Die Zentralbank versucht, die Preise stabil zu halten.</li>
+  </ul>
+  <div class="his"><b class="t">Aus deinen Unterlagen („Inflation“)</b> Alle 11 Lücken <span class="ok">richtig</span> (teurer, Warenkorb, Verbraucherpreisindex, Erster Weltkrieg, Krone, gedruckt, Hyperinflation, Ersparnisse, Völkerbund, Schilling, 10.000). Auch der Kreislauf stimmt!</div>
+ </details>
+ <div class="merk">
+  <h4>Merkhilfen</h4>
+  <p><b>Inflation = „Luftballon-Geld“:</b> Je mehr Luft (Geld) man hineinpumpt, desto dünner (weniger wert) wird jede Stelle.</p>
+  <p><b>K-H-V-S:</b> <b>K</b>rone gedruckt → <b>H</b>yperinflation 1922 → <b>V</b>ölkerbund-Kredit → <b>S</b>chilling 1925. Satz: „<b>K</b>leine <b>H</b>asen <b>V</b>erlieren <b>S</b>chillinge.“</p>
+  <p><b>10.000 : 1</b> = 4 Nullen streichen.</p>
+ </div>
+ <div class="link"><h4>Verknüpfung</h4><p>Der Krieg (<a href="#k2">Kapitel 2</a>) und der Zerfall (<a href="#k5">Kapitel 5</a>) sind die Ursachen der Inflation. Der Völkerbund ist die Idee von Wilson (<a href="#k3">Kapitel 3</a>), der Vorläufer der heutigen UNO. Die Not machte viele Menschen wütend auf „die da oben“: ein Domino-Stein Richtung <a href="#k9">Bürgerkrieg</a>.</p></div>
+ <div class="quiz" data-k="k7"></div>
+</div></section>
+
+<!-- ========== K8 ========== -->
+<section id="k8"><div class="in">
+ <p class="kick">Teil B | Zwischenkriegszeit | Kapitel 8 | Buch S. 14/15</p>
+ <h2>8. Die Wirtschaftsmacht USA … stürzte Europa in eine neue Krise</h2>
+ <span class="lvl g">Stufe 1: Das Wichtigste</span>
+ <div class="l1"><ul>
+  <li><b>Wirtschaftsboom</b> („Goldene 20er“) in den USA: Massenproduktion am <b>Fließband</b> (Ford), hohe Gewinne, Kauf auf Kredit, Aktien.</li>
+  <li><b>Börsenkrach 1929</b> („Schwarzer Freitag“): Aktien werden wertlos, Firmen schließen, Arbeitslosigkeit und Armut.</li>
+  <li><b>Weltwirtschaftskrise:</b> US-Banken ziehen ihre Kredite aus Europa ab. In Österreich bricht 1931 die <b>Credit-Anstalt</b> zusammen, viele sind arbeitslos und „<b>ausgesteuert</b>“.</li>
+  <li>Aufschwung durch den <b>New Deal</b> von Präsident <b>Roosevelt</b>: Der Staat finanziert Großprojekte (Hoover-Staudamm) → neue Arbeitsplätze.</li>
+ </ul></div>
+ <span class="lvl y">Stufe 2: Genauer</span>
+ <div class="l2">
+  <h3>1. Wirtschaftsboom: die „Goldenen 20er“</h3>
+  <p>Nach dem Krieg wurden die USA einer der reichsten Staaten der Welt. Gründe: <b>Massenproduktion am Fließband</b> (Autos, Kühlschränke, Waschmaschinen), <b>hohe Gewinne</b> aus der Rüstungsindustrie, <b>Rückzahlungen von Darlehen</b> aus Europa (Kredite, Reparationen) und der Kauf von <b>Aktien</b>. Mehr als die Hälfte der Menschen kaufte auf <b>Kredit</b>: das „American way of life“.</p>
+  <figure class="fig">
+   <svg viewBox="0 0 520 220" role="img" aria-label="Preis des Ford T: 1908/09 850 Dollar, 1910/11 780, 1912/13 600, 1914/15 490, 1916/17 360, 1918/19 525, 1920/21 bis 300 Dollar">
+    <g font-family="Source Sans 3,sans-serif" font-size="13" fill="var(--ink)" text-anchor="middle"></g>
+    <g id="fordbars"></g>
+   </svg>
+   <figcaption>Preis des Ford T in US-Dollar (Buch S. 14). Von 1910/11 bis 1920/21 sank er von 780 auf 300 Dollar, also um ca. <b>62 %</b>. Möglich durch das Fließband: Je mehr Autos, desto billiger jedes einzelne. Der Anstieg 1918/19 hatte vermutlich mit dem Krieg zu tun (teure Rohstoffe, Inflation).</figcaption>
+  </figure>
+  <h3>2. Der Börsenkrach 1929</h3>
+  <p>Viele kauften Aktien sogar auf Kredit. Sie hofften, mit den steigenden Kursen ihre Schulden zu bezahlen und für Krankheit und Alter vorzusorgen. 1929 wurde die Wirtschaft schwächer, die Kurse sanken. Alle wollten gleichzeitig verkaufen (<b>Panikverkäufe</b>), aber niemand kaufte. Im Oktober 1929 kam der Absturz: der „<b>Schwarze Freitag</b>“. Die Aktien wurden wertlos, die Menschen konnten ihre Bankschulden nicht zahlen, das Finanzsystem brach zusammen. Folgen: Firmen schließen, <b>Massenarbeitslosigkeit und Armut</b>. In den USA gab es keine Kranken- oder Pensionsversicherung: Arbeitslose standen bei <b>Suppenküchen</b> an.</p>
+  <h3>3. Die Weltwirtschaftskrise</h3>
+  <p>Weil die Kredite nicht zurückgezahlt wurden, kamen die US-Banken in Not und forderten von Europa <b>sofort ihr Geld zurück</b>. Dadurch fehlte auch in Europa Geld, die Produktion ging zurück, die Arbeitslosigkeit stieg. <b>Beispiel Österreich:</b> 1931 brach die <b>Credit-Anstalt</b> zusammen, die größte Bank. Massenarbeitslosigkeit. Wer zu lange arbeitslos war, bekam keine Unterstützung mehr: „<b>ausgesteuert</b>“. Das Foto im Buch zeigt einen Mann mit dem Schild „Übernehme jede Arbeit!“.</p>
+  <h3>4. Aufschwung: der New Deal</h3>
+  <p>Präsident <b>Franklin D. Roosevelt</b> (1933–1945) reagierte: <b>Der Staat greift ein!</b> Er finanzierte Großprojekte wie Staudämme, Flussregulierungen, Sportstätten und Gebäude, z. B. den <b>Hoover-Staudamm</b> (1931–1935 durchschnittlich 3.500 Arbeiter). → neue Arbeitsplätze → die Menschen kaufen wieder → die Wirtschaft wächst wieder. Für die USA war das neu: Zum ersten Mal griff der Staat direkt in die Wirtschaft ein.</p>
+ </div>
+ <details class="l3"><summary>Stufe 3: Profi-Details: Keynes und die Buch-Aufgaben</summary>
+  <p><b>Die Idee von John Maynard Keynes</b> (britischer Wirtschaftsforscher): In einer Krise soll der Staat große öffentliche Projekte bezahlen, auch wenn er dafür Schulden macht (Defizit). Dann sinkt die Arbeitslosigkeit, die Menschen kaufen mehr, die Wirtschaft wächst. Ist die Krise vorbei, soll der Staat sparen und Schulden zurückzahlen. Arbeitgeber und Arbeitnehmer sollen als „Sozialpartner“ zusammenarbeiten. <b>Roosevelt</b> und die skandinavischen Länder machten es so. <b>Frankreich, Deutschland und Österreich sparten</b> dagegen. Das machte die Krise dort noch schlimmer.</p>
+  <p><b>Buch-Aufgabe 2 (Autopreis):</b> (780 − 300) : 780 ≈ 0,62 → ca. 62 % billiger.</p>
+  <p><b>Buch-Aufgabe 6 (Fragen an die Männer in der Suppenküche):</b> z. B. „Seit wann bist du arbeitslos?“, „Wie ernährst du deine Familie?“, „Wo schläfst du, seit du die Wohnung verloren hast?“</p>
+  <div class="his"><b class="t">Aus deinen Unterlagen („Die Wirtschaftsmacht USA“)</b> Alles <span class="ok">richtig</span>: Fließband (Ford), Gewinne, Zurückzahlungen (Kredite, Reparationen), Aktien, Panikverkäufe, Schwarzer Freitag, schließen, Arbeitslosigkeit, Kredite aus Europa, Credit-Anstalt, ausgesteuert, Roosevelt, Staat, Hoover, Arbeitsplätze, Wirtschaft.</div>
+ </details>
+ <div class="merk">
+  <h4>Merkhilfen</h4>
+  <p><b>Die 4 Kästen deines AB als Geräusche: BOOM → BUMM → WEH → NEU</b><br>Boom (Goldene 20er) → Bumm (Börsenkrach 1929) → Weh (Weltwirtschaftskrise) → Neu (New Deal).</p>
+  <p><b>Boom-Gründe „FGRA“ = „Fabriken Gehen Richtig Ab“:</b> <b>F</b>ließband, <b>G</b>ewinne, <b>R</b>ückzahlungen, <b>A</b>ktien.</p>
+  <p><b>New Deal</b> = „neu verteilte Karten“: Der Staat mischt sich ein und gibt allen ein neues Blatt (Arbeit).</p>
+ </div>
+ <div class="link"><h4>Verknüpfung</h4><p>Die Kredite stammen aus dem Ersten Weltkrieg (<a href="#k2">Kapitel 2</a>). Die Krise trifft das ohnehin arme Österreich (<a href="#k5">Kapitel 5</a>) und macht die Menschen verzweifelt. Das stärkt radikale Gruppen → <a href="#k9">Kapitel 9</a>. In Deutschland kam 1933 Hitler an die Macht, auch wegen der Krise.</p></div>
+ <div class="quiz" data-k="k8"></div>
+</div></section>
+
+<!-- ========== K9 ========== -->
+<section id="k9"><div class="in">
+ <p class="kick">Teil B | Zwischenkriegszeit | Kapitel 9 | Buch S. 16/17</p>
+ <h2>9. Österreich 1918–1934: der Weg in den Bürgerkrieg</h2>
+ <span class="lvl g">Stufe 1: Das Wichtigste</span>
+ <div class="l1"><ul>
+  <li>Wirtschaftliche Not → radikale Politiker hetzen zum Kampf. Ehemalige Soldaten haben noch Waffen → bewaffnete <b>Wehrverbände</b>: <b>Heimwehr</b> (mit den Christlichsozialen) und <b>Republikanischer Schutzbund</b> (Sozialdemokraten), dazu Frontkämpfer und Nationalsozialisten.</li>
+  <li><b>1927:</b> Schüsse in <b>Schattendorf</b>, Freispruch der Täter → <b>Brand des Justizpalastes</b> (15. Juli), viele Tote.</li>
+  <li><b>1933:</b> Kanzler <b>Dollfuß</b> nutzt eine Panne im Parlament: „Selbstausschaltung“ → er regiert ohne Parlament.</li>
+  <li><b>12.–15. Februar 1934: Bürgerkrieg.</b> Die Regierung siegt. Neue Verfassung, nur noch eine Partei: die <b>Vaterländische Front</b>. Juli 1934: Putschversuch der Nationalsozialisten, Dollfuß wird erschossen.</li>
+ </ul></div>
+ <span class="lvl y">Stufe 2: Genauer</span>
+ <div class="l2">
+  <h3>Die Treppe nach unten: Stufe für Stufe weg von der Demokratie</h3>
+  <ol class="stairs">
+   <li style="--i:0"><b>30. Jänner 1927, Schattendorf (Burgenland):</b> Frontkämpfer schießen auf einen Aufmarsch der Sozialdemokraten. Ein Schutzbundmann und ein Kind sterben.</li>
+   <li style="--i:1"><b>14. Juli 1927:</b> Die Geschworenen sprechen die Schützen <b>frei</b>. Die Sozialdemokraten sehen darin ein ungerechtes Urteil aus politischen Gründen.</li>
+   <li style="--i:2"><b>15. Juli 1927, Justizpalastbrand:</b> Wütende Demonstranten zünden in Wien den Justizpalast an. Die christlichsoziale Regierung lässt auf die Menge schießen: sehr viele Tote (dein Buch: über 100). Danach werden die Kämpfe noch heftiger.</li>
+   <li style="--i:3"><b>1929 ff., Weltwirtschaftskrise:</b> Massenarbeitslosigkeit. Der Druck der Nationalsozialisten aus Deutschland wächst.</li>
+   <li style="--i:4"><b>Mai 1930, Korneuburger Eid:</b> Die Heimwehr schwört, die Demokratie und das Parlament abzulehnen.</li>
+   <li style="--i:5"><b>1932:</b> Engelbert <b>Dollfuß</b> (CS) wird Bundeskanzler.</li>
+   <li style="--i:6"><b>4. März 1933, „Selbstausschaltung“ des Parlaments:</b> Bei einer knappen Abstimmung treten alle drei Nationalratspräsidenten zurück, um selbst mitstimmen zu können. Dollfuß erklärt, das Parlament habe sich „selbst ausgeschaltet“, und regiert ab jetzt <b>ohne Parlament</b> (autoritär). Schutzbund und Nationalsozialisten werden verboten.</li>
+   <li style="--i:7"><b>12.–15. Februar 1934, Bürgerkrieg:</b> Polizei sucht in einem Linzer Parteiheim der Sozialdemokraten nach versteckten Waffen, der Schutzbund wehrt sich. Bundesheer, Heimwehr und Polizei kämpfen gegen den Schutzbund, z. B. um Gemeindebauten in Wien (Goethehof). Laut Regierung 314 Tote, laut Sozialdemokraten 1.400.</li>
+   <li style="--i:8"><b>Mai 1934:</b> Neue Verfassung. Nur noch eine Partei: die <b>Vaterländische Front</b>. Gegner werden verhaftet und in „Anhaltelager“ gesperrt, nur regierungsfreundliche Zeitungen sind erlaubt. Vorbild: das faschistische Italien.</li>
+   <li style="--i:9"><b>Juli 1934, Putschversuch der Nationalsozialisten:</b> Sie wollen mit Gewalt die Macht. Bundeskanzler <b>Dollfuß wird erschossen</b>. Der Putsch scheitert, neuer Kanzler wird <b>Kurt Schuschnigg</b>.</li>
+  </ol>
+  <h3>Warum wurde die Demokratie nicht verteidigt?</h3>
+  <p>Die Parteien sahen einander nicht mehr als Gegner, mit denen man streitet, sondern als <b>Feinde</b>. Die Christlichsozialen fürchteten radikale soziale Reformen, die Sozialdemokraten fürchteten die Unterdrückung der Arbeiter. Politiker, die <b>Gespräche statt Kampf</b> forderten, wurden kaum gehört. Daher der Untertitel im Buch: „Kämpfe statt Gespräche“.</p>
+ </div>
+ <details class="l3"><summary>Stufe 3: Profi-Details: zwei Zeitungen, ein Ereignis</summary>
+  <div class="two">
+   <div class="panel"><h4>„Arbeiterzeitung“, 15. Juli 1927</h4><p>Zeitung der <b>Sozialdemokraten</b>. Schlagzeile: „Mörder von Schattendorf freigesprochen!“ Sie nennt die Geschworenen „eidbrüchig“ und den Freispruch eine „Schurkerei“. Position: <b>für die Opfer</b>, wütend auf das Gericht.</p></div>
+   <div class="panel"><h4>„Reichspost“, 15. Juli 1927</h4><p>Zeitung der <b>Christlichsozialen</b> (katholisch-konservativ). Sie gibt die „moralische Schuld“ den Sozialdemokraten, die den „Gegenaufmarsch“ organisiert hätten. Position: <b>verteidigt den Freispruch</b>.</p></div>
+  </div>
+  <p><b>Quellenkritik in 3 Fragen:</b> Wer schreibt? (Zeitung welches Lagers) | Für wen? (für die eigenen Anhänger) | Was soll der Leser fühlen und tun? (Wut und Protest bei der Arbeiterzeitung; Beruhigung, Schuld bei den „Roten“ bei der Reichspost). Ergebnis: Dasselbe Ereignis wird völlig verschieden erzählt. Die Wut der Leser der Arbeiterzeitung entlud sich noch am selben Tag beim Justizpalast.</p>
+  <p><b>Buch-Aufgabe 1 (Was gehört nicht zu einer Demokratie?):</b> bewaffnete Parteitruppen, Hetze statt Gespräch, Schießen auf Demonstranten, Freisprüche aus politischen Gründen, Regieren ohne Parlament, Parteiverbote, Zensur, Gefängnislager für Gegner.</p>
+  <p><b>Buch-Aufgabe 6 (Warum stärken Wirtschaftsprobleme radikale Parteien?):</b> Wer arbeitslos und verzweifelt ist, verliert das Vertrauen in die Regierung. Radikale versprechen einfache Lösungen und nennen „Schuldige“. Das klingt in der Not verlockend.</p>
+ </details>
+ <div class="merk">
+  <h4>Merkhilfen</h4>
+  <p><b>Die Treppe in 7 Wörtern: „Schüsse, Feuer, Krise, Eid, Dollfuß, Parlament aus, Bürgerkrieg“.</b> Erzähl sie dir wie eine Geschichte, die immer schlimmer wird.</p>
+  <p><b>Wer gehört zu wem?</b> <b>H</b>eimwehr = „<b>H</b>eim, <b>H</b>of und <b>H</b>errgott“ (Bauern und Kirche) = Christlichsoziale. <b>Schutz</b>bund = „schützt die Republik und die Arbeiter“ = Sozialdemokraten.</p>
+  <p><b>Dollfuß:</b> „Doll macht Schluss mit dem Parlament“ (1933) und wird selbst ein Opfer (Juli 1934).</p>
+ </div>
+ <div class="link"><h4>Verknüpfung</h4><p>Alle Dominosteine fallen hier zusammen: Waffen aus dem Krieg (<a href="#k2">2</a>), die verfeindeten Lager (<a href="#k5">5</a>) und ihre Plakate (<a href="#k6">6</a>), die Not durch Inflation (<a href="#k7">7</a>) und Weltwirtschaftskrise (<a href="#k8">8</a>). Ausblick: 1938 marschierte Hitler in Österreich ein, der „Anschluss“, den Saint-Germain verboten hatte. Nach 1945 arbeiteten die verfeindeten Lager in der Zweiten Republik bewusst zusammen (Sozialpartnerschaft).</p></div>
+ <div class="vid"><a href="https://www.parlament.gv.at/aktuelles/news/in-einfacher-sprache/12.-Februar-1934-In-Oesterreich-beginnt-der-Buergerkrieg" target="_blank" rel="noopener">Parlament in einfacher Sprache: 12. Februar 1934</a></div>
+ <div class="quiz" data-k="k9"></div>
+</div></section>
+
+<!-- ========== PERSONEN ========== -->
+<section id="personen"><div class="in">
+ <p class="kick">Zum Auswendiglernen</p>
+ <h2>Die 8 wichtigen Personen</h2>
+ <p class="lead">Jede Person hat einen „Haken“ (fett), an dem du alles andere aufhängst. Nenne im Test immer: Wer? Wann? Was hat er getan? Warum wichtig?</p>
+ <div class="cards" id="pcards"></div>
+</div></section>
+
+<!-- ========== BEGRIFFE ========== -->
+<section id="begriffe"><div class="in">
+ <p class="kick">Zum Auswendiglernen</p>
+ <h2>Die 57 Begriffe von deiner Liste</h2>
+ <p class="lead">Tippe auf eine Karte, erkläre den Begriff zuerst laut in 1–2 Sätzen <b>mit Zusammenhang</b>, dann vergleiche. Sitzt er, tippe „✓ kann ich“. Dein Fortschritt wird gespeichert.</p>
+ <div class="merk"><h4>Die W-W-W-Formel für jede Begriffserklärung</h4><p><b>Was</b> ist es? + <b>Wann/Wo</b> war das? + <b>Warum</b> ist es wichtig (Zusammenhang)? Beispiel: „Die Heimwehr war ein bewaffneter Wehrverband (Was), der in der Ersten Republik mit den Christlichsozialen zusammenarbeitete (Wann/Wo). Sie lehnte im Korneuburger Eid 1930 die Demokratie ab und kämpfte 1934 im Bürgerkrieg gegen den Schutzbund (Warum wichtig).“</p></div>
+ <div class="bar" aria-hidden="true"><i id="bgbar"></i></div>
+ <p class="prog" id="bgprog"></p>
+ <div class="filt" id="bgfilt" role="group" aria-label="Filter"></div>
+ <div class="cards" id="bgcards"></div>
+</div></section>
+
+<!-- ========== VERKNÜPFUNGEN ========== -->
+<section id="verknuepfen"><div class="in">
+ <p class="kick">Zusammenhänge erklären</p>
+ <h2>Verknüpfungen: Was führt zu was?</h2>
+ <p class="lead">Deine Lehrerin will Zusammenhänge hören. Hier sind die wichtigsten Ursache-Wirkungs-Ketten quer durch alle Kapitel. Versuch jede Kette zuerst selbst zu erklären, dann aufklappen.</p>
+ <div id="chains"></div>
+</div></section>
+
+<!-- ========== MERKEN ========== -->
+<section id="merken"><div class="in">
+ <p class="kick">Lernen mit Köpfchen</p>
+ <h2>So bleibt es im Langzeitgedächtnis</h2>
+ <div class="two">
+  <div class="panel"><h4>1. Erzählen statt lesen</h4><p>Lies ein Kapitel und erzähl es danach mit geschlossenen Augen nach, als würdest du es einer Freundin erklären. Was du erzählen kannst, sitzt. Was fehlt, liest du nochmal.</p></div>
+  <div class="panel"><h4>2. Die Domino-Kette</h4><p>Krieg → Zerfall → Not und Inflation → Krise → Gewalt → Ende der Demokratie. Zu jedem Stein ein Ereignis und eine Jahreszahl. Das ist dein Gerüst.</p></div>
+  <div class="panel"><h4>3. Gedächtnis-Palast</h4><p>Geh in Gedanken durch eure Wohnung: Eingang = Sarajevo (Schüsse), Flur = Schützengraben, Küche = Hunger und Inflation (leerer Kühlschrank, Geld im Korb), Wohnzimmer = drei Sofas in Rot, Schwarz, Blau (die Lager), Fernseher = Börsenkurs stürzt ab, Balkon = brennender Justizpalast, Schlafzimmer = Parlament schläft (ausgeschaltet).</p></div>
+  <div class="panel"><h4>4. Abfragen statt nochmal lesen</h4><p>Sich selbst Testfragen stellen bringt viel mehr als Durchlesen (das sagt auch deine Lehrerin). Dafür gibt es die Mini-Tests, die Karten, das Zeitreise-Spiel und den Probetest.</p></div>
+  <div class="panel"><h4>5. In Abständen wiederholen</h4><p>Heute lernen, morgen früh kurz wiederholen, morgen Abend abfragen, Donnerstag früh 10 Minuten „Nur Überblick“. Das Gehirn merkt sich: „Das brauche ich öfter.“</p></div>
+  <div class="panel"><h4>6. Schlafen!</h4><p>Im Schlaf speichert das Gehirn das Gelernte ab. Lieber Mittwoch früher ins Bett als bis Mitternacht lernen.</p></div>
+ </div>
+ <div class="merk">
+  <h4>Tipps deiner Lehrerin (vom Teststoff-Blatt)</h4>
+  <ul>
+   <li>Ereignisse, Begriffe und <b>Zusammenhänge</b> erklären können → <a href="#verknuepfen">Verknüpfungen</a></li>
+   <li>Im Buch auch die Infos <b>unter den Bildern</b> lernen (z. B. Justizpalast, Bürgerkrieg, Putsch, Hoover-Damm, Keynes, Suppenküche) → stehen hier in Kapitel 8 und 9</li>
+   <li>Abbildungen und Karten <b>beschreiben und interpretieren</b> → Kapitel 4 und 6</li>
+   <li>Sich selbst Testfragen stellen → <a href="#probetest">Probetest</a></li>
+   <li>Nachfragen, wenn etwas unklar ist</li>
+  </ul>
+ </div>
+ <div class="links"><h3>Zum Nachschauen</h3><ul>
+  <li><a href="https://www.youtube.com/watch?v=KblOZtuoDPE&amp;t=1199s" target="_blank" rel="noopener">ZDFzeit: 100 Jahre Erster Weltkrieg – Mit Jubel in die Hölle</a> <small>(das Video vom Arbeitsblatt)</small></li>
+  <li><a href="https://www.demokratiewebstatt.at/fileadmin/user_upload/Parlament/DWS/100_Jahre_Erster_Weltkrieg/PDF_100_Jahre_Erster_Weltkrieg.pdf" target="_blank" rel="noopener">Demokratiewebstatt (Parlament): 100 Jahre Erster Weltkrieg</a> <small>(für Jugendliche, mit Zeitleiste)</small></li>
+  <li><a href="https://www.bpb.de/kurz-knapp/lexika/das-junge-politik-lexikon/320235/erster-weltkrieg/" target="_blank" rel="noopener">bpb Junges Politik-Lexikon: Erster Weltkrieg</a> <small>(kurz und einfach)</small></li>
+  <li><a href="https://www.parlament.gv.at/aktuelles/news/in-einfacher-sprache/12.-Februar-1934-In-Oesterreich-beginnt-der-Buergerkrieg" target="_blank" rel="noopener">Parlament Österreich in einfacher Sprache: 12. Februar 1934</a></li>
+ </ul></div>
+</div></section>
+
+<!-- ========== ZEITREISE ========== -->
+<section id="zeitreise"><div class="in">
+ <p class="kick">Spiel | dein Arbeitsblatt „Zeitreise 1914–1933“</p>
+ <h2>Zeitreise: Welches Jahr war das?</h2>
+ <p class="lead">Alle 24 Ereignisse von deinem Arbeitsblatt. Tippe das richtige Jahr. Falsche Antworten kommen am Ende nochmal dran, bis alles sitzt.</p>
+ <div class="game" id="game"></div>
+ <details class="l3"><summary>Lösung des Arbeitsblatts anzeigen</summary><div id="zrsol"></div></details>
+</div></section>
+
+<!-- ========== PROBETEST ========== -->
+<section id="probetest"><div class="in">
+ <p class="kick">Generalprobe</p>
+ <h2>Probetest</h2>
+ <p class="lead">15 gemischte Fragen aus allen Kapiteln, jedes Mal anders, dazu 2 Erklär-Aufgaben wie im echten Test. Schreib deine Antwort zuerst selbst, dann vergleiche mit der Musterlösung.</p>
+ <button class="btn" id="ptnew" type="button">Neuen Probetest starten</button>
+ <div class="quiz" id="pt" style="display:none"></div>
+ <div id="ptw"></div>
+</div></section>
+
+<footer>Lerncoach | Elsa | Geschichte, 4A | Grundlage: Teststoff-Blatt, deine Arbeitsblätter und Buch „Bausteine Geschichte 4“ S. 11, 14–17. Abbildungen aus Buch und Arbeitsblättern sind aus Urheberrechtsgründen nicht eingebaut; schau sie dir im Original an. Die Grafiken hier sind selbst gezeichnete Schemata.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ID="elsa-geschichte-2026-12";
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- Countdown & Plan ---------- */
+const today=new Date();const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate()),test=new Date(2026,11,10),days=Math.round((test-t0)/864e5);
+$("#cd").textContent=days>1?days+" Tage":days===1?"Morgen!":days===0?"Heute!":"vorbei";
+if(days<0)$("#cdt").textContent="Der Test war am 10. Dezember. Wiederholen schadet nie!";
+else if(days<=1)$("#cdt").textContent=days===0?"ist der Test. Du schaffst das!":"ist der Test am Donnerstag, 10. Dezember";
+for(const d of $$("#plan div"))if(d.dataset.d===iso(today)){d.classList.add("now");d.querySelector("b").textContent+=" – heute"}
+
+/* ---------- Ansicht ---------- */
+function setMode(k){document.body.classList.toggle("kurz",k);$("#mKurz").setAttribute("aria-pressed",k);$("#mAll").setAttribute("aria-pressed",!k);ls.set("lc-gesch-kurz",k)}
+$("#mKurz").onclick=()=>setMode(true);$("#mAll").onclick=()=>setMode(false);setMode(ls.get("lc-gesch-kurz",false));
+
+/* ---------- Zeitstrahl ---------- */
+const PH=[["⛈ Gewitter: der Krieg","1914–1918","#7a1f3d",[
+ ["28.6.1914","Attentat von Sarajevo","Thronfolger Franz Ferdinand und seine Frau werden erschossen: der Anlass.","k1"],
+ ["Juli 1914","Julikrise, Kriegsbeginn","23.7. Ultimatum an Serbien, 28.7. Kriegserklärung. Die Bündnisse ziehen alle mit.","k1"],
+ ["Sept. 1914","Schlacht an der Marne","Der Schlieffenplan scheitert, an der Westfront beginnt der Stellungskrieg.","k2"],
+ ["1915","Giftgas, Italien tritt ein","Erstmals Giftgas. Italien wechselt zu den Alliierten (Südtirol, Triest versprochen) → Südfront.","k2"],
+ ["1916","Verdun, Tod von Franz Joseph","Materialschlacht mit ca. 700.000 Opfern. 21.11.: Franz Joseph stirbt, Karl I. wird Kaiser.","k2"],
+ ["1917","USA treten ein, Russische Revolution","April: USA auf Seite der Alliierten (U-Boot-Krieg). Zar Nikolaus II. dankt ab.","k3"],
+ ["1918","Brest-Litowsk, 14 Punkte, Kriegsende","März: Frieden mit Russland. Wilsons 14 Punkte. 3.11. Waffenstillstand Ö-U, 11.11. Deutsches Reich.","k3"]]],
+ ["❄ Eiskalter Winter: Zerfall und Not","1918–1922","#2f4f7a",[
+ ["12.11.1918","Republik Deutschösterreich","Ausrufung der Republik. Ende der Habsburger-Herrschaft. Neue Staaten entstehen.","k3"],
+ ["Feb. 1919","Erste Wahlen","Erstmals wählen auch Frauen. Danach Koalition aus Sozialdemokraten und Christlichsozialen.","k5"],
+ ["1919","Saint-Germain und Versailles","10.9.: Renner unterschreibt Saint-Germain (Anschlussverbot). Versailles für Deutschland.","k3"],
+ ["1920","Koalition zerbricht","Die Sozialdemokraten gehen in Opposition. Oktober: neue Bundesverfassung.","k5"],
+ ["1922","Hyperinflation, Völkerbund-Kredit","Die Krone ist fast wertlos. Kanzler Seipel holt einen Kredit vom Völkerbund.","k7"]]],
+ ["🌱 Kurzer Frühling","1922–1929","#2f7a4f",[
+ ["1925","Schilling","10.000 Kronen = 1 Schilling. Das Geld ist wieder stabil.","k7"],
+ ["1920er","Goldene 20er in den USA","Fließband, Kredite, Aktien: Wirtschaftsboom.","k8"],
+ ["1927","Schattendorf, Justizpalastbrand","30.1. Schüsse in Schattendorf, 15.7. Justizpalast brennt nach dem Freispruch.","k9"]]],
+ ["🌪 Sturm: Krise, Gewalt, Diktatur","1929–1934","#8a4b10",[
+ ["Okt. 1929","Börsenkrach, Weltwirtschaftskrise","„Schwarzer Freitag“ in New York. US-Banken fordern ihr Geld aus Europa zurück.","k8"],
+ ["1930","Korneuburger Eid","Die Heimwehr schwört gegen Demokratie und Parlament.","k9"],
+ ["1931","Credit-Anstalt bricht zusammen","Österreichs größte Bank ist pleite. Massenarbeitslosigkeit, viele „ausgesteuert“.","k8"],
+ ["1932","Dollfuß wird Bundeskanzler","Engelbert Dollfuß (Christlichsoziale).","k9"],
+ ["1933","Parlament ausgeschaltet","4.3.: „Selbstausschaltung“. Dollfuß regiert ohne Parlament. In den USA: Roosevelt, New Deal. In Deutschland: Hitler an der Macht.","k9"],
+ ["1934","Bürgerkrieg, Diktatur, NS-Putsch","12.–15.2. Bürgerkrieg. Mai: Vaterländische Front einzige Partei. Juli: Dollfuß von Nationalsozialisten erschossen.","k9"]]]];
+$("#tl").innerHTML=PH.map(([n,y,c,E])=>`<div style="--pc:${c}"><div class="ph">${n}<small>${y}</small></div><ul>${E.map(([d,t,m,k])=>`<li><button type="button" aria-expanded="false"><b>${d}</b><span>${t}</span></button><div class="more">${m} <a href="#${k}">→ Kapitel ${k.slice(1)}</a></div></li>`).join("")}</ul></div>`).join("");
+$("#tl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const li=b.parentElement,o=li.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+
+/* ---------- Ford-Balken ---------- */
+{const F=[["1908/09",850],["1910/11",780],["1912/13",600],["1914/15",490],["1916/17",360],["1918/19",525],["1920/21",300]],g=$("#fordbars"),W=520,bw=52,gap=(W-40-F.length*bw)/(F.length-1);let h="";
+F.forEach(([y,p],i)=>{const x=20+i*(bw+gap),bh=p/850*150,yy=185-bh;h+=`<rect x="${x}" y="${yy}" width="${bw}" height="${bh}" rx="4" fill="${i===5?"var(--red)":"var(--sea)"}"/><text x="${x+bw/2}" y="${yy-6}" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">${p}</text><text x="${x+bw/2}" y="204" text-anchor="middle" font-family="Source Sans 3,sans-serif" font-size="12.5" fill="var(--mute)">${y}</text>`});g.innerHTML=h}
+
+/* ---------- Quizfragen ---------- */
+const Q=[
+ ["k1","Was war der ANLASS (Auslöser) des Ersten Weltkriegs?",["Das Attentat von Sarajevo am 28. Juni 1914","Der Imperialismus der Großmächte","Die Russische Revolution","Der uneingeschränkte U-Boot-Krieg"],"Anlass = der Funke. Die Ursachen (Pulverfass) waren Imperialismus, Nationalismus, Bündnisse und Krisen."],
+ ["k1","Welche gehören zu den tieferen URSACHEN des Kriegs?",["Imperialismus, Nationalismus, Bündnissystem, internationale Krisen","Fließband, Aktien, Kredite","Inflation und Hyperinflation","Wahlplakate und Wehrverbände"],"Merkwort: Pulverfass NIBI."],
+ ["k1","Wer waren die Mittelmächte?",["Deutsches Reich und Österreich-Ungarn (später Osmanisches Reich, Bulgarien)","Frankreich, Großbritannien, Russland","Italien und die USA","Serbien und Belgien"],"Sie liegen in der Mitte Europas."],
+ ["k1","Was sah der Schlieffenplan vor?",["Zuerst Frankreich blitzschnell über das neutrale Belgien besiegen, dann Russland","Eine Seeblockade gegen Großbritannien","Einen Sonderfrieden mit Italien","Den Angriff auf Serbien über die Alpen"],"Er scheiterte im September 1914 an der Marne."],
+ ["k1","Warum war Italien eine „Falle“?",["Es war im Dreibund, blieb 1914 neutral und trat 1915 auf Seite der Entente ein","Es kämpfte von Anfang an für Österreich","Es blieb den ganzen Krieg neutral","Es war Teil von Österreich-Ungarn"],"Versprochen wurden ihm Südtirol und Triest."],
+ ["k1","Welches Kriegsziel hatte Frankreich?",["Elsass-Lothringen zurückgewinnen","Abrechnung mit Serbien","Macht nach Süden ausdehnen","Ein schnelles Kriegsende durch Hilfe für Großbritannien"],"Frankreich hatte Elsass-Lothringen 1871 an Deutschland verloren."],
+ ["k1","Was glaubten viele Soldaten 1914 über die Dauer des Kriegs?",["Bis Weihnachten ist er vorbei","Er dauert mindestens 10 Jahre","Er wird ohne Kämpfe gewonnen","Die USA beenden ihn sofort"],"Darum der Titel „Mit Jubel in die Hölle“."],
+ ["k2","Was versteht man unter Stellungskrieg?",["Die Fronten erstarren, die Soldaten graben sich ein und kämpfen um wenige Meter","Die Truppen marschieren schnell vor und zurück","Ein Krieg nur auf dem Meer","Ein Krieg ohne Waffen"],"Gegenteil: Bewegungskrieg (Ostfront)."],
+ ["k2","Was ist das Niemandsland?",["Das Gebiet zwischen den feindlichen Schützengräben","Ein neutraler Staat","Das Hinterland, wo die Familien leben","Ein Gebiet, das niemand regiert"],"Voller Stacheldraht und Granattrichter."],
+ ["k2","Warum nennt man Verdun 1916 eine Materialschlacht?",["Weil riesige Mengen an Waffen und Munition eingesetzt wurden, ohne dass sich die Front bewegte","Weil um Rohstoffe gekämpft wurde","Weil dort Fabriken standen","Weil nur Material zerstört wurde und niemand starb"],"Ca. 700.000 Opfer auf beiden Seiten."],
+ ["k2","Wo kämpften österreichische Truppen vor allem?",["An der Ost-, Südost- und Südfront (Russland, Serbien, Italien)","Nur an der Westfront in Frankreich","In den Kolonien in Afrika","Auf dem Atlantik gegen die USA"],"Südfront: Isonzo und Dolomiten."],
+ ["k2","Warum traten die USA 1917 in den Krieg ein?",["Durch den U-Boot-Krieg starben Amerikaner, und die Entente hatte hohe Kredite bei den USA","Wegen des Attentats von Sarajevo","Weil Russland sie darum bat","Weil Italien sie angriff"],"Merkhilfe: U + K."],
+ ["k2","Wozu diente die britische Seeblockade?",["Den Mittelmächten Rohstoffe und Lebensmittel abzuschneiden","Amerika vom Krieg fernzuhalten","Russland zu versorgen","Italien zu erobern"],"Deutschland antwortete mit dem uneingeschränkten U-Boot-Krieg."],
+ ["k2","Was bedeutet „Heimatfront“?",["Das Leben zu Hause im Krieg: Hunger, Rationierung, Frauen in Fabriken","Die Front direkt an der österreichischen Grenze","Die Verteidigung der Hauptstadt","Ein Wehrverband nach dem Krieg"],"Auch die Zivilbevölkerung wurde für den Krieg eingesetzt."],
+ ["k2","Welche Waffe setzten die Deutschen 1915 erstmals ein?",["Giftgas","Atombombe","Raketen","Drohnen"],"Gasmasken gehörten ab da zur Ausrüstung."],
+ ["k3","Wann wurde die Republik Deutschösterreich ausgerufen?",["Am 12. November 1918","Am 28. Juni 1914","Am 10. September 1919","Am 4. März 1933"],"Damit endete die Herrschaft der Habsburger."],
+ ["k3","Welcher Friedensvertrag galt für Österreich?",["Saint-Germain (1919)","Versailles","Brest-Litowsk","Der Dreibund"],"Merkhilfe: Saint-GERMain klingt wie „German“, und genau der Anschluss an Deutschland wird verboten."],
+ ["k3","Wer unterschrieb den Vertrag von Saint-Germain?",["Karl Renner","Kaiser Karl I.","Engelbert Dollfuß","Woodrow Wilson"],"Am 10. September 1919."],
+ ["k3","Was stand NICHT im Vertrag von Saint-Germain?",["Elsass-Lothringen kommt an Frankreich","Anschluss an Deutschland verboten","Südtirol kommt an Italien","Keine allgemeine Wehrpflicht, nur 30.000 Mann Berufsheer"],"Elsass-Lothringen steht im Vertrag von Versailles (Deutschland)."],
+ ["k3","Was war der Frieden von Brest-Litowsk?",["Der Frieden zwischen Russland und den Mittelmächten 1918","Der Frieden mit Österreich 1919","Der Waffenstillstand im Westen","Ein Bündnis von 1882"],"Russland schied nach der Revolution aus dem Krieg aus."],
+ ["k3","Was ist die Kernidee von Wilsons 14 Punkten?",["Das Selbstbestimmungsrecht der Völker","Die Alleinschuld Deutschlands","Der Anschluss Österreichs","Die Rückkehr des Kaisers"],"Daraus entstanden viele neue Staaten."],
+ ["k3","Welcher Tag gilt als Ende des Ersten Weltkriegs?",["11. November 1918 (Waffenstillstand des Deutschen Reichs)","12. November 1918","28. Juli 1914","10. September 1919"],"Österreich-Ungarn hatte schon am 3. November unterschrieben."],
+ ["k3","Wer folgte 1916 auf Kaiser Franz Joseph?",["Karl I.","Franz Ferdinand","Karl Renner","Nikolaus II."],"Franz Ferdinand war ja schon 1914 in Sarajevo ermordet worden."],
+ ["k4","Welcher Staat entstand nach dem Ersten Weltkrieg NEU?",["Tschechoslowakei","Spanien","Schweden","Frankreich"],"Merksatz: Finn Erzählt Lustige Lügen, Paula Taucht …"],
+ ["k4","Welcher dieser Staaten gehört NICHT zu den 9 neuen Staaten des Arbeitsblatts?",["Rumänien","Lettland","Ungarn","Finnland"],"Rumänien gab es schon 1914, es wurde nur größer."],
+ ["k4","Wohin kamen Südtirol und Triest?",["Zu Italien","Zu Jugoslawien","Zur Tschechoslowakei","Zu Ungarn"],"Das war Italiens Lohn für den Seitenwechsel 1915."],
+ ["k4","Warum sicherten die neuen Grenzen den Frieden nicht?",["In den neuen Staaten lebten Minderheiten, und die Verlierer wollten die Verträge ändern","Weil alle Staaten gleich groß waren","Weil es keine Grenzen mehr gab","Weil die USA alle Staaten regierten"],"Neue Grenzen schufen neue Konflikte."],
+ ["k4","Welche drei Staaten heißen zusammen Baltikum?",["Estland, Lettland, Litauen","Finnland, Schweden, Norwegen","Polen, Ungarn, Österreich","Serbien, Kroatien, Slowenien"],"Von Nord nach Süd alphabetisch: E, L, Li."],
+ ["k5","Welches Problem hatte Österreich nach 1918 NICHT?",["Zu viel Kohle und Lebensmittel","Verlust des Meerzugangs","Inflation","Arbeitslosigkeit und Betriebsschließungen"],"Es fehlte gerade an Kohle und Essen."],
+ ["k5","Warum verlor Österreich den Meerzugang?",["Die Häfen (z. B. Triest) lagen nach dem Zerfall im Ausland","Das Meer trocknete aus","Wegen der Seeblockade","Weil Österreich die Schiffe verkaufte"],"Triest kam an Italien."],
+ ["k5","Zu welchem Lager gehörte die Großdeutsche Volkspartei (GDVP)?",["Deutschnationales Lager","Sozialdemokratisches Lager","Christlichsoziales Lager","Zu keinem Lager"],"Sie forderte den Anschluss an Deutschland und war antisemitisch."],
+ ["k5","Wer waren wichtige Politiker der Sozialdemokraten (SDAP)?",["Otto Bauer und Karl Renner","Ignaz Seipel und Engelbert Dollfuß","Wilson und Roosevelt","Franz Joseph und Karl I."],"Merkhilfe: Bauer und Renner sind rot, Seipel trägt schwarz."],
+ ["k5","Wer wählte vor allem die Christlichsozialen?",["Bauernschaft, katholisches Bürgertum, Gewerbe","Arbeiter in den Städten","Nur Beamte","Nur Soldaten"],"Die CS war katholisch, für Privateigentum, gegen Sozialismus."],
+ ["k5","Welche Parteien bildeten 1919/20 eine Koalition?",["Sozialdemokraten und Christlichsoziale","Christlichsoziale und Nationalsozialisten","Sozialdemokraten und Großdeutsche","Alle drei Lager gemeinsam"],"Trotz aller Gegensätze! 1920 zerbrach die Koalition."],
+ ["k6","Was ist beim Untersuchen eines Plakats besonders wichtig?",["Beobachtung und Vermutung trennen und die Deutung mit einem Bilddetail belegen","Nur die Farben aufzählen","Sofort sagen, welche Partei man selbst gut findet","Die Schrift abschreiben, sonst nichts"],"Sehen, Sagen, Sinn, Stütze."],
+ ["k6","Plakat C zeigt einen Mann mit roter Arbeitermütze, Fackel und Bombe. Was will es bei den Wählern bewirken?",["Angst vor einer linken Revolution, damit sie christlichsozial wählen","Mitleid mit den Arbeitern","Lust auf ein Fest in Wien","Stolz auf die österreichische Fahne"],"Feindbild „die Roten“."],
+ ["k6","Plakat B: Offizier, reicher Mann und Priester sitzen auf der Kaiserkrone. Was ist gemeint?",["Die alten Mächte (Militär, Reichtum, Kirche) sollen nicht zurückkommen, darum sozialdemokratisch wählen","Die Kirche soll mehr Macht bekommen","Der Kaiser soll zurückkehren","Alle sollen reich werden"],"Die Sozialdemokraten greifen die alte Ordnung an."],
+ ["k6","Welcher Satz ist eine BEOBACHTUNG (keine Deutung)?",["Der Mann trägt eine rote Mütze und hält eine Bombe.","Der Mann ist ein gefährlicher Revolutionär.","Das Plakat will Angst machen.","Die Partei möchte Stimmen gewinnen."],"Beobachten = nur, was man sieht."],
+ ["k7","Was ist Inflation?",["Das Geld verliert an Wert, die Preise steigen","Die Preise sinken, das Geld wird mehr wert","Eine neue Währung","Ein Kredit vom Völkerbund"],"Gleicher Betrag, immer weniger dafür."],
+ ["k7","Wie misst man Inflation heute?",["Mit dem Warenkorb und dem Verbraucherpreisindex","Mit dem Goldpreis allein","Mit der Zahl der Banken","Durch Zählen der Geldscheine"],"Ca. 750 typische Dinge werden jeden Monat verglichen."],
+ ["k7","Warum kam es in Österreich nach 1918 zur Hyperinflation?",["Der Staat ließ immer mehr Kronen drucken, aber es gab nicht mehr Waren","Weil zu viele Waren produziert wurden","Weil der Schilling zu teuer war","Wegen des New Deal"],"Höhepunkt 1922."],
+ ["k7","Wie viele Kronen waren 1925 ein Schilling?",["10.000","100","1.000.000","10"],"4 Nullen gestrichen."],
+ ["k7","Wer gab Österreich 1922 einen großen Hilfskredit?",["Der Völkerbund","Die USA allein","Die Credit-Anstalt","Deutschland"],"Dafür musste Österreich streng sparen."],
+ ["k7","Was folgt im Kreislauf der Inflation auf „steigende Preise“?",["Steigende Lohnforderungen","Sinkende Arbeitslosigkeit","Mehr Ersparnisse","Ein neuer Kaiser"],"Dann: fehlende Kaufkraft, Zahlungsprobleme, Bankrott, Arbeitslosigkeit."],
+ ["k8","Welcher Grund gehört NICHT zum Wirtschaftsboom der USA?",["Die Hyperinflation","Massenproduktion am Fließband","Hohe Gewinne aus der Rüstungsindustrie","Kauf von Aktien"],"Merkhilfe FGRA: Fließband, Gewinne, Rückzahlungen, Aktien."],
+ ["k8","Was war der „Schwarze Freitag“?",["Der Börsenkrach in New York im Oktober 1929","Der Tag des Justizpalastbrands","Der Kriegsbeginn 1914","Der Tag der Ausrufung der Republik"],"Beginn der Weltwirtschaftskrise."],
+ ["k8","Wie kam die Krise aus den USA nach Europa?",["US-Banken forderten ihre Kredite aus Europa sofort zurück","Amerikanische Soldaten brachten sie mit","Durch den Vertrag von Versailles","Durch den New Deal"],"In Europa fehlte plötzlich Geld."],
+ ["k8","Was passierte 1931 in Österreich?",["Die Credit-Anstalt, die größte Bank, brach zusammen","Der Schilling wurde eingeführt","Die Republik wurde ausgerufen","Dollfuß wurde erschossen"],"Massenarbeitslosigkeit folgte."],
+ ["k8","Was bedeutet „ausgesteuert“?",["Man bekommt nach langer Arbeitslosigkeit keine Unterstützung mehr","Man darf nicht mehr Auto fahren","Man muss keine Steuern zahlen","Man wird aus dem Land ausgewiesen"],"Diese Menschen hatten gar kein Einkommen mehr."],
+ ["k8","Was war der New Deal?",["Roosevelts Programm: Der Staat bezahlt Großprojekte, damit Arbeitsplätze entstehen","Ein Friedensvertrag","Ein neues Kartenspiel an der Börse","Ein Bündnis mit Europa"],"Beispiel: Hoover-Staudamm."],
+ ["k8","Was empfahl Keynes in einer Wirtschaftskrise?",["Der Staat soll große Projekte bezahlen, auch mit Schulden","Der Staat soll möglichst viel sparen","Der Staat soll Geld drucken, bis es wertlos ist","Der Staat soll die Börse schließen"],"Roosevelt folgte dieser Idee, Österreich sparte."],
+ ["k9","Was geschah 1927 in Schattendorf?",["Frontkämpfer erschossen einen Schutzbundmann und ein Kind","Der Justizpalast brannte","Das Parlament wurde ausgeschaltet","Der Bürgerkrieg begann"],"Der Freispruch der Täter führte zum Justizpalastbrand."],
+ ["k9","Warum wurde am 15. Juli 1927 der Justizpalast angezündet?",["Aus Zorn über den Freispruch der Schattendorfer Schützen","Wegen der Inflation","Weil Dollfuß Kanzler wurde","Wegen des Börsenkrachs"],"Die Polizei schoss in die Menge, viele Tote."],
+ ["k9","Mit welcher Partei arbeitete die Heimwehr zusammen?",["Mit den Christlichsozialen","Mit den Sozialdemokraten","Mit den Kommunisten","Mit keiner"],"Der Republikanische Schutzbund gehörte zu den Sozialdemokraten."],
+ ["k9","Was war der Korneuburger Eid (1930)?",["Ein Schwur der Heimwehr gegen Demokratie und Parlament","Der Amtseid von Dollfuß","Ein Friedensvertrag","Der Gründungsvertrag des Völkerbunds"],"Zeichen, wie stark die Demokratiefeinde waren."],
+ ["k9","Was bedeutet die „Selbstausschaltung“ des Parlaments 1933?",["Nach dem Rücktritt der drei Präsidenten regierte Dollfuß ohne Parlament","Das Parlament löste sich nach einer Wahl auf","Das Parlament brannte ab","Die Abgeordneten gingen in Urlaub"],"4. März 1933: Beginn der autoritären Regierung."],
+ ["k9","Wann war der Bürgerkrieg in Österreich?",["12.–15. Februar 1934","Juli 1927","Oktober 1929","November 1918"],"Bundesheer, Polizei und Heimwehr gegen den Schutzbund."],
+ ["k9","Was geschah im Juli 1934?",["Putschversuch der Nationalsozialisten, Dollfuß wurde erschossen","Der Schilling wurde eingeführt","Die erste Wahl mit Frauen","Der Börsenkrach"],"Neuer Kanzler: Kurt Schuschnigg."],
+ ["k9","Was war die Vaterländische Front?",["Die einzige erlaubte Partei ab 1934","Eine Front im Ersten Weltkrieg","Der Wehrverband der Sozialdemokraten","Ein Bündnis mit Deutschland"],"Österreich war damit eine Diktatur."],
+ ["k9","Warum stärken Wirtschaftskrisen oft radikale Parteien?",["Verzweifelte Menschen verlieren Vertrauen und glauben einfachen Lösungen und Schuldzuweisungen","Weil radikale Parteien mehr Geld verteilen","Weil in Krisen keine Wahlen stattfinden","Weil alle Menschen reicher werden"],"Buch-Aufgabe 6."],
+ ["k9","Welche Zeitung gehörte zu den Sozialdemokraten?",["Arbeiterzeitung","Reichspost","Wiener Zeitung","New York Times"],"Die Reichspost war christlichsozial."],
+ ["p","Wer war Kaiser von 1848 bis 1916?",["Franz Joseph I.","Karl I.","Franz Ferdinand","Wilhelm II."],"68 Jahre! Er starb am 21.11.1916."],
+ ["p","Welcher Politiker war Priester und holte den Völkerbund-Kredit?",["Ignaz Seipel","Otto Bauer","Karl Renner","Engelbert Dollfuß"],"Christlichsozial, Bundeskanzler."],
+ ["p","Wer war der Vordenker der Sozialdemokraten in der Ersten Republik?",["Otto Bauer","Ignaz Seipel","Kurt Schuschnigg","Franklin D. Roosevelt"],"Er floh nach dem Bürgerkrieg 1934 ins Ausland."]
+];
+function quiz(box,list,onDone){let right=0,done=0;
+ box.insertAdjacentHTML("beforeend",list.map((q,i)=>{const o=shuf(q[2].map((t,j)=>[t,j===0]));return `<div class="qq" data-i="${i}"><p>${i+1}. ${esc(q[1])}</p><div class="opts">${o.map(([t,r])=>`<button type="button" data-r="${r?1:0}">${esc(t)}</button>`).join("")}</div><p class="ex" hidden></p></div>`}).join("")+`<p class="score" aria-live="polite"></p>`);
+ box.addEventListener("click",e=>{const b=e.target.closest(".opts button");if(!b)return;const qq=b.closest(".qq");if(qq.dataset.done)return;qq.dataset.done=1;done++;
+  const ok=b.dataset.r==="1";if(ok)right++;b.classList.add(ok?"r":"w");if(!ok)qq.querySelector('[data-r="1"]').classList.add("r");
+  const ex=qq.querySelector(".ex");ex.hidden=false;ex.textContent=(ok?"✓ Richtig! ":"✗ Nicht ganz. ")+list[+qq.dataset.i][3];
+  box.querySelector(".score").textContent=`${right} von ${done} richtig`+(done===list.length?(right===list.length?" 🎉 Perfekt!":right>=list.length*.8?" 💪 Sehr gut!":" Schau dir die Erklärungen nochmal an."):"");
+  if(done===list.length&&onDone)onDone(right,list.length)})}
+for(const b of $$(".quiz[data-k]")){b.innerHTML="<h3>Mini-Test</h3>";quiz(b,shuf(Q.filter(q=>q[0]===b.dataset.k)))}
+
+/* ---------- Personen ---------- */
+const P=[
+ ["Kaiser Franz Joseph I.","Der „ewige Kaiser“: 68 Jahre auf dem Thron (1848–1916)",["Unterschrieb 1914 die Kriegserklärung an Serbien","Starb am 21. November 1916 mitten im Krieg","Sein Tod war ein Zeichen: Die alte Monarchie geht zu Ende"]],
+ ["Kaiser Karl I.","Der letzte Kaiser: nur 2 Jahre (1916–1918)",["Versuchte mit geheimen Verhandlungen einen Sonderfrieden, scheiterte u. a. an Italiens Forderungen","Verzichtete am 11. November 1918 auf die Regierung","Am Tag danach: Republik Deutschösterreich"]],
+ ["Woodrow Wilson","US-Präsident: 14 Punkte, 1 große Idee",["Legte 1918 das 14-Punkte-Programm vor","Kernidee: Selbstbestimmungsrecht der Völker","Idee des Völkerbunds (Vorläufer der UNO)"]],
+ ["Karl Renner","Der Unterschreiber und „Vater der Republik“ (Sozialdemokrat)",["1918 erster Staatskanzler der Republik","Unterschrieb am 10.9.1919 den Vertrag von Saint-Germain","Wichtiger Politiker der SDAP (1945 gründete er auch die Zweite Republik mit)"]],
+ ["Otto Bauer","Der Denker der „Roten“ (Sozialdemokrat)",["Führender Politiker und Vordenker der SDAP","Kämpfte für soziale Rechte und eine sozialistische Gesellschaft","Floh nach dem Bürgerkrieg 1934 ins Ausland"]],
+ ["Ignaz Seipel","Der Priester-Kanzler mit dem Rettungskredit (Christlichsozial)",["Katholischer Priester und wichtigster Politiker der CS","Als Bundeskanzler holte er 1922 den Völkerbund-Kredit gegen die Inflation","Dadurch wurde 1925 der Schilling möglich"]],
+ ["Engelbert Dollfuß","Der Parlament-Abschalter (Christlichsozial)",["Ab 1932 Bundeskanzler","1933 „Selbstausschaltung“ des Parlaments, regierte autoritär; Vaterländische Front","1934 Bürgerkrieg und neue Verfassung; im Juli 1934 von Nationalsozialisten erschossen"]],
+ ["Franklin D. Roosevelt","Der Krisen-Retter der USA: New Deal",["US-Präsident 1933–1945","New Deal: Der Staat bezahlt Großprojekte (Hoover-Staudamm)","Folgte der Idee von Keynes: neue Arbeitsplätze, Wirtschaft wächst wieder"]]];
+$("#pcards").innerHTML=P.map(([n,h,l])=>`<div class="person"><h4>${n}</h4><div class="hook">${h}</div><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+/* ---------- Begriffe ---------- */
+const KN={k1:"Weg in den Krieg",k2:"Schrecken des Kriegs",k3:"Kriegsende, Folgen",k5:"Österreich nach 1918",k7:"Inflation",k8:"USA, Krise",k9:"Bürgerkrieg"};
+const B=[
+ ["14-Punkte-Programm","k3","Friedensplan von US-Präsident Wilson (1918). Kernidee: Selbstbestimmungsrecht der Völker und ein Völkerbund. Die Völker Österreich-Ungarns sollten sich frei entwickeln dürfen."],
+ ["Aktie","k8","Anteilschein an einer Firma: Man wird Miteigentümer und bekommt einen Teil vom Gewinn. In den 1920ern kauften viele Amerikaner Aktien auf Kredit, bis zum Börsenkrach 1929."],
+ ["Alliierte","k1","„Verbündete“: im Ersten Weltkrieg die Entente (Frankreich, Großbritannien, Russland) und ihre Partner, z. B. Serbien, Italien ab 1915, USA ab 1917. Sie gewannen den Krieg."],
+ ["Antisemitismus","k5","Feindschaft gegen Jüdinnen und Juden. Die Großdeutsche Volkspartei war offen antisemitisch, aber Antisemitismus gab es auch in anderen Lagern der Ersten Republik."],
+ ["Attentat von Sarajevo","k1","Am 28. Juni 1914 erschoss ein serbischer Nationalist den österreichischen Thronfolger Franz Ferdinand und seine Frau. Das war der Anlass (Auslöser) des Ersten Weltkriegs."],
+ ["ausgesteuert","k8","Wer zu lange arbeitslos war, bekam keine Arbeitslosenunterstützung mehr. In der Weltwirtschaftskrise waren in Österreich sehr viele Menschen „ausgesteuert“ und völlig ohne Geld."],
+ ["Bewegungskrieg","k2","Krieg, in dem sich die Fronten schnell verschieben (Vormarsch, Rückzug). So war es am Anfang 1914 und vor allem an der Ostfront. Gegenteil: Stellungskrieg."],
+ ["Christlichsoziale Partei (CS)","k5","Partei des christlichsozialen Lagers: katholisch, für Privateigentum, gegen Sozialismus. Wähler: Bauernschaft, katholisches Bürgertum, Gewerbe. Politiker: Ignaz Seipel, Engelbert Dollfuß."],
+ ["deutschnationales Lager","k5","Lager, das den Anschluss an Deutschland wollte (Großdeutsche Volkspartei GDVP, Landbund). Die GDVP war völkisch und antisemitisch."],
+ ["Deutschösterreich","k3","Name der Republik, die am 12. November 1918 ausgerufen wurde. Sie wollte zu Deutschland gehören; Saint-Germain verbot das, ab 1919 hieß der Staat „Republik Österreich“."],
+ ["Dreibund","k1","Bündnis von Deutschem Reich, Österreich-Ungarn und Italien. Italien blieb 1914 neutral und wechselte 1915 zur Entente."],
+ ["Entente","k1","Bündnis von Frankreich, Großbritannien und Russland („Einvernehmen“). Gegner der Mittelmächte im Ersten Weltkrieg."],
+ ["Fließband","k8","Herstellung in vielen kleinen, gleichen Arbeitsschritten (Henry Ford, Ford T). So wurden Waren billig in Massen produziert: ein Grund für den Wirtschaftsboom der USA in den 1920ern."],
+ ["Frieden von Brest-Litowsk","k3","Friedensvertrag zwischen Russland und den Mittelmächten im März 1918, nach der Russischen Revolution. Russland schied aus dem Krieg aus und verlor große Gebiete."],
+ ["Friedensvertrag von Saint-Germain","k3","Vertrag der Siegermächte mit Österreich, von Karl Renner am 10.9.1919 unterschrieben: Anschlussverbot, Südtirol an Italien, Böhmen/Mähren an die Tschechoslowakei, keine Wehrpflicht (30.000 Mann Berufsheer), Reparationen."],
+ ["Friedensvertrag von Versailles","k3","Vertrag der Siegermächte mit Deutschland (1919): Kriegsschuld, Gebietsverluste (Elsass-Lothringen an Frankreich), kleines Heer, Reparationen. Wurde „Diktatfrieden“ genannt."],
+ ["Frontkämpfer","k9","Kleiner, radikaler Wehrverband aus ehemaligen Soldaten, Gegner der Sozialdemokraten. Frontkämpfer schossen 1927 in Schattendorf; ihr Freispruch führte zum Justizpalastbrand."],
+ ["Goldene 20er Jahre","k8","Zeit des Wirtschaftsbooms nach dem Ersten Weltkrieg, vor allem in den USA: Fließband, Kredite, Aktien, neue Konsumgüter. Endete mit dem Börsenkrach 1929."],
+ ["Heimatfront","k2","Das Leben zu Hause im Krieg: Lebensmittel rationiert, Hunger, Frauen arbeiten in Fabriken. Auch die Zivilbevölkerung wurde für die Kriegsproduktion eingesetzt."],
+ ["Heimwehr","k9","Bewaffneter Wehrverband, der mit den Christlichsozialen zusammenarbeitete. Schwor 1930 im Korneuburger Eid gegen die Demokratie und kämpfte 1934 gegen den Schutzbund."],
+ ["Inflation","k7","Das Geld verliert an Wert: Für denselben Betrag bekommt man weniger, die Preise steigen. In Österreich nach 1918 extrem (Hyperinflation 1922), gestoppt durch Völkerbund-Kredit und Schilling."],
+ ["Justizpalastbrand","k9","Am 15. Juli 1927 zündeten Demonstranten in Wien den Justizpalast an, aus Zorn über den Freispruch der Schattendorfer Schützen. Die Polizei schoss, viele Tote. Danach wurden die Kämpfe heftiger."],
+ ["Koalition","k5","Zusammenarbeit mehrerer Parteien in einer Regierung. Sozialdemokraten und Christlichsoziale regierten 1919/20 gemeinsam, 1920 zerbrach die Koalition."],
+ ["Korneuburger Eid","k9","Schwur der Heimwehr im Mai 1930: gegen Demokratie und Parlament, für einen autoritären Staat. Zeigt, wie stark die Demokratiefeinde geworden waren."],
+ ["Krone","k7","Währung Österreich-Ungarns und der jungen Republik. Verlor nach 1918 durch die Inflation fast allen Wert; 1925 ersetzt durch den Schilling (10.000 Kronen = 1 Schilling)."],
+ ["Materialschlacht","k2","Schlacht mit riesigem Einsatz von Waffen, Granaten und Munition. Beispiel Verdun 1916: ca. 700.000 Opfer, ohne dass sich die Front wesentlich bewegte."],
+ ["Mittelmächte","k1","Deutsches Reich und Österreich-Ungarn (in der Mitte Europas), dazu Osmanisches Reich und Bulgarien. Sie verloren den Ersten Weltkrieg."],
+ ["Nationalrat","k9","Das gewählte Parlament Österreichs, das die Gesetze beschließt. Am 4. März 1933 nutzte Dollfuß eine Geschäftsordnungskrise und regierte danach ohne Nationalrat."],
+ ["Nationalsozialisten","k9","Anhänger Hitlers (NSDAP), wollten den Anschluss an Deutschland. In Österreich 1933 verboten; im Juli 1934 Putschversuch, bei dem Dollfuß erschossen wurde."],
+ ["New Deal","k8","Programm von US-Präsident Roosevelt gegen die Krise (ab 1933): Der Staat bezahlte Großprojekte wie den Hoover-Staudamm. Neue Arbeitsplätze, die Wirtschaft wuchs wieder."],
+ ["Niemandsland","k2","Gebiet zwischen den feindlichen Schützengräben, wenige Meter bis ½ km breit, voller Stacheldraht und Granattrichter. Wer es betrat, wurde beschossen."],
+ ["Opposition","k5","Parteien im Parlament, die nicht in der Regierung sind; sie kontrollieren und kritisieren. Ab 1920 waren die Sozialdemokraten in Opposition; nach 1934 gab es keine Opposition mehr."],
+ ["Ostfront","k2","Front gegen Russland (z. B. Galizien). Hier war Bewegungskrieg. Sie endete 1918 mit dem Frieden von Brest-Litowsk."],
+ ["paramilitärisch","k9","„Wie Militär“: bewaffnete, uniformierte Gruppen, die keine echte Armee sind, z. B. Heimwehr und Republikanischer Schutzbund."],
+ ["rationiert","k2","Lebensmittel gab es nur in begrenzter Menge (Lebensmittelkarten). Im Ersten Weltkrieg wegen Seeblockade, fehlenden Arbeitskräften und Transportproblemen."],
+ ["Reparationen","k3","Zahlungen oder Leistungen der Verlierer an die Sieger als Wiedergutmachung für Kriegsschäden, festgelegt in Versailles und Saint-Germain."],
+ ["Republikanischer Schutzbund","k9","Bewaffneter Wehrverband der Sozialdemokraten. 1933 verboten; im Februar 1934 kämpfte er gegen Bundesheer, Polizei und Heimwehr und verlor."],
+ ["Schattendorf","k9","Ort im Burgenland: Am 30. Jänner 1927 erschossen Frontkämpfer einen Schutzbundmann und ein Kind. Der Freispruch der Täter führte zum Justizpalastbrand."],
+ ["Schilling","k7","Neue, stabile Währung Österreichs ab 1925 (10.000 Kronen = 1 Schilling). Möglich durch den Völkerbund-Kredit von 1922 und strenges Sparen."],
+ ["Schlieffenplan","k1","Deutscher Angriffsplan: zuerst Frankreich blitzschnell über das neutrale Belgien besiegen, dann Russland. Scheiterte 1914 an der Marne, danach Stellungskrieg."],
+ ["Schützengraben","k2","Lange, tiefe Gräben, in denen die Soldaten an der Westfront lebten und kämpften, gesichert mit Stacheldraht. Symbol des Stellungskriegs."],
+ ["Schwarzer Freitag","k8","Der Börsenkrach in New York im Oktober 1929: Kurse stürzten ab, Panikverkäufe. Beginn der Weltwirtschaftskrise."],
+ ["Seeblockade","k2","Großbritannien sperrte mit seiner Flotte die Meere für die Mittelmächte: Rohstoffe und Lebensmittel fehlten. Deutschland antwortete mit dem U-Boot-Krieg."],
+ ["Selbstbestimmungsrecht der Völker","k3","Jedes Volk soll selbst entscheiden, in welchem Staat es lebt (Wilsons 14 Punkte). Grund für die neuen Staaten 1918; Österreich durfte es für den Anschluss aber nicht nutzen."],
+ ["Sozialdemokratische Arbeiterpartei (SDAP)","k5","Partei des sozialdemokratischen Lagers: soziale Rechte, sozialistische Gesellschaftsordnung. Wähler: Arbeiterschaft in den Städten. Politiker: Otto Bauer, Karl Renner."],
+ ["Stellungskrieg","k2","Die Fronten erstarren, die Armeen graben sich ein und kämpfen jahrelang um wenige Meter mit riesigen Verlusten. Westfront 1915–1918."],
+ ["Südfront","k2","Front zwischen Österreich-Ungarn und Italien ab 1915: Schlachten am Isonzo und im Hochgebirge der Dolomiten, schwerste Verluste auf beiden Seiten."],
+ ["Südostfront","k2","Front auf dem Balkan gegen Serbien. Österreichs schneller Sieg scheiterte; erst 1915 wurde Serbien mit Hilfe Deutschlands und Bulgariens besiegt."],
+ ["uneingeschränkter U-Boot-Krieg","k2","Deutsche U-Boote versenkten ohne Warnung alle Schiffe um Großbritannien, auch neutrale. Weil Amerikaner starben, traten die USA 1917 in den Krieg ein."],
+ ["Vaterländische Front","k9","Einzige erlaubte Partei ab 1934 (von Dollfuß 1933 gegründet). Alle anderen Parteien waren verboten: Österreich war eine Diktatur."],
+ ["Verbraucherpreisindex","k7","Messzahl, die zeigt, wie stark die Preise steigen. Berechnet mit dem Warenkorb. So misst man die Inflation, auch heute."],
+ ["Völkerbund","k7","Internationale Organisation nach dem Ersten Weltkrieg (Idee von Wilson) zur Sicherung des Friedens, Vorläufer der UNO. Gab Österreich 1922 einen Hilfskredit gegen die Inflation."],
+ ["Warenkorb","k7","Gedachter Einkaufswagen mit ca. 750 typischen Dingen (Brot, Kleidung, Handytarif, Miete). Jeden Monat wird sein Preis verglichen → Verbraucherpreisindex."],
+ ["Wehrverband","k9","Bewaffnete Organisation einer politischen Gruppe (Heimwehr, Schutzbund, Frontkämpfer). Möglich, weil viele Soldaten nach dem Krieg ihre Waffen behalten hatten."],
+ ["Westfront","k2","Front in Belgien und Frankreich, 700 km vom Ärmelkanal bis zur Schweiz. Ab Ende 1914 Stellungskrieg mit Schützengräben (Verdun 1916)."],
+ ["Wirtschaftsboom","k8","Die Wirtschaft wächst besonders stark. So in den USA in den „Goldenen 20ern“: Fließband, Gewinne, Kredite, Aktien."],
+ ["Wirtschaftsdepression","k8","Die Produktion sinkt auf einen Tiefpunkt, die Wirtschaft schrumpft stark: viele Arbeitslose, Massenarmut. So nach dem Börsenkrach 1929."]];
+let known=new Set(ls.get("lc-gesch-bg",[])),filt="alle";
+const fl=[["alle","Alle"],["offen","Nur offene"],...Object.entries(KN)];
+$("#bgfilt").innerHTML=fl.map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k==="alle"}">${n}</button>`).join("");
+function bgDraw(){const L=B.map((b,i)=>[b,i]).filter(([b,i])=>filt==="alle"||(filt==="offen"?!known.has(i):b[1]===filt));
+ $("#bgcards").innerHTML=L.map(([b,i])=>`<div class="fc${known.has(i)?" known":""}" role="button" tabindex="0" aria-expanded="false" data-i="${i}"><b>${i+1}. ${esc(b[0])}</b><small>${KN[b[1]]}</small><span>${esc(b[2])}</span><div class="kb"><i data-a="k">✓ kann ich</i><i data-a="n">↺ nochmal</i></div></div>`).join("")||"<p>Alle Begriffe sitzen. Super! 🎉</p>";
+ const n=known.size;$("#bgbar").style.width=(n/B.length*100)+"%";$("#bgprog").textContent=`${n} von ${B.length} Begriffen sitzen`+(n===B.length?" 🎉":"")}
+$("#bgfilt").onclick=e=>{const b=e.target.closest("button");if(!b)return;filt=b.dataset.f;for(const x of $$("#bgfilt button"))x.setAttribute("aria-pressed",x===b);bgDraw()};
+function bgAct(e){const c=e.target.closest(".fc");if(!c)return;const a=e.target.closest("[data-a]"),i=+c.dataset.i;
+ if(a){if(a.dataset.a==="k")known.add(i);else known.delete(i);ls.set("lc-gesch-bg",[...known]);bgDraw();return}
+ const o=c.classList.toggle("open");c.setAttribute("aria-expanded",o)}
+$("#bgcards").addEventListener("click",bgAct);$("#bgcards").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();bgAct(e)}});
+bgDraw();
+
+/* ---------- Verknüpfungen ---------- */
+const CH=[
+ ["Vom Krieg zur Inflation",["Krieg kostet riesige Summen","Österreich nach 1918 hoch verschuldet, kein Essen, keine Kohle","Staat druckt Geld","Hyperinflation 1922","Sparer verlieren alles"],"Kapitel 2 → 5 → 7"],
+ ["Von den Krediten zur Weltwirtschaftskrise",["Entente leiht sich im Krieg Geld bei den USA","USA werden reich (Goldene 20er)","Börsenkrach 1929","US-Banken fordern Kredite aus Europa zurück","Krise in Europa, Credit-Anstalt 1931"],"Kapitel 2 → 8"],
+ ["Vom Soldaten zum Wehrverband",["Millionen Soldaten kommen 1918 heim","viele behalten ihre Waffen","Parteien gründen bewaffnete Wehrverbände","Heimwehr gegen Schutzbund","Gewalt: Schattendorf, Bürgerkrieg 1934"],"Kapitel 2 → 9"],
+ ["Vom Selbstbestimmungsrecht zu neuen Konflikten",["Wilsons 14 Punkte","Völker Österreich-Ungarns gründen eigene Staaten","Neue Grenzen, Minderheiten","Österreich darf sich NICHT an Deutschland anschließen","Unzufriedenheit, Deutschnationale werden stark"],"Kapitel 3 → 4 → 5"],
+ ["Von der Not zum Ende der Demokratie",["Arbeitslosigkeit, Hunger, ausgesteuert","Menschen verlieren Vertrauen in die Demokratie","Radikale versprechen einfache Lösungen","Lager werden zu Feinden","Parlament aus (1933), Bürgerkrieg (1934)"],"Kapitel 7 → 8 → 9"],
+ ["Vom Feindbild auf dem Plakat zur Gewalt auf der Straße",["Plakate zeigen den Gegner als Gefahr","Zeitungen erzählen dieselben Ereignisse völlig verschieden","Gegner werden zu Feinden","Gewalt wird für viele „normal“"],"Kapitel 6 → 9"],
+ ["Was hat das mit heute zu tun?",["Inflation misst man bis heute mit Warenkorb und Verbraucherpreisindex","Völkerbund → heute UNO","„Nie wieder Krieg“ → europäische Einigung (EU, dein GWB-Test!)","Nach 1945 arbeiten die früheren Feinde zusammen: Sozialpartnerschaft","Lehre: Demokratie braucht Gespräche statt Kampf"],"alle Kapitel"]];
+$("#chains").innerHTML=CH.map(([t,s,k])=>`<details class="l3"><summary>${t} <small style="color:var(--mute);font-weight:600">(${k})</small></summary><div class="chain">${s.map(x=>`<span>${x}</span>`).join("<i>→</i>")}</div></details>`).join("");
+
+/* ---------- Zeitreise ---------- */
+const ZR=[[1,"Attentat von Sarajevo",1914],[2,"Ausrufung der Republik Deutschösterreich",1918],[3,"Beginn der Weltwirtschaftskrise",1929],[4,"Beginn des 1. Weltkriegs",1914],[5,"Börsenkrach in New York",1929],[6,"Einführung des Schillings",1925],[7,"Ende des 1. Weltkriegs",1918],[8,"Engelbert Dollfuß wird Bundeskanzler",1932],[9,"Ereignisse in Schattendorf",1927],[10,"Erste Wahlen in Österreich",1919],[11,"Friedensvertrag von Saint-Germain",1919],[12,"Friedensvertrag von Versailles",1919],[13,"Italien tritt auf der Seite der Alliierten in den Krieg ein",1915],[14,"Julikrise",1914],[15,"Justizpalastbrand",1927],[16,"Karl I. wird Kaiser von Österreich-Ungarn",1916],[17,"Koalition in Österreich zerbricht",1920],[18,"Korneuburger Eid",1930],[19,"Parlament wird ausgeschaltet",1933],[20,"Russische Revolution",1917],[21,"Russland schließt Frieden mit den Mittelmächten",1918],[22,"Schlacht um Verdun",1916],[23,"Tod Kaiser Franz Josephs",1916],[24,"USA treten in den 1. Weltkrieg ein",1917]];
+const YRS=[1914,1915,1916,1917,1918,1919,1920,1925,1927,1929,1930,1932,1933];
+const HINT={1914:"Kriegsbeginn",1915:"Italien wechselt",1916:"Verdun und Kaiserwechsel",1917:"USA rein, Russland raus",1918:"Kriegsende, Republik, Brest-Litowsk",1919:"Verträge und erste Wahl",1920:"Koalition zerbricht",1925:"Schilling",1927:"Schattendorf, Justizpalast",1929:"Börsenkrach",1930:"Korneuburger Eid",1932:"Dollfuß Kanzler",1933:"Parlament aus"};
+let zq=[],zr=0,zt=0,zfirst=0;
+function zStart(){zq=shuf(ZR);zr=0;zt=0;zfirst=0;zShow()}
+function zShow(){const g=$("#game");if(!zq.length){const best=ls.get("lc-gesch-zr",0);if(zfirst>best)ls.set("lc-gesch-zr",zfirst);
+  g.innerHTML=`<p class="ev">Geschafft! 🎉</p><p>Beim ersten Versuch richtig: <b>${zfirst} von 24</b>. Bisher bester Wert: ${Math.max(best,zfirst)} von 24.</p><button class="btn" type="button" id="zagain">Nochmal spielen</button>`;$("#zagain").onclick=zStart;return}
+ const [n,t,y]=zq[0];g.innerHTML=`<p class="prog">Noch ${zq.length} Ereignisse | richtig beim ersten Versuch: ${zfirst}</p><p class="ev">${n}. ${esc(t)}</p><div class="years">${YRS.map(x=>`<button type="button" class="yb" data-y="${x}">${x}</button>`).join("")}</div><p class="fb" aria-live="polite"></p>`;
+ let tries=0;g.querySelector(".years").onclick=e=>{const b=e.target.closest(".yb");if(!b||b.disabled)return;tries++;const ok=+b.dataset.y===y;
+  if(ok){b.classList.add("r");for(const x of g.querySelectorAll(".yb"))x.disabled=true;const cur=zq.shift();if(tries===1&&!cur.retry)zfirst++;
+   g.querySelector(".fb").textContent=`✓ ${y}: ${HINT[y]}`;setTimeout(zShow,900)}
+  else{b.classList.add("w");b.disabled=true;g.querySelector(".fb").textContent=`Nicht ${b.dataset.y}. Tipp: Denk an die Domino-Kette.`;if(tries===1){const c=[...zq[0]];c.retry=1;zq.push(c)}}}}
+zStart();
+$("#zrsol").innerHTML=`<div class="scroll"><table><thead><tr><th>Jahr</th><th>Ereignisse (Nummer)</th></tr></thead><tbody>${YRS.map(y=>`<tr><td><b>${y}</b></td><td>${ZR.filter(z=>z[2]===y).map(z=>`${z[0]} ${esc(z[1])}`).join(" | ")}</td></tr>`).join("")}</tbody></table></div>`;
+
+/* ---------- Probetest ---------- */
+const W=[
+ ["Erkläre den Unterschied zwischen Ursache und Anlass des Ersten Weltkriegs.","Ursachen sind die langfristigen Gründe: Imperialismus, Nationalismus, das Bündnissystem und internationale Krisen (das „Pulverfass“). Der Anlass ist das Ereignis, das den Krieg auslöste: das Attentat von Sarajevo am 28. Juni 1914 auf Thronfolger Franz Ferdinand (der „Funke“)."],
+ ["Warum wurde aus dem Bewegungskrieg an der Westfront ein Stellungskrieg?","Nach dem Schlieffenplan marschierten deutsche Truppen durch Belgien nach Frankreich. Englische Truppen griffen früher an als erwartet, und an der Marne kurz vor Paris blieb der Angriff stecken. Beide Seiten gruben sich in Schützengräben ein. Auf 700 km kämpfte man dann jahrelang um wenige Meter Boden."],
+ ["Beschreibe das Leben an der Heimatfront im Ersten Weltkrieg.","Durch die Seeblockade, fehlende Arbeitskräfte und Transportprobleme gab es zu wenig Essen. Lebensmittel wurden rationiert, viele hungerten, Krankheiten breiteten sich aus. Weil die Männer an der Front waren, arbeiteten Frauen in Fabriken und Landwirtschaft."],
+ ["Nenne die wichtigsten Bestimmungen des Vertrags von Saint-Germain.","Unterschrieben von Karl Renner am 10.9.1919: Anschluss an Deutschland verboten; Böhmen und Mähren an die Tschechoslowakei; Untersteiermark und Teile Kärntens an das SHS-Königreich; Südtirol und Kanaltal an Italien; keine Wehrpflicht, nur 30.000 Mann Berufsheer; Reparationen."],
+ ["Warum kam es nach 1918 in Österreich zur Inflation, und wie wurde sie gestoppt?","Österreich war nach dem Krieg hoch verschuldet, es fehlten Lebensmittel und Kohle. Der Staat ließ immer mehr Kronen drucken. Mehr Geld, aber nicht mehr Waren → die Preise stiegen rasend, 1922 Hyperinflation, viele verloren ihre Ersparnisse. Gestoppt durch einen Kredit des Völkerbunds (1922) und strenge Sparmaßnahmen; 1925 kam der Schilling (10.000 Kronen = 1 Schilling)."],
+ ["Erkläre, wie der Börsenkrach in New York Österreich traf.","Viele Amerikaner hatten Aktien auf Kredit gekauft. 1929 sanken die Kurse, Panikverkäufe, „Schwarzer Freitag“. Banken kamen in Not und forderten ihre Kredite aus Europa zurück. In Österreich fehlte Geld, 1931 brach die Credit-Anstalt zusammen, viele wurden arbeitslos und „ausgesteuert“."],
+ ["Beschreibe die drei politischen Lager der Ersten Republik.","Sozialdemokratisch (SDAP): soziale Rechte, Sozialismus; Arbeiter in Städten; Otto Bauer, Karl Renner. Christlichsozial (CS): katholisch, Privateigentum, gegen Sozialismus; Bauern, katholisches Bürgertum, Gewerbe; Ignaz Seipel. Deutschnational (GDVP, Landbund): Anschluss an Deutschland, GDVP völkisch und antisemitisch; Teile von Bürgertum und Beamtenschaft."],
+ ["Erkläre den Weg Österreichs in den Bürgerkrieg in mindestens 5 Schritten.","1927 Schattendorf: Frontkämpfer erschießen zwei Menschen und werden freigesprochen → 15.7.1927 Justizpalastbrand, viele Tote → 1929 Weltwirtschaftskrise, Not → 1930 Korneuburger Eid der Heimwehr gegen die Demokratie → 1933 „Selbstausschaltung“ des Parlaments, Dollfuß regiert autoritär → 12.–15. Februar 1934 Bürgerkrieg zwischen Schutzbund und Bundesheer/Heimwehr/Polizei → Vaterländische Front als einzige Partei."],
+ ["Warum stärken wirtschaftliche Probleme oft radikale Parteien?","Wer arbeitslos ist und hungert, verliert das Vertrauen in Regierung und Demokratie. Radikale Parteien versprechen schnelle, einfache Lösungen und geben anderen die Schuld. In der Not glauben viele Menschen das eher."],
+ ["Was war der New Deal und auf welcher Idee beruhte er?","Programm von US-Präsident Roosevelt (ab 1933) gegen die Weltwirtschaftskrise: Der Staat finanzierte Großprojekte wie den Hoover-Staudamm. Das schuf Arbeitsplätze, die Menschen kauften wieder, die Wirtschaft wuchs. Idee von Keynes: In der Krise soll der Staat investieren, auch mit Schulden."],
+ ["Warum traten die USA 1917 in den Krieg ein und warum war das entscheidend?","Großbritanniens Seeblockade → Deutschland antwortet mit uneingeschränktem U-Boot-Krieg, dabei sterben Amerikaner. Außerdem hatte die Entente hohe Kredite bei den USA. Die USA lieferten riesige Mengen Kriegsgerät und 600.000 frische Soldaten bis Sommer 1918; die erschöpften Mittelmächte hatten keine Chance mehr."]];
+$("#ptnew").onclick=()=>{const b=$("#pt");b.style.display="";b.replaceWith(b.cloneNode(false));const nb=$("#pt");nb.style.display="";nb.innerHTML="<h3>15 Fragen</h3>";
+ quiz(nb,shuf(Q).slice(0,15),(r,n)=>{try{const k="lc-best-"+ID,best=+(localStorage.getItem(k)||0);if(r>=best)localStorage.setItem(k,String(r));localStorage.setItem(k+"-von",String(n))}catch(e){}});
+ $("#ptw").innerHTML="<h3>Erklär-Aufgaben</h3>"+shuf(W).slice(0,2).map(([q,a])=>`<div class="write"><p>${esc(q)}</p><textarea aria-label="Deine Antwort"></textarea><div class="row"><button class="btn s" type="button" data-s>Musterlösung zeigen</button></div><div class="sol"><b>Musterlösung:</b> ${esc(a)}<p style="margin:8px 0 0">Vergleiche: Hast du die wichtigsten Begriffe, eine Jahreszahl und den Zusammenhang (weil … / dadurch …)?</p></div></div>`).join("");
+ nb.scrollIntoView({behavior:"smooth"})};
+$("#ptw").onclick=e=>{const b=e.target.closest("[data-s]");if(b)b.closest(".write").classList.add("show")};
+}
+</script>
+</body>
+</html>

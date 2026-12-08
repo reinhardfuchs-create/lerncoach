@@ -2,13 +2,14 @@
    Neue Lernthemen hier eintragen. Jede Lernseite liegt als eigene Datei im Ordner „themen/“.
    kind: lorenz | elsa · fach: Schlüssel aus „faecher“ · datum: Test/Schularbeit (JJJJ-MM-TT) */
 window.LERNCOACH = {
-  stand: "2026-12-02",
+  stand: "2026-12-08",
   kinder: [
     { id: "lorenz", name: "Lorenz", farbe: "#0e4a6e", faecher: ["geografie", "physik", "mathematik", "englisch", "italienisch", "deutsch"] },
-    { id: "elsa",   name: "Elsa",   farbe: "#9a2f5a", faecher: ["mathematik", "englisch", "franzoesisch", "deutsch", "geografie"] }
+    { id: "elsa",   name: "Elsa",   farbe: "#9a2f5a", faecher: ["mathematik", "englisch", "franzoesisch", "deutsch", "geografie", "geschichte"] }
   ],
   faecher: {
     geografie:    { name: "Geografie",    kurz: "GW" },
+    geschichte:   { name: "Geschichte",   kurz: "GS" },
     physik:       { name: "Physik",       kurz: "Ph" },
     mathematik:   { name: "Mathematik",   kurz: "M"  },
     englisch:     { name: "Englisch",     kurz: "E"  },
@@ -17,6 +18,34 @@ window.LERNCOACH = {
     deutsch:      { name: "Deutsch",      kurz: "D"  }
   },
   themen: [
+    {
+      id: "elsa-geschichte-2026-12",
+      kind: "elsa",
+      fach: "geschichte",
+      titel: "Geschichte-Test: Erster Weltkrieg und Zwischenkriegszeit",
+      art: "Test",
+      datum: "2026-12-10",
+      hinweis: "Ereignisse, Begriffe und Zusammenhänge erklären können. Auch die Infos unter den Bildern im Buch lernen! Abbildungen und Karten beschreiben und interpretieren.",
+      datei: "themen/elsa-geschichte-2026-12.html",
+      kurz: "Vom großen Ganzen ins Detail: die Geschichte 1914–1934 in 60 Sekunden, Zeitstrahl, 9 Kapitel in drei Stufen mit Merkhilfen und Verknüpfungen, alle 57 Begriffe als Lernkarten, 8 Personen, Zeitreise-Spiel und Probetest.",
+      kapitel: [
+        ["ueberblick", "Die ganze Geschichte in 60 Sekunden", "7 Sätze, Domino-Kette, die vier „Jahreszeiten“"],
+        ["zeitstrahl", "Zeitstrahl 1914–1934", "alle Ereignisse zum Antippen, 9 Jahreszahlen als Anker"],
+        ["k1", "Der Weg in den Krieg", "Ursachen und Anlass, Sarajevo, Bündnisse, Kriegsziele, Schlieffenplan"],
+        ["k2", "Die Schrecken des modernen Kriegs", "Fronten, Stellungskrieg, Verdun, neue Waffen, Heimatfront, USA 1917"],
+        ["k3", "Kriegsende und Folgen für Österreich", "Karl I., 14 Punkte, Republik 12.11.1918, Saint-Germain, Versailles"],
+        ["k4", "Europa: neue Staaten", "9 neue Staaten, Zerfall Österreich-Ungarns, Karten interpretieren"],
+        ["k5", "Österreich nach 1918", "6 Probleme, die drei politischen Lager, Koalition"],
+        ["k6", "Wahlplakate untersuchen", "Methode und die drei Plakate mit Deutung"],
+        ["k7", "Inflation", "Warenkorb, Verbraucherpreisindex, Hyperinflation 1922, Schilling 1925"],
+        ["k8", "Die Wirtschaftsmacht USA", "Goldene 20er, Börsenkrach 1929, Weltwirtschaftskrise, New Deal, Keynes"],
+        ["k9", "Der Weg in den Bürgerkrieg", "Schattendorf, Justizpalast, Dollfuß, Bürgerkrieg 1934, Vaterländische Front"],
+        ["personen", "Die 8 Personen", "mit Merk-Haken"],
+        ["begriffe", "Die 57 Begriffe", "Lernkarten mit Fortschritt"],
+        ["zeitreise", "Zeitreise-Spiel", "24 Ereignisse den Jahren zuordnen"],
+        ["probetest", "Probetest", "15 Zufallsfragen + 2 Erklär-Aufgaben"]
+      ]
+    },
     {
       id: "elsa-franzoesisch-coach",
       kind: "elsa",
