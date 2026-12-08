@@ -37,7 +37,7 @@ window.LERNCOACH = {
       datum: "2026-12-10",
       hinweis: "Rechenaufgaben: Gegeben, Gesucht, Formel, Rechnung, Antwort mit Einheit. km/h immer zuerst in m/s umrechnen!",
       datei: "themen/lorenz-physik-bewegungen-2026-12.html",
-      kurz: "Alle 11 Themen: von der gleichförmigen Bewegung über Fall, Bremsweg und Würfe bis zu Newtons Axiomen. Mit Wurf-Simulator, Bremsweg-Rechner, Rechenaufgaben mit Lösungen, Formelkarte und Probetest.",
+      kurz: "Alle 10 Themen: von der gleichförmigen Bewegung über Fall, Bremsweg und Würfe bis zu Newtons Axiomen. Mit Wurf-Simulator, Bremsweg-Rechner, Rechenaufgaben mit Lösungen, Formelkarte und Probetest.",
       kapitel: [
         ["gleichfoermig", "Gleichförmige Bewegung", "v = s/t, Umrechnen km/h ↔ m/s, Bezugssystem"],
         ["diagramme", "t-s- und t-v-Diagramm", "Steigung = Geschwindigkeit, Fläche = Weg"],
@@ -48,7 +48,6 @@ window.LERNCOACH = {
         ["vektoren", "Skalare und Vektoren", "Pfeile addieren, Pythagoras, Fluss-Aufgabe"],
         ["unabhaengig", "Unabhängigkeitsprinzip", "→ und ↓ getrennt rechnen"],
         ["horizontal", "Waagrechter Wurf", "Fallzeit aus der Höhe, Weite, Aufprall, Simulator"],
-        ["schief", "Schiefer Wurf", "45°, Sport-Winkel, PhET-Simulation"],
         ["newton", "Newtonsche Axiome und Kräfte", "Trägheit, F = m·a, actio = reactio, Gewichtskraft"],
         ["spick", "Formelkarte", "alle Formeln zum Auswendiglernen"],
         ["probetest", "Probetest", "15 gemischte Zufallsfragen"]

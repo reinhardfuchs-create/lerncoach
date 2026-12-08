@@ -98,7 +98,7 @@ details.sol summary{cursor:pointer;color:var(--sea);font-weight:600;min-height:3
 details.sol p{margin:4px 0 0;background:var(--card);border-radius:8px;padding:8px 12px;border-left:4px solid var(--ok)}
 .calc,.sim{margin:18px 0;background:var(--card);border:2px solid var(--sea);border-radius:12px;padding:14px 16px}
 .calc h3,.sim h3{margin:0 0 8px;color:var(--sea)}
-.ctls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}
+.ctls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
 @media(max-width:700px){.ctls{grid-template-columns:1fr}}
 .ctl{display:flex;flex-direction:column;gap:2px;margin:6px 0}
 .ctl label{font-size:15px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}
@@ -168,27 +168,28 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
 <header class="hero">
  <div>
   <h1>Physik-Test: Bewegungen</h1>
-  <p>Alle 11 Themen für den Test am <b>Donnerstag, 10. Dezember</b>. Jedes Kapitel: kurz erklärt, Formel-Karte, Bild oder Simulation, Rechenbeispiel Schritt für Schritt, deine Mitschrift mit Korrekturen, „Rechne selbst“ mit Lösung und Mini-Test.</p>
+  <p>Alle 10 Themen für den Test am <b>Donnerstag, 10. Dezember</b>. Jedes Kapitel: kurz erklärt, Formel-Karte, Bild oder Simulation, Rechenbeispiel Schritt für Schritt, deine Mitschrift mit Korrekturen, „Rechne selbst“ mit Lösung und Mini-Test.</p>
   <div class="atlas">So lernst du nachhaltig: <b>nicht nur lesen!</b> Bei jeder Aufgabe zuerst selbst rechnen (auf Papier), dann aufdecken. Am nächsten Tag die Formel-Karten aus dem Kopf aufschreiben. Wiederholen mit Pausen merkt man sich viel länger als alles an einem Abend.</div>
   <div class="plan" id="plan"></div>
  </div>
- <svg class="globe" viewBox="0 0 300 300" role="img" aria-label="Wurfparabel mit Geschwindigkeitspfeilen">
+ <svg class="globe" viewBox="0 0 300 300" role="img" aria-label="Waagrechter Wurf von einer Klippe mit Geschwindigkeitspfeilen">
   <rect x="10" y="10" width="280" height="280" rx="18" fill="rgba(255,255,255,.08)"/>
-  <path d="M40 240 Q150 20 260 240" fill="none" stroke="#ffe08a" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
-  <line x1="30" y1="240" x2="275" y2="240" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+  <rect x="20" y="70" width="40" height="170" fill="rgba(255,255,255,.18)"/>
+  <path d="M60 70 Q190 70 250 240" fill="none" stroke="#ffe08a" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <line x1="20" y1="240" x2="280" y2="240" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
   <g stroke-width="4" stroke-linecap="round">
-   <line x1="40" y1="240" x2="85" y2="240" stroke="#7cc0e8"/><line x1="40" y1="240" x2="40" y2="195" stroke="#ff7a6e"/><line x1="40" y1="240" x2="85" y2="195" stroke="#fff"/>
-   <line x1="150" y1="130" x2="195" y2="130" stroke="#7cc0e8"/>
-   <line x1="260" y1="240" x2="305" y2="240" stroke="#7cc0e8"/><line x1="260" y1="240" x2="260" y2="285" stroke="#ff7a6e"/>
+   <line x1="60" y1="70" x2="105" y2="70" stroke="#7cc0e8"/>
+   <line x1="160" y1="118" x2="205" y2="118" stroke="#7cc0e8"/><line x1="160" y1="118" x2="160" y2="150" stroke="#ff7a6e"/>
+   <line x1="232" y1="196" x2="272" y2="196" stroke="#7cc0e8"/><line x1="232" y1="196" x2="232" y2="236" stroke="#ff7a6e"/>
   </g>
-  <circle cx="150" cy="130" r="9" fill="#fff"/>
-  <text x="150" y="275" fill="#fff" font-size="15" font-family="Source Sans 3,sans-serif" text-anchor="middle">waagrecht: immer gleich schnell</text>
-  <text x="150" y="292" fill="#ffb3aa" font-size="15" font-family="Source Sans 3,sans-serif" text-anchor="middle">senkrecht: g bremst und beschleunigt</text>
+  <circle cx="160" cy="118" r="9" fill="#fff"/>
+  <text x="150" y="275" fill="#fff" font-size="13" font-family="Source Sans 3,sans-serif" text-anchor="middle">waagrecht: immer gleich schnell</text>
+  <text x="150" y="292" fill="#ffb3aa" font-size="13" font-family="Source Sans 3,sans-serif" text-anchor="middle">senkrecht: freier Fall, immer schneller</text>
  </svg>
 </header>
 
 <nav aria-label="Kapitel"><div class="scroll">
- <a href="#gleichfoermig">1 Gleichförmig</a><a href="#diagramme">2 t-s / t-v</a><a href="#beschleunigt">3 Beschleunigt</a><a href="#fall">4 Fall</a><a href="#bremsweg">5 Bremsweg</a><a href="#luft">6 Luftwiderstand</a><a href="#vektoren">7 Vektoren</a><a href="#unabhaengig">8 Unabhängigkeit</a><a href="#horizontal">9 Waagrechter Wurf</a><a href="#schief">10 Schiefer Wurf</a><a href="#newton">11 Newton &amp; Kräfte</a><a href="#merken">🧠 Merk-Tipps</a><a href="#spick">Formelkarte</a><a href="#uebung">🎲 Neue Übungen</a><a href="#probetest">Probetest</a>
+ <a href="#gleichfoermig">1 Gleichförmig</a><a href="#diagramme">2 t-s / t-v</a><a href="#beschleunigt">3 Beschleunigt</a><a href="#fall">4 Fall</a><a href="#bremsweg">5 Bremsweg</a><a href="#luft">6 Luftwiderstand</a><a href="#vektoren">7 Vektoren</a><a href="#unabhaengig">8 Unabhängigkeit</a><a href="#horizontal">9 Waagrechter Wurf</a><a href="#newton">10 Newton &amp; Kräfte</a><a href="#merken">🧠 Merk-Tipps</a><a href="#spick">Formelkarte</a><a href="#uebung">🎲 Neue Übungen</a><a href="#probetest">Probetest</a>
 </div></nav>
 
 <!-- 1 -->
@@ -481,14 +482,19 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
  <p class="fxa"><b>⚠️ Häufiger Fehler:</b> v<sub>x</sub> + v<sub>y</sub> einfach addieren (8 + 30 = 38). Falsch, weil die Pfeile im rechten Winkel stehen.</p></details></div>
  <div class="sim">
   <h3>Wurf-Simulator</h3>
-  <p class="ex" style="margin-top:0">Verändere Abwurfhöhe, Geschwindigkeit und Winkel. Für den waagrechten Wurf: Winkel 0°. Die Punkte zeigen die Position jede halbe Sekunde (g = 10 m/s²).</p>
+  <p class="ex" style="margin-top:0">Verändere Abwurfhöhe und Abwurfgeschwindigkeit. Die Punkte zeigen die Position jede halbe Sekunde (g = 10 m/s²).</p>
   <div class="ctls">
    <div class="ctl"><label for="sh">Abwurfhöhe <output id="sho"></output></label><input id="sh" type="range" min="0" max="80" step="1" value="20"></div>
    <div class="ctl"><label for="sv">Abwurfgeschwindigkeit v₀ <output id="svo"></output></label><input id="sv" type="range" min="2" max="30" step="1" value="10"></div>
-   <div class="ctl"><label for="sa">Abwurfwinkel <output id="sao"></output></label><input id="sa" type="range" min="0" max="85" step="1" value="0"></div>
+   <input id="sa" type="hidden" value="0">
   </div>
   <div class="figsim"><svg id="simsvg" aria-label="Wurfbahn"></svg></div>
   <div class="simres" id="simres"></div>
+ </div>
+<div class="vid"><a href="https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_all.html?locale=de" target="_blank" rel="noopener">PhET-Simulation: Wurfbewegung</a></div>
+ <div class="box"><h3>Auftrag für die PhET-Simulation</h3>
+  <p style="margin:0">Tab „Einführung“: Stell die Kanone auf <b>10 m Höhe</b> und den Winkel auf <b>0°</b> (waagrecht). Schieße mit 5, 10 und 15 m/s. Vergleiche Flugzeit und Weite. Was fällt dir auf?</p>
+  <details class="sol"><summary>Lösung anzeigen</summary><p>Die <b>Flugzeit ist immer gleich</b> (ca. 1,43 s bei g = 9,81), nur die Weite ändert sich (ca. 7, 14 und 21 m). Die Fallzeit hängt nur von der Höhe ab, das ist das Unabhängigkeitsprinzip!</p></details>
  </div>
  <div class="his"><div class="q">Deine Beispiele</div>
   <div class="a">„v = 10 m/s, Tabelle: nach 1/2/3/4 s → s<sub>x</sub> = 10/20/30/40 m, s<sub>y</sub> = 5/20/45/80 m | nach 4 s: v<sub>y</sub> = 40, v<sub>ges</sub> = √(10² + 40) = √1700 = 41,23 m/s“</div><div class="fix">✎ Ergebnis richtig, aber schreib <b>40²</b> unter die Wurzel (√(10² + 40²) = √1700).</div>
@@ -503,56 +509,8 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
 </div></section>
 
 <!-- 10 -->
-<section id="schief"><div class="in">
- <h2>10. Schiefer Wurf</h2>
- <p class="lead">Der Körper wird <b>schräg nach oben</b> geworfen (Ball, Speer, Kugelstoßen). Auch hier: zerlegen in <b>→ gleichförmig</b> und <b>↕ senkrechter Wurf</b> (zuerst bremst g, dann beschleunigt g). Die Bahn ist eine <b>Parabel</b>.</p>
- <div class="box merk"><h3>Merk dir</h3>
-  <ul>
-   <li>Die <b>waagrechte</b> Geschwindigkeit bleibt immer gleich (blaue Pfeile in deiner Zeichnung).</li>
-   <li>Die <b>senkrechte</b> Geschwindigkeit wird kleiner, ist am <b>höchsten Punkt null</b> und wird dann nach unten größer.</li>
-   <li>Am höchsten Punkt ist der Körper also <b>nicht</b> in Ruhe, er fliegt waagrecht weiter!</li>
-   <li><b>Optimaler Winkel</b> für die größte Weite: <b>45°</b> (theoretisch, ohne Luft, Abwurf vom Boden). Komplementäre Winkel (z. B. 30° und 60°) ergeben dieselbe Weite.</li>
-  </ul>
- </div>
- <div class="box"><h3>Für Profis: mit sin und cos zerlegen</h3>
-  <p style="margin:0">v<sub>x</sub> = v₀ · cos α &nbsp;|&nbsp; v<sub>y</sub> = v₀ · sin α &nbsp;|&nbsp; Steigzeit t = v<sub>y</sub> / g &nbsp;|&nbsp; Steighöhe h = v<sub>y</sub>² / (2g) &nbsp;|&nbsp; Wurfweite w = v₀² · sin(2α) / g</p>
-  <p style="margin:6px 0 0"><b>Beispiel:</b> v₀ = 20 m/s, α = 45°: v<sub>x</sub> = v<sub>y</sub> ≈ 14,1 m/s, Steigzeit 1,41 s, Flugzeit 2,83 s, Höhe 10 m, Weite <b>40 m</b> (g = 10). Probier es im Simulator oben aus (Höhe 0, v₀ 20, Winkel 45°)!</p>
- </div>
- <div class="fx"><h3>📐 Die Formeln genau erklärt</h3><details class="fxd" open><summary><span class="fxf">v<sub>x</sub> = v₀ · cos α &nbsp;|&nbsp; v<sub>y</sub> = v₀ · sin α</span></summary>
- <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>α</b></td><td>Abwurfwinkel</td><td>°</td></tr><tr><td><b>cos, sin</b></td><td>Kosinus, Sinus (Taschenrechner)</td><td>–</td></tr></tbody></table>
- <p><b>💡 Warum stimmt das?</b> Der schräge Abwurfpfeil v₀ wird in einen waagrechten und einen senkrechten Teil <b>zerlegt</b>, wie die zwei Seiten eines rechtwinkligen Dreiecks. Flacher Winkel → großer waagrechter Teil, steiler Winkel → großer senkrechter Teil.</p>
- <p><b>🔄 Umstellen:</b> Kontrolle: v<sub>x</sub>² + v<sub>y</sub>² = v₀² (Pythagoras)</p>
- <p class="fxb"><b>✏️ Beispiel:</b> v₀ = 20 m/s, α = 30°: v<sub>x</sub> = 20 · 0,87 ≈ 17,3 m/s, v<sub>y</sub> = 20 · 0,5 = 10 m/s.</p>
- <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Taschenrechner im falschen Modus (RAD statt <b>DEG</b>). Test: sin 30 muss 0,5 ergeben.</p></details><details class="fxd"><summary><span class="fxf">Steigzeit t = v<sub>y</sub> / g, &nbsp;Steighöhe h = v<sub>y</sub>² / (2g), &nbsp;Wurfweite w = v<sub>x</sub> · 2t</span></summary>
- <table class="fxt"><thead><tr><th>Zeichen</th><th>Bedeutung</th><th>Einheit</th></tr></thead><tbody><tr><td><b>t</b></td><td>Zeit bis zum höchsten Punkt</td><td>s</td></tr><tr><td><b>h</b></td><td>größte Höhe</td><td>m</td></tr><tr><td><b>w</b></td><td>Wurfweite (Boden zu Boden)</td><td>m</td></tr></tbody></table>
- <p><b>💡 Warum stimmt das?</b> Senkrecht ist es ein Wurf nach oben (Kapitel 4): g bremst v<sub>y</sub> bis 0, dann fällt der Ball gleich lang zurück → Flugzeit 2t. Waagrecht fliegt er währenddessen gleichförmig mit v<sub>x</sub> weiter.</p>
- <p><b>🔄 Umstellen:</b> Kurzformel für die Weite: w = v₀² · sin(2α) / g. Bei 45° ist sin 90° = 1, das ist der größte Wert → <b>45° fliegt am weitesten</b>.</p>
- <p class="fxb"><b>✏️ Beispiel:</b> v<sub>x</sub> = 12 m/s, v<sub>y</sub> = 15 m/s: t = 1,5 s, h = 225 / 20 ≈ 11,3 m, w = 12 · 3 = <b>36 m</b>.</p>
- <p class="fxa"><b>⚠️ Häufiger Fehler:</b> Mit der Steigzeit statt der <b>ganzen</b> Flugzeit (2t) die Weite rechnen.</p></details></div>
- <div class="box"><h3>Warum im Sport nicht 45°? (Buch S. 54/55)</h3>
-  <div class="scroll"><table class="stack"><thead><tr><th>Sportart</th><th>Winkel (laut Mitschrift)</th><th>Warum?</th></tr></thead><tbody>
-   <tr><td>Weitsprung</td><td>ca. 20°</td><td>Bei steilerem Absprung müsste man langsamer anlaufen, man verliert mehr Geschwindigkeit, als man durch den Winkel gewinnt.</td></tr>
-   <tr><td>Kugelstoßen</td><td>ca. 43°</td><td>Die Kugel startet in ca. 2 m Höhe (nicht vom Boden) → etwas flacher ist besser. Je kürzer die Stoßweite, desto stärker wirkt das, desto flacher der optimale Winkel.</td></tr>
-   <tr><td>Speerwurf</td><td>ca. 35°</td><td>Der Speer ist aerodynamisch: Er „segelt“ wie ein Flügel durch die Luft.</td></tr>
-  </tbody></table></div>
- </div>
- <div class="vid"><a href="https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_all.html?locale=de" target="_blank" rel="noopener">PhET-Simulation: Wurfbewegung</a></div>
- <div class="box"><h3>Aufträge für die PhET-Simulation</h3>
-  <ol style="margin:4px 0 0;padding-left:22px">
-   <li>Tab „Einführung“: Kanone auf 0 m Höhe, 15 m/s. Schieße mit 30°, 45° und 60°. Welcher Winkel fliegt am weitesten? Welche zwei landen gleich weit?</li>
-   <li>Stell die Kanone auf 10 m Höhe und schieße waagrecht (0°) mit 5, 10 und 15 m/s. Vergleiche die Flugzeiten (Zeit-Anzeige). Was fällt dir auf? (→ Unabhängigkeitsprinzip!)</li>
-   <li>Schalte den Luftwiderstand ein. Was passiert mit der Weite und dem besten Winkel?</li>
-  </ol>
-  <details class="sol"><summary>Lösungen anzeigen</summary><p>1. 45° fliegt am weitesten (ca. 22,9 m bei g = 9,81); 30° und 60° landen gleich weit. 2. Die Flugzeit ist immer gleich (ca. 1,43 s), nur die Weite ändert sich: Die Fallzeit hängt nur von der Höhe ab. 3. Mit Luftwiderstand fliegt alles kürzer, und der beste Winkel wird kleiner als 45°.</p></details>
- </div>
- <div class="his"><div class="q">Deine Mitschrift</div><div class="a">„Schiefer Wurf: Parabel, optimaler Winkel 45° (theoretisch) | Weitsprung 20–45 geht auch, aber die Anlaufgeschwindigkeit müsste weniger sein | Kugelstoßen 43° | Speerwurf 35°, der Speer ist aerodynamisch“</div><div class="good">✔ Passt. Deine Zeichnung mit den Pfeilen ist sehr gut: waagrecht gleich lang, senkrecht oben null.</div></div>
- <div class="task" data-k="schief"></div>
- <div class="quiz" data-topic="schief"><h3>Teste dich</h3></div>
-</div></section>
-
-<!-- 11 -->
 <section id="newton"><div class="in">
- <h2>11. Newtonsche Axiome und Kräfte</h2>
+ <h2>10. Newtonsche Axiome und Kräfte</h2>
  <p class="lead"><b>Axiom</b> = Grundgesetz, Grundsatz. Isaac Newton hat drei Gesetze aufgestellt, mit denen man <b>jede</b> Bewegung erklären kann. Eine <b>Kraft</b> ist die Ursache dafür, dass sich eine Bewegung ändert (schneller, langsamer, andere Richtung) oder ein Körper verformt wird.</p>
  <div class="axioms">
   <div class="ax"><b>1. Trägheitsgesetz</b><p>Wirkt <b>keine Kraft</b> (oder heben sich alle Kräfte auf), ändert ein Körper seinen <b>Bewegungszustand nicht</b>: Er bleibt liegen oder bewegt sich gleichförmig geradeaus weiter.</p><small>Alle Masse ist träge! Masse = Widerstand gegen Bewegungsänderung. Beispiel: Beim Bremsen fliegst du nach vorne in den Gurt, dein Körper „will“ weiterfahren.</small></div>
@@ -643,7 +601,6 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
   <div><b>Vektoren</b><span>Pfeile aneinanderhängen<br>rechter Winkel: v = √(v₁² + v₂²)<br>Winkel: tan α = Gegenkathete / Ankathete</span></div>
   <div><b>Unabhängigkeit</b><span>→ und ↓ getrennt rechnen, dann zusammensetzen</span></div>
   <div><b>Waagrechter Wurf</b><span>s<sub>x</sub> = v₀ · t<br>s<sub>y</sub> = g · t² / 2<br>v = √(v<sub>x</sub>² + v<sub>y</sub>²)</span></div>
-  <div><b>Schiefer Wurf</b><span>Bahn = Parabel<br>oben ist v<sub>y</sub> = 0<br>größte Weite bei 45°</span></div>
   <div><b>Newton</b><span>1. Trägheitsgesetz<br>2. F = m · a<br>3. actio = reactio</span></div>
   <div><b>Gewichtskraft</b><span>F<sub>G</sub> = m · g<br>1 kg ≈ 10 N<br>1 N = 1 kg · m/s²</span></div>
  </div>
@@ -670,7 +627,7 @@ footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
  <div class="quiz" id="mixed" style="border-style:solid"><h3>Probetest</h3></div>
 </div></section>
 
-<footer>Teil des Lerncoach. Erstellt aus Lorenz' Mitschrift (15 Seiten). Die zwei BookWidgets-Übungen aus Classroom konnten nicht geöffnet werden (Anmeldung nötig); die PhET-Simulation ist bei Kapitel 10 eingebaut. Viel Erfolg am 10. Dezember! 🍀</footer>
+<footer>Teil des Lerncoach. Erstellt aus Lorenz' Mitschrift (15 Seiten). Die zwei BookWidgets-Übungen aus Classroom konnten nicht geöffnet werden (Anmeldung nötig); die PhET-Simulation ist bei Kapitel 9 eingebaut. Schiefer Wurf ist laut Lehrerin kein Teststoff. Viel Erfolg am 10. Dezember! 🍀</footer>
 
 <script>
 {
@@ -744,12 +701,6 @@ const Q=[
 {t:"horizontal",q:"Aus 20 m Höhe waagrecht mit 10 m/s (g = 10). Wie weit fliegt der Ball?",o:["20 m","10 m","40 m","200 m"],a:0,e:"t = √(40/10) = 2 s; s_x = 10 · 2 = 20 m."},
 {t:"horizontal",q:"Was rechnet man beim waagrechten Wurf fast immer zuerst aus?",o:["Die Fallzeit aus der Höhe","Die Masse","Den Winkel","Die Kraft"],a:0,e:"t = √(2h/g), dann s_x = v₀ · t."},
 {t:"horizontal",q:"v_x = 6 m/s, v_y = 8 m/s beim Aufprall. Gesamtgeschwindigkeit?",o:["10 m/s","14 m/s","2 m/s","48 m/s"],a:0,e:"√(36 + 64) = √100 = 10 m/s."},
-{t:"schief",q:"Bei welchem Winkel fliegt ein Ball (ohne Luft, vom Boden) am weitesten?",o:["45°","30°","60°","90°"],a:0,e:"45° ist theoretisch optimal."},
-{t:"schief",q:"Was ist am höchsten Punkt eines schiefen Wurfs null?",o:["Die senkrechte Geschwindigkeit","Die waagrechte Geschwindigkeit","Die Gesamtgeschwindigkeit","Die Fallbeschleunigung"],a:0,e:"Waagrecht fliegt er weiter!"},
-{t:"schief",q:"Welche Winkel ergeben (ohne Luft) die gleiche Weite?",o:["30° und 60°","30° und 45°","20° und 40°","10° und 80° nie"],a:0,e:"Komplementärwinkel (zusammen 90°) ergeben dieselbe Weite."},
-{t:"schief",q:"Warum springt man beim Weitsprung nur mit ca. 20° ab?",o:["Bei steilerem Absprung verliert man zu viel Anlaufgeschwindigkeit","Weil 45° verboten ist","Wegen der Sandgrube","Weil die Luft bremst"],a:0,e:"Laut Mitschrift: Anlaufgeschwindigkeit müsste sonst kleiner sein."},
-{t:"schief",q:"Warum ist der optimale Winkel beim Kugelstoßen kleiner als 45°?",o:["Die Kugel startet in ca. 2 m Höhe","Die Kugel ist schwer","Wegen des Windes","Weil man sie drückt"],a:0,e:"Höherer Abwurfpunkt → flacher ist besser."},
-{t:"schief",q:"Ändert sich die waagrechte Geschwindigkeit während eines schiefen Wurfs (ohne Luft)?",o:["Nein","Ja, sie wird kleiner","Ja, sie wird größer","Sie ist oben null"],a:0,e:"Waagrecht wirkt keine Kraft."},
 {t:"newton",q:"Was sagt das 1. Newtonsche Axiom?",o:["Ohne Kraft ändert ein Körper seinen Bewegungszustand nicht","F = m · a","actio = reactio","Alle Körper fallen gleich schnell"],a:0,e:"Trägheitsgesetz."},
 {t:"newton",q:"Was sagt das 2. Newtonsche Axiom?",o:["F = m · a","Kraft = Gegenkraft","Körper sind träge","v = s / t"],a:0,e:"Grundgesetz der Mechanik."},
 {t:"newton",q:"Was sagt das 3. Newtonsche Axiom?",o:["Jede Kraft hat eine gleich große Gegenkraft","Kraft ist Masse mal Weg","Masse ist träge","Kräfte addieren sich nicht"],a:0,e:"actio = reactio, z. B. Rakete, Rückstoß."},
@@ -768,15 +719,14 @@ fall:[["Du lässt einen Stein in eine Schlucht fallen und hörst ihn nach 4 s au
 bremsweg:[["Ein Auto fährt 72 km/h und bremst mit a = 8 m/s². Bremsweg?","72 : 3,6 = 20 m/s → s = 20² / (2 · 8) = 400 / 16 = <b>25 m</b>"],["Wie lang ist der Bremsweg bei 144 km/h (gleiches a)?","Doppelte Geschwindigkeit → 4-facher Bremsweg = <b>100 m</b> (40² / 16 = 100 ✔)"],["Wie lang ist der Anhalteweg bei 72 km/h mit 1 s Reaktionszeit?","Reaktionsweg = 20 · 1 = 20 m, Bremsweg = 25 m → <b>45 m</b>"]],
 vektoren:[["Ein Flugzeug fliegt mit 200 km/h nach Norden, der Wind weht mit 50 km/h nach Süden. Geschwindigkeit über Grund?","Entgegengesetzt: 200 − 50 = <b>150 km/h nach Norden</b>"],["Ein Schwimmer schwimmt mit 1,5 m/s quer über einen Fluss, Strömung 2 m/s. Gesamtgeschwindigkeit?","√(1,5² + 2²) = √(2,25 + 4) = √6,25 = <b>2,5 m/s</b>"],["Um welchen Winkel wird er abgetrieben (gegenüber quer)?","tan α = 2 / 1,5 = 1,33 → α ≈ <b>53°</b>"]],
 horizontal:[["Ein Stein wird von einer 45 m hohen Klippe waagrecht mit 8 m/s geworfen (g = 10). Flugzeit?","t = √(2 · 45 / 10) = √9 = <b>3 s</b>"],["Wie weit vom Fuß der Klippe landet er?","s_x = v₀ · t = 8 · 3 = <b>24 m</b>"],["Mit welcher Geschwindigkeit trifft er auf?","v_x = 8 m/s, v_y = 10 · 3 = 30 m/s → v = √(64 + 900) = √964 ≈ <b>31 m/s</b>"]],
-schief:[["v₀ = 10 m/s unter 45° (g = 10, vom Boden). Weite?","w = v₀² · sin(90°) / g = 100 · 1 / 10 = <b>10 m</b>"],["Welcher andere Winkel ergibt bei 30° dieselbe Weite?","90° − 30° = <b>60°</b>"],["Ein Ball wird mit v_x = 12 m/s und v_y = 15 m/s abgeworfen (g = 10). Wie lange steigt er, wie weit fliegt er (Boden zu Boden)?","Steigzeit = 15 / 10 = 1,5 s → Flugzeit 3 s → Weite = 12 · 3 = <b>36 m</b>"]],
 newton:[["Ein Radfahrer (80 kg mit Rad) beschleunigt mit 1,5 m/s². Welche Kraft?","F = m · a = 80 · 1,5 = <b>120 N</b>"],["Mit 300 N wird ein 60-kg-Schlitten gezogen (ohne Reibung). Beschleunigung?","a = F / m = 300 / 60 = <b>5 m/s²</b>"],["Welche Gewichtskraft hat ein 1,2-t-Auto auf der Erde (g ≈ 10)?","1,2 t = 1.200 kg → F_G = 1200 · 10 = <b>12.000 N = 12 kN</b>"]]
 };
 document.querySelectorAll(".task[data-k]").forEach(el=>{const L=T[el.dataset.k]||[];
  el.innerHTML=`<h3>✏️ Rechne selbst (zuerst auf Papier!)</h3>`+L.map(([q,s],i)=>`<div class="tq"><p><b>${i+1}.</b> ${q}</p><details class="sol"><summary>Lösung anzeigen</summary><p>${s}</p></details></div>`).join("")});
 /* Lernplan bis zum Test */
-{const P=[["Mi 2.12.","Kap. 1–3 lesen, Rechne-selbst machen"],["Do 3.12.","Kap. 4–6, Formelkarte 1–5 auswendig aufschreiben"],["Fr 4.12.","Kap. 7–8, Mini-Tests 1–6 wiederholen"],["Sa 5.12.","Kap. 9–10, Wurf-Simulator, PhET"],["So 6.12.","Kap. 11, Probetest 1, Fehler nachlesen"],["Mo 7.12.","Formelkarte aus dem Kopf, alle Rechne-selbst ohne Hilfe"],["Di 8.12.","Probetest 2, schwache Kapitel"],["Mi 9.12.","Probetest 3, nur noch Formelkarte, früh schlafen!"]];
+{const P=[["Mi 2.12.","Kap. 1–3 lesen, Rechne-selbst machen"],["Do 3.12.","Kap. 4–6, Formelkarte 1–5 auswendig aufschreiben"],["Fr 4.12.","Kap. 7–8, Mini-Tests 1–6 wiederholen"],["Sa 5.12.","Kap. 9, Wurf-Simulator, PhET"],["So 6.12.","Kap. 10, Probetest 1, Fehler nachlesen"],["Mo 7.12.","Formelkarte aus dem Kopf, alle Rechne-selbst ohne Hilfe"],["Di 8.12.","Probetest 2, schwache Kapitel"],["Mi 9.12.","Probetest 3, nur noch Formelkarte, früh schlafen!"]];
  const d=new Date(),k=`${["So","Mo","Di","Mi","Do","Fr","Sa"][d.getDay()]} ${d.getDate()}.${d.getMonth()+1}.`;
- $("#plan").innerHTML=P.map(([t,x])=>`<div${t===k?' class="today"':""}><b>${t}${t===k?" · heute":""}</b>${x}</div>`).join("")}
+ $("#plan").innerHTML=P.map(([t,x])=>`<div${t===k?' class="today"':""}><b>${t}${t===k?" – heute":""}</b>${x}</div>`).join("")}
 /* SVG-Helfer */
 const ax=(W,H,l,b,xl,yl)=>`<line x1="${l}" y1="${H-b}" x2="${W-10}" y2="${H-b}" stroke="currentColor"/><line x1="${l}" y1="${H-b}" x2="${l}" y2="10" stroke="currentColor"/><text x="${W-12}" y="${H-b-6}" font-size="12" text-anchor="end" fill="currentColor">${xl}</text><text x="${l+6}" y="20" font-size="12" fill="currentColor">${yl}</text>`;
 {const W=360,H=250,l=44,b=30,X=t=>l+t/80*(W-l-20),Y=s=>H-b-s/250*(H-b-24);
@@ -817,7 +767,7 @@ function brems(){const kmh=+$("#bv").value,a=+$("#ba").value,tr=+$("#br").value,
 /* Wurf-Simulator (g = 10) */
 const sv=$("#simsvg"),box=sv.parentNode;
 function sim(){const h=+$("#sh").value,v0=+$("#sv").value,al=+$("#sa").value*Math.PI/180,g=10,vx=v0*Math.cos(al),vy=v0*Math.sin(al),T=(vy+Math.sqrt(vy*vy+2*g*h))/g,R=vx*T,H=h+vy*vy/(2*g);
- $("#sho").textContent=h+" m";$("#svo").textContent=v0+" m/s";$("#sao").textContent=$("#sa").value+"°";
+ $("#sho").textContent=h+" m";$("#svo").textContent=v0+" m/s";
  const W=box.clientWidth,Hh=box.clientHeight,l=40,b=28,xm=Math.max(10,R*1.1,90*0+10),ym=Math.max(10,H*1.15),sc=Math.min((W-l-14)/xm,(Hh-b-14)/ym),X=x=>l+x*sc,Y=y=>Hh-b-y*sc;
  let s=`<line x1="${l}" y1="${Y(0)}" x2="${W-6}" y2="${Y(0)}" stroke="currentColor"/><line x1="${l}" y1="${Y(0)}" x2="${l}" y2="6" stroke="currentColor"/>`;
  const st=W<520?20:10;for(let x=0;x<=xm;x+=Math.max(st,Math.ceil(xm/8/10)*10))s+=`<text x="${X(x)}" y="${Y(0)+16}" font-size="11" text-anchor="middle" fill="currentColor">${x}</text>`;
@@ -829,8 +779,8 @@ function sim(){const h=+$("#sh").value,v0=+$("#sv").value,al=+$("#sa").value*Mat
  for(let t=0;t<=T+1e-9;t+=.5){s+=`<circle cx="${X(vx*t)}" cy="${Y(h+vy*t-g*t*t/2)}" r="4.5" fill="var(--sea)"/>`}
  sv.setAttribute("viewBox",`0 0 ${W} ${Hh}`);sv.innerHTML=s;
  const f=(x,d=2)=>x.toFixed(d).replace(".",","),vyE=vy-g*T,vE=Math.hypot(vx,vyE);
- $("#simres").innerHTML=`<div><b>${f(T)} s</b><span>Flugzeit</span></div><div><b>${f(R,1)} m</b><span>Wurfweite</span></div><div><b>${f(H,1)} m</b><span>größte Höhe</span></div><div><b>${f(vE,1)} m/s</b><span>Aufprall-Geschwindigkeit</span></div>`}
-["#sh","#sv","#sa"].forEach(i=>$(i).addEventListener("input",sim));const simro=new ResizeObserver(sim);simro.observe(box);
+ $("#simres").innerHTML=`<div><b>${f(T)} s</b><span>Flugzeit</span></div><div><b>${f(R,1)} m</b><span>Wurfweite</span></div><div><b>${f(-vyE,1)} m/s</b><span>v<sub>y</sub> beim Aufprall</span></div><div><b>${f(vE,1)} m/s</b><span>Aufprall-Geschwindigkeit</span></div>`}
+["#sh","#sv"].forEach(i=>$(i).addEventListener("input",sim));const simro=new ResizeObserver(sim);simro.observe(box);
 /* ===== Übungsgenerator: neue Aufgaben auf Knopfdruck ===== */
 const G=10,ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pk=a=>a[Math.floor(Math.random()*a.length)];
 const fz=(x,d=2)=>{const r=Math.round(x*10**d)/10**d;return String(r).replace(".",",")};
@@ -872,18 +822,13 @@ horizontal:[
  ()=>{const t=ri(1,4),v=ri(3,15);return{q:`Ein Stein wird waagrecht mit ${v} m/s geworfen und landet nach ${t} s (g = 10). Mit welcher Geschwindigkeit trifft er auf?`,a:Math.hypot(v,G*t),u:"m/s",s:[`v<sub>x</sub> = ${v} m/s (bleibt gleich)`,`v<sub>y</sub> = g · t = 10 · ${t} = ${G*t} m/s`,`v = √(${v}² + ${G*t}²) = √${v*v+G*G*t*t} ≈ <b>${fz(Math.hypot(v,G*t))} m/s</b>`]}},
  ()=>{const t=ri(1,4),s=ri(2,10)*t;return{q:`Ein Ball rollt vom Tisch, fällt ${t} s und landet ${s} m vom Tisch entfernt (g = 10). Wie schnell rollte er vom Tisch?`,a:s/t,u:"m/s",s:[`waagrecht gleichförmig: v₀ = s<sub>x</sub> / t`,`v₀ = ${s} / ${t} = <b>${fz(s/t)} m/s</b>`]}},
  ()=>{const t=ri(1,4);return{q:`Eine Kugel wird waagrecht abgeschossen und landet nach ${t} s (g = 10). Aus welcher Höhe wurde sie abgeschossen?`,a:G*t*t/2,u:"m",s:[`senkrecht = freier Fall (Unabhängigkeitsprinzip)`,`h = g · t² / 2 = 10 · ${t*t} / 2 = <b>${G*t*t/2} m</b>`]}}],
-schief:[
- ()=>{const v=pk([10,20,30]);return{q:`Ein Ball wird vom Boden mit ${v} m/s unter 45° geworfen (g = 10, ohne Luft). Wie weit fliegt er?`,a:v*v/G,u:"m",s:[`Bei 45° gilt: w = v₀² / g (weil sin 90° = 1)`,`w = ${v}² / 10 = <b>${v*v/G} m</b>`]}},
- ()=>{const vy=pk([10,15,20,25]);return{q:`Beim schiefen Wurf ist die senkrechte Startgeschwindigkeit v<sub>y</sub> = ${vy} m/s (g = 10). Wie hoch steigt der Ball?`,a:vy*vy/(2*G),u:"m",s:[`Steighöhe h = v<sub>y</sub>² / (2g)`,`h = ${vy}² / 20 = <b>${fz(vy*vy/(2*G))} m</b>`]}},
- ()=>{const vx=ri(5,15),vy=pk([10,15,20]);return{q:`Ein Ball startet vom Boden mit v<sub>x</sub> = ${vx} m/s und v<sub>y</sub> = ${vy} m/s (g = 10). Wie weit fliegt er?`,a:vx*2*vy/G,u:"m",s:[`Steigzeit = v<sub>y</sub> / g = ${vy/G} s → Flugzeit = ${2*vy/G} s`,`Weite = v<sub>x</sub> · Flugzeit = ${vx} · ${2*vy/G} = <b>${fz(vx*2*vy/G)} m</b>`]}},
- ()=>{const a=pk([15,20,25,30,35,40]);return{q:`Welcher andere Abwurfwinkel ergibt (ohne Luft, Boden zu Boden) dieselbe Weite wie ${a}°?`,a:90-a,u:"°",s:[`Komplementärwinkel: zusammen 90°`,`90° − ${a}° = <b>${90-a}°</b>`]}}],
 newton:[
  ()=>{const m=pk([50,60,80,1000,1200,1500]),a=pk([1.5,2,2.5,3,4]);return{q:`Welche Kraft braucht man, um ${m} kg mit ${fz(a)} m/s² zu beschleunigen?`,a:m*a,u:"N",s:[`F = m · a`,`F = ${m} · ${fz(a)} = <b>${fz(m*a)} N</b>${m*a>=1000?` = ${fz(m*a/1000)} kN`:""}`]}},
  ()=>{const m=pk([20,25,40,50,80]),F=m*pk([1,2,3,4,5]);return{q:`Eine Kraft von ${F} N zieht einen ${m}-kg-Schlitten (ohne Reibung). Wie groß ist die Beschleunigung?`,a:F/m,u:"m/s²",s:[`F = m · a → a = F / m`,`a = ${F} / ${m} = <b>${fz(F/m)} m/s²</b>`]}},
  ()=>{const m=pk([0.5,2,5,12,45,70]);return{q:`Welche Gewichtskraft hat ein Körper mit ${fz(m)} kg auf der Erde (g = 10 m/s²)?`,a:m*G,u:"N",s:[`F<sub>G</sub> = m · g`,`F<sub>G</sub> = ${fz(m)} · 10 = <b>${fz(m*G)} N</b>`]}},
  ()=>{const a=pk([2,4,5]),F=pk([400,600,1000,2000]);return{q:`Eine Kraft von ${F} N beschleunigt einen Körper mit ${a} m/s². Wie groß ist seine Masse?`,a:F/a,u:"kg",s:[`F = m · a → m = F / a`,`m = ${F} / ${a} = <b>${fz(F/a)} kg</b>`]}}]
 };
-const GN={gleichfoermig:"Gleichförmig",diagramme:"Diagramme",beschleunigt:"Beschleunigt",fall:"Freier Fall",bremsweg:"Bremsweg",vektoren:"Vektoren",horizontal:"Waagrechter Wurf",schief:"Schiefer Wurf",newton:"Newton & Kräfte"};
+const GN={gleichfoermig:"Gleichförmig",diagramme:"Diagramme",beschleunigt:"Beschleunigt",fall:"Freier Fall",bremsweg:"Bremsweg",vektoren:"Vektoren",horizontal:"Waagrechter Wurf",newton:"Newton & Kräfte"};
 let gT="mix",gCur=null,gSt={n:0,ok:0,row:0,best:0};
 try{const o=JSON.parse(localStorage.getItem("lc-phys-gen")||"null");if(o)gSt=Object.assign(gSt,o,{row:0})}catch(e){}
 const gSave=()=>{try{localStorage.setItem("lc-phys-gen",JSON.stringify(gSt))}catch(e){}};
