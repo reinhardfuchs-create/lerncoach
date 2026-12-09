@@ -157,23 +157,41 @@ list.addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(!a)r
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 /* =================== NOTIZEN =================== */
+/* Großer Speicher für Notizen (IndexedDB), Fallback localStorage */
+const IDB=(()=>{let dbp=null;function db(){if(!dbp)dbp=new Promise((res,rej)=>{try{const r=indexedDB.open("lerncoach",1);r.onupgradeneeded=()=>r.result.createObjectStore("notes");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbp}
+ return{async get(k){const d=await db();return new Promise((res,rej)=>{const q=d.transaction("notes").objectStore("notes").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})},
+  async set(k,v){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("notes","readwrite");t.objectStore("notes").put(v,k);t.oncomplete=()=>res(true);t.onerror=t.onabort=()=>rej(t.error)})}}})();
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+/* Punkte ausdünnen: nur speichern, was mehr als ca. 1 Pixel auseinanderliegt */
+function thin(p,min){if(p.length<3)return p;const o=[p[0]];for(let i=1;i<p.length-1;i++){const l=o[o.length-1];if(Math.hypot(p[i][0]-l[0],p[i][1]-l[1])>=min)o.push(p[i])}o.push(p[p.length-1]);return o}
+/* Alte Notizen aus localStorage in IndexedDB umziehen (gibt Platz frei) */
+async function migrate(){const keys=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("lc-nt:"))keys.push(k)}
+ for(const k of keys){try{const D=JSON.parse(localStorage.getItem(k));if(D&&D.s){D.s.forEach(x=>x.p=thin(x.p,.0012));const old=await IDB.get(k).catch(()=>null);if(!old||!old.s||!old.s.length)await IDB.set(k,D);localStorage.removeItem(k)}}catch(e){}}}
+const migrated=("indexedDB" in window)?migrate().catch(()=>{}):Promise.resolve();
+
+
 const PENS=[["Schwarz","#1d2730"],["Blau","#1f56c8"],["Rot","#d1342a"],["Grün","#1d7a4c"]];
 let penSeen=ls.get("lc-pen",0);
 function notePad(sec){const box=sec.querySelector(":scope > .in")||sec;const key=`lc-nt:${PAGE}:${sec.id}`;
- let D=ls.get(key,null)||{h:.5,s:[]};
+ let D={h:.5,s:[]},useLS=false;
  const det=document.createElement("details");det.className="lcn";
  const n0=D.s.length;det.innerHTML=`<summary>✍️ Meine Notizen <small class="cnt">${n0?"(gespeichert)":"(mit Stift oder Finger schreiben)"}</small></summary>
   <div class="tb" role="toolbar" aria-label="Notiz-Werkzeuge">${PENS.map(([n,c],i)=>`<button type="button" class="pc" data-t="pen" data-c="${c}" aria-label="Stift ${n}" aria-pressed="${i===0}" style="--pc:${c}"><i></i></button>`).join("")}
   <button type="button" data-t="mark" aria-pressed="false" aria-label="Textmarker gelb">🖍 Marker</button><button type="button" data-t="erase" aria-pressed="false">🧽 Radierer</button><span class="sep"></span>
   <button type="button" data-a="undo" aria-label="Rückgängig">↶</button><button type="button" data-a="more">＋ Platz</button><button type="button" data-a="clear">🗑 Löschen</button></div>
-  <div class="pad"><canvas></canvas></div><p class="hint">Schreib hier mit Apple Pencil, S Pen oder Finger. Alles wird automatisch gespeichert (nur auf diesem Gerät).</p>`;
+  <div class="pad"><canvas></canvas></div><p class="hint">Schreib hier mit Apple Pencil, S Pen oder Finger. Alles wird automatisch gespeichert (nur auf diesem Gerät und in diesem Browser).</p>`;
  if(n0)det.open=true;box.appendChild(det);
  const cv=det.querySelector("canvas"),ctx=cv.getContext("2d"),tb=det.querySelector(".tb");
  let tool="pen",color=PENS[0][1],W=0,cur=null,clearArm=0;
  function size(){const w=cv.parentElement.clientWidth;if(!w)return;W=w;const dpr=window.devicePixelRatio||1;cv.style.height=Math.round(W*D.h)+"px";cv.width=Math.round(W*dpr);cv.height=Math.round(W*D.h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
  function stroke(s){if(!s.p.length)return;ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=s.c;ctx.globalAlpha=s.m?.35:1;ctx.lineWidth=s.w*W;ctx.beginPath();ctx.moveTo(s.p[0][0]*W,s.p[0][1]*W);if(s.p.length===1)ctx.lineTo(s.p[0][0]*W+.1,s.p[0][1]*W);for(let i=1;i<s.p.length;i++)ctx.lineTo(s.p[i][0]*W,s.p[i][1]*W);ctx.stroke();ctx.restore()}
  function draw(){ctx.clearRect(0,0,cv.width,cv.height);for(const s of D.s)stroke(s)}
- function save(){D.s.forEach(s=>s.p=s.p.map(([x,y])=>[+x.toFixed(4),+y.toFixed(4)]));ls.set(key,D);det.querySelector(".cnt").textContent=D.s.length?"(gespeichert)":"(mit Stift oder Finger schreiben)"}
+ let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,300)}
+ async function saveNow(){D.s.forEach(s=>s.p=thin(s.p,.0012).map(([x,y])=>[+x.toFixed(4),+y.toFixed(4)]));let ok=false;
+  if(!useLS){try{await IDB.set(key,D);ok=true}catch(e){useLS=true}}
+  if(!ok)ok=ls.set(key,D);det.querySelector(".cnt").textContent=ok?(D.s.length?"(gespeichert)":"(mit Stift oder Finger schreiben)"):"(nicht gespeichert!)"}
+ (async()=>{await migrated;let L=null;try{L=await IDB.get(key)}catch(e){useLS=true;L=ls.get(key,null)}
+  if(L&&L.s&&L.s.length){D=L;det.open=true;det.querySelector(".cnt").textContent="(gespeichert)";requestAnimationFrame(size)}})();
  function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/W,(e.clientY-r.top)/W]}
  function eraseAt(p){const R=.018;const n=D.s.length;D.s=D.s.filter(s=>!s.p.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<R+s.w/2));if(D.s.length!==n)draw()}
  cv.addEventListener("pointerdown",e=>{if(e.pointerType==="pen"&&!penSeen){penSeen=1;ls.set("lc-pen",1)}
@@ -183,7 +201,7 @@ function notePad(sec){const box=sec.querySelector(":scope > .in")||sec;const key
   const w=tool==="mark"?.03:(e.pointerType==="pen"?.0035:.0045);cur={c:tool==="mark"?"#f5c400":color,w,m:tool==="mark"?1:0,p:[pt(e)]};D.s.push(cur);draw()});
  cv.addEventListener("pointermove",e=>{if(!cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
   if(cur.erase){for(const ev of evs)eraseAt(pt(ev));return}
-  for(const ev of evs)cur.p.push(pt(ev));const n=cur.p.length;if(cur.m)draw();else{ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w*W;ctx.beginPath();const k=Math.max(0,n-evs.length-1);ctx.moveTo(cur.p[k][0]*W,cur.p[k][1]*W);for(let i=k+1;i<n;i++)ctx.lineTo(cur.p[i][0]*W,cur.p[i][1]*W);ctx.stroke();ctx.restore()}});
+  let added=0;for(const ev of evs){const q=pt(ev),l=cur.p[cur.p.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>=.0008){cur.p.push(q);added++}}const n=cur.p.length;if(!added)return;if(cur.m)draw();else{ctx.save();ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle=cur.c;ctx.lineWidth=cur.w*W;ctx.beginPath();const k=Math.max(0,n-added-1);ctx.moveTo(cur.p[k][0]*W,cur.p[k][1]*W);for(let i=k+1;i<n;i++)ctx.lineTo(cur.p[i][0]*W,cur.p[i][1]*W);ctx.stroke();ctx.restore()}});
  const end=()=>{if(!cur)return;cur=null;save()};cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
  tb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.t){tool=b.dataset.t;if(b.dataset.c)color=b.dataset.c;for(const x of tb.querySelectorAll("[data-t]"))x.setAttribute("aria-pressed",x===b);cv.style.cursor=tool==="erase"?"cell":"crosshair";return}
