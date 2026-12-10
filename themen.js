@@ -2,7 +2,7 @@
    Neue Lernthemen hier eintragen. Jede Lernseite liegt als eigene Datei im Ordner „themen/“.
    kind: lorenz | elsa · fach: Schlüssel aus „faecher“ · datum: Test/Schularbeit (JJJJ-MM-TT) */
 window.LERNCOACH = {
-  stand: "2026-12-08",
+  stand: "2026-12-10",
   kinder: [
     { id: "lorenz", name: "Lorenz", farbe: "#0e4a6e", faecher: ["geografie", "physik", "mathematik", "englisch", "italienisch", "deutsch"] },
     { id: "elsa",   name: "Elsa",   farbe: "#9a2f5a", faecher: ["mathematik", "englisch", "franzoesisch", "deutsch", "geografie", "geschichte"] }
@@ -64,10 +64,11 @@ window.LERNCOACH = {
       titel: "Physik-Test: Bewegungen",
       art: "Test",
       datum: "2026-12-10",
-      hinweis: "Rechenaufgaben: Gegeben, Gesucht, Formel, Rechnung, Antwort mit Einheit. km/h immer zuerst in m/s umrechnen!",
+      hinweis: "Test am 10.12. zurück: Zuerst die Test-Nachbereitung durcharbeiten! Schwerpunkte: Luftwiderstand (Kap. 6) und waagrechter Wurf (Kap. 8 und 9).",
       datei: "themen/lorenz-physik-bewegungen-2026-12.html",
       kurz: "Alle 10 Themen: von der gleichförmigen Bewegung über Fall, Bremsweg und Würfe bis zu Newtons Axiomen. Mit Wurf-Simulator, Bremsweg-Rechner, Rechenaufgaben mit Lösungen, Formelkarte und Probetest.",
       kapitel: [
+        ["nachbereitung", "📝 Test-Nachbereitung (10.12.)", "alle 8 Aufgaben Schritt für Schritt, Fehleranalyse, 5 Test-Regeln, Zwillingsaufgaben"],
         ["gleichfoermig", "Gleichförmige Bewegung", "v = s/t, Umrechnen km/h ↔ m/s, Bezugssystem"],
         ["diagramme", "t-s- und t-v-Diagramm", "Steigung = Geschwindigkeit, Fläche = Weg"],
         ["beschleunigt", "Gleichmäßig beschleunigt", "a = Δv/Δt, v = a·t, s = a·t²/2"],
