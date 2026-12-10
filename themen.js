@@ -19,6 +19,27 @@ window.LERNCOACH = {
   },
   themen: [
     {
+      id: "lorenz-italienisch-fragewoerter-verben",
+      kind: "lorenz",
+      fach: "italienisch",
+      titel: "Italienisch: Fragewörter und Verben",
+      art: "Übung",
+      hinweis: "Kurz und oft üben: 5 Minuten Übungen, dann 5 Minuten Vokabeltrainer. Ziel im Test: 10 von 12.",
+      datei: "themen/lorenz-italienisch-fragewoerter-verben.html",
+      kurz: "Die 10 Fragewörter mit Beispielen und Aussprache, Verben auf -are und -ere, essere, stare, fare, bere und chiamarsi mit Eselsbrücken, die 4 typischen Fallen, Übungen zum Einsetzen, Konjugations-Turbo und Test.",
+      kapitel: [
+        ["fragen", "Fragewörter", "come, chi, dove, di dove, cosa, che, qual, quanto/quanti, quando, perché"],
+        ["verben", "Verben auf -are und -ere", "Endungs-Rap, -ere mit e-Brille, deine 9 Verben"],
+        ["unregel", "Unregelmäßige Verben", "essere, stare, fare, bere, chiamarsi; essere oder stare?"],
+        ["fallen", "Die 4 typischen Fallen", "mi chiamo/sono/ho/abito, prende statt prenda, voi -ate"],
+        ["tipps", "Übetipps", "laut, kurz, oft, Frage-Pingpong"],
+        ["ueben-f", "Übung Fragewörter", "17 Sätze"],
+        ["ueben-v", "Übung Verben einsetzen", "28 Sätze, je 10 pro Runde"],
+        ["tabelle", "Konjugations-Turbo", "alle 6 Formen eines zufälligen Verbs"],
+        ["test", "Test", "12 Zufallsfragen"]
+      ]
+    },
+    {
       id: "elsa-geschichte-2026-12",
       kind: "elsa",
       fach: "geschichte",
