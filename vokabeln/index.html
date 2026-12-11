@@ -146,7 +146,18 @@ const setMiss=(w,d)=>{(P.miss[P.lang]=P.miss[P.lang]||{})[w.id]=d};
 const isKnown=w=>!!(P.known[P.lang]||{})[w.id];
 const setKnown=(w,v)=>{const o=P.known[P.lang]=P.known[P.lang]||{};if(v)o[w.id]=today();else delete o[w.id]};
 const inDays=w=>{const d=dueD(w);if(d==null||d<=today())return"heute";const t=d-today();return t===1?"morgen":"in "+t+" Tagen"};
-const saveP=()=>ls("vt-prog2",JSON.stringify(P));
+/* ===== Lerncoach: pro Kind eigener Lernstand und eigene Sprachen ===== */
+const QS=new URLSearchParams(location.search);
+const KIDS={elsa:{n:"Elsa",langs:["fr","ee"],c:"#9a2f5a"},lorenz:{n:"Lorenz",langs:["it","el"],c:"#0e4a6e"}};
+const KID=KIDS[(QS.get("kind")||"").toLowerCase()]?(QS.get("kind")||"").toLowerCase():"";
+const PK=KID?"vt-prog2-"+KID:"vt-prog2";
+const kidLangs=()=>KID?KIDS[KID].langs:Object.keys(L);
+/* Kurzfassung für die Lerncoach-Startseite: pro Sprache Anzahl Wörter, gelernt, neu und Fälligkeiten nach Tag */
+function writeSum(){if(!KID)return;try{const o={d:today(),last:rw().last,streak:curStreak(),stars:rw().stars,L:{}};
+ for(const k of kidLangs()){const ws=V[k]||[];if(!ws.length)continue;const bx=P.boxes[k]||{},du=P.due[k]||{},r={n:ws.length,ok:0,nw:0,due:{}};
+  for(const w of ws){if((bx[w.id]||0)>=4)r.ok++;const d=du[w.id];if(d==null)r.nw++;else r.due[d]=(r.due[d]||0)+1}o.L[k]=r}
+ ls("vt-sum-"+KID,JSON.stringify(o))}catch(e){}}
+const saveP=()=>{ls(PK,JSON.stringify(P));writeSum()};
 const lekList=()=>[...new Set(W().map(w=>w.lek).filter(Boolean))];
 const catList=()=>[...new Set(W().map(w=>w.cat).filter(Boolean))];
 const pool=()=>{const a=S.leks.filter(l=>lekList().includes(l)),c=S.cats.filter(l=>catList().includes(l));return W().filter(w=>(!a.length||a.includes(w.lek))&&(!c.length||c.includes(w.cat)))};
@@ -178,9 +189,18 @@ async function load(){stat="lädt";render();let t=null;const u=SHEET();
  if(t){build(t);if(stat==="keine")stat="offline"}
  start();render()}
 async function init(){
- try{const p=JSON.parse(ls("vt-prog2")||"null");if(p)P=Object.assign(P,p);if(!P.due)P.due={};if(!P.miss)P.miss={};if(!P.known)P.known={};WC=JSON.parse(ls("vt-wc")||"{}")}catch(e){}
- if(!L[P.lang])P.lang="it";
- try{const q=new URLSearchParams(location.search).get("lang");if(q&&L[q])P.lang=q}catch(e){}
+ if(!KID&&location.protocol!=="file:"&&!QS.has("alle")){chooser();return}
+ try{let p=JSON.parse(ls(PK)||"null");
+  /* Einmaliger Umzug: gemeinsamer Lernstand (vt-prog2) wird nach Sprachen auf die Kinder aufgeteilt */
+  if(KID&&!p&&!ls("vt-mig-"+KID)){const o=JSON.parse(ls("vt-prog2")||"null");if(o){p={pf:{},boxes:{},due:{},miss:{},known:{}};
+   for(const k of KIDS[KID].langs)for(const f of["pf","boxes","due","miss","known"])if(o[f]&&o[f][k])p[f][k]=o[f][k];
+   const nm=(o.name||"").trim().toLowerCase(),mine=nm?nm===KIDS[KID].n.toLowerCase():KIDS[KID].langs.includes(o.lang);
+   if(mine&&!ls("vt-mig-rw")){p.rw=o.rw;p.name=o.name;ls("vt-mig-rw",KID)}
+   if(KIDS[KID].langs.includes(o.lang))p.lang=o.lang}ls("vt-mig-"+KID,"1")}
+  if(p)P=Object.assign(P,p);if(!P.due)P.due={};if(!P.miss)P.miss={};if(!P.known)P.known={};WC=JSON.parse(ls("vt-wc")||"{}")}catch(e){}
+ if(KID&&!P.name)P.name=KIDS[KID].n;
+ if(!L[P.lang]||!kidLangs().includes(P.lang))P.lang=kidLangs()[0];
+ try{const q=QS.get("lang");if(q&&L[q]&&kidLangs().includes(q))P.lang=q}catch(e){}
  S=pf(P.lang);ready=true;await load()}
 /* Runde: nur fällige Wörter; free=true heißt freiwilliges Üben ohne Einfluss auf den Lernstand */
 function start(free){const p=pool(),d=free?p:p.filter(isDue);
@@ -343,17 +363,22 @@ function render(){
  if(!ready)return;
  const ws=W(),done=ws.filter(w=>box(w)>=4).length,due=ws.filter(isDue).length;
  $("#sub").textContent=ws.length?`${ws.length} Vokabeln, ${done} sicher gelernt, ${due} heute dran`:"Noch keine Vokabeln";
- $("#note").textContent="Dein Lernstand wird nur auf diesem Gerät gespeichert.";
+ $("#note").textContent=KID?`Das ist der Lernstand von ${KIDS[KID].n}. Er wird nur auf diesem Gerät gespeichert.`:"Dein Lernstand wird nur auf diesem Gerät gespeichert.";
  $("#hi").textContent=greet();$("#hi").style.display=P.name?"":"none";
  {const cs=curStreak(),done=rw().last===today();$("#rwl").innerHTML=`<span class="${done?"":"cold"}" title="Tage in Folge">🔥 ${cs} ${cs===1?"Tag":"Tage"}</span><span>⭐ ${rw().stars}</span><span>🏅 ${Object.keys(rw().badges).length}</span>`}
- $("#langs").innerHTML=Object.keys(L).map(k=>`<button class="chip${P.lang===k?" on":""}" onclick="setLang('${k}')">${L[k].n}</button>`).join("");
+ $("#langs").innerHTML=kidLangs().map(k=>`<button class="chip${P.lang===k?" on":""}" onclick="setLang('${k}')">${L[k].n}</button>`).join("");
+ writeSum();
  $("#nav").innerHTML=[["karten","Karteikarten"],["abfrage","Abfrage"],["vokabeln","Vokabeln"],["erfolge","Erfolge"]].map(([v,t])=>`<button class="${view===v?"on":""}" onclick="go('${v}')">${t}</button>`).join("");
  $("#main").innerHTML=(!P.name&&!P.noName&&view!=="erfolge"?nameCard():"")+(view==="vokabeln"?vokabeln():view==="erfolge"?erfolge():lernen());
  if((view==="karten"||view==="abfrage")&&Q&&Q.i<Q.list.length){const w=Q.list[Q.i];wikiAudio(w);
   if(S.auto&&touched){const vis=S.dir==="it-de"||(view==="karten"?Q.shown:!!Q.res);if(vis&&Q.sp!==Q.i){Q.sp=Q.i;say(w)}}}
  if(view==="abfrage"&&Q&&!Q.res&&$("#ans"))$("#ans").focus();
 }
-try{if(new URLSearchParams(location.search).get("lang")==="fr")document.getElementById("back").href="../franzoesisch/index.html",document.getElementById("back").textContent="← Französisch-Coach"}catch(e){}
+function chooser(){document.querySelector(".wrap").innerHTML=`<p style="margin:0 0 6px"><a href="../index.html" style="color:var(--green);font-weight:600;text-decoration:none">← Lerncoach</a></p><h1>Vokabeltrainer</h1><p class="sub">Wer übt?</p><div class="row" style="flex-wrap:wrap">${Object.entries(KIDS).map(([k,x])=>`<a class="b yes" style="text-align:center;text-decoration:none;background:${x.c};border-color:${x.c};font-size:22px;padding:22px" href="?kind=${k}">${x.n}</a>`).join("")}</div><p class="note" style="margin-top:14px">Jedes Kind hat seinen eigenen Lernstand.</p>`}
+try{const b=document.getElementById("back"),fr=QS.get("from")==="fr"||(QS.get("lang")==="fr"&&QS.get("from")!=="lc");
+ if(KID){b.href="../index.html#"+KID;b.textContent="← Lerncoach › "+KIDS[KID].n;document.head.insertAdjacentHTML("beforeend",`<style>:root{--green:${KIDS[KID].c}!important}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--green:${KID==="elsa"?"#f28dbb":"#7cc0e8"}!important}}</style>`)}
+ if(fr){b.href="../franzoesisch/index.html";b.textContent="← Französisch-Coach"}
+ if(KID)b.insertAdjacentHTML("afterend",` <a href="?" style="color:var(--mute);font-size:14px;margin-left:12px">Kind wechseln</a>`)}catch(e){}
 init();
 </script>
 </body>

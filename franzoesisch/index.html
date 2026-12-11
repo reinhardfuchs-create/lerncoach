@@ -144,7 +144,7 @@ const lvl=()=>{let L=LEVELS[0],n=null;for(let i=0;i<LEVELS.length;i++)if(S.stars
 const doneToday=()=>S.done===today();
 const curStreak=()=>{if(S.last==null)return 0;const g=today()-S.last;return g<=1||(g===2&&S.joker!==today()-1&&canJoker())?S.streak:0};
 const canJoker=()=>S.joker==null||today()-S.joker>=7;
-function vocabToday(){try{const p=JSON.parse(localStorage.getItem("vt-prog2")||"null");return !!(p&&p.rw&&p.rw.last===today())}catch(e){return false}}
+function vocabToday(){try{const p=JSON.parse(localStorage.getItem("vt-prog2-elsa")||localStorage.getItem("vt-prog2")||"null");return !!(p&&p.rw&&p.rw.last===today())}catch(e){return false}}
 /* Ton */
 let AC=null;function tone(ok){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[659,880,1047]:[392,330]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.18,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.22);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.25)})}catch(e){}}
 /* Sprachausgabe */
@@ -203,7 +203,7 @@ function home(){const dm=doneToday(),vt=vocabToday();
  <ul class="steps"><li class="${dm?"ok":""}"><i>${dm?"✓":"1"}</i><span><b>Grammatik, Hören oder Lesen</b><small>ca. 10 Min · Thema wechselt jeden Tag</small></span></li>
  <li class="${vt?"ok":""}"><i>${vt?"✓":"2"}</i><span><b>Vokabeltrainer</b><small>5 Min · deine Découvertes-Vokabeln</small></span></li>
  <li class="${dm?"ok":""}"><i>${dm?"✓":"🎁"}</i><span><b>Neue Postkarte</b><small>Überraschung aus Frankreich und der Francophonie</small></span></li></ul>
- <div class="row2">${dm?`<button class="big blue" id="again">Noch eine Runde</button>`:`<button class="big" id="go">C'est parti ! 🚀</button>`}<a class="big ${vt?"green":"blue"}" href="../vokabeln/index.html?lang=fr">${vt?"✓ Vokabeln":"📚 Vokabeln"}</a></div></div>`;
+ <div class="row2">${dm?`<button class="big blue" id="again">Noch eine Runde</button>`:`<button class="big" id="go">C'est parti ! 🚀</button>`}<a class="big ${vt?"green":"blue"}" href="../vokabeln/index.html?kind=elsa&lang=fr&from=fr">${vt?"✓ Vokabeln":"📚 Vokabeln"}</a></div></div>`;
  if(S.goal.text){const p=Math.min(1,S.stars/S.goal.stars);h+=`<div class="card goal"><h3>🎁 Dein Belohnungsziel</h3><p style="margin:6px 0">${esc(S.goal.text)}</p><div class="bar"><i style="width:${p*100}%"></i></div><p class="note" style="margin:6px 0 0">${S.stars>=S.goal.stars?"Geschafft! Zeig das deinen Eltern! 🥳":`${S.stars} von ${S.goal.stars} ⭐, noch ${S.goal.stars-S.stars}`}</p></div>`}
  const last=S.cards.length?D.cards[S.cards[S.cards.length-1]]:null;
  if(last)h+=`<div class="card"><h3 style="margin-bottom:10px">Deine neueste Postkarte</h3>${pcard(S.cards[S.cards.length-1])}</div>`;
@@ -308,7 +308,7 @@ function finish(){$("#fb").classList.remove("on");const first=!doneToday(),d=tod
  const msg=pct===100?"Perfekte Runde! Wahnsinn! 🤩":pct>=80?"Starke Leistung! 💪":pct>=60?"Gut gemacht, du wirst immer besser!":"Dranbleiben lohnt sich, jede Runde macht dich besser!";
  $("#app").innerHTML=`<div class="wrap" style="padding-top:28px"><div class="card sum"><h2>Mission accomplie !</h2><p>${msg}</p><div class="stars pop">+${M.stars} ⭐</div><p class="note">${M.ok} richtig | ${M.no} zum Üben${M.best>=3?` | beste Combo 🔥×${M.best}`:""}${M.rev?` | ${M.rev} Revanche gewonnen`:""}</p>${streakMsg?`<p><b>${streakMsg}</b></p>`:""}${up?`<p><b>Neues Level: ${after[2]} ${after[1]}!</b></p>`:""}</div>
  ${newCard!=null?`<div class="card"><h3 style="margin-bottom:10px">📬 Du hast Post!</h3><div class="flip">${pcard(newCard)}</div><p class="note" style="margin:10px 0 0">Sprich den Satz auf der Karte laut nach: <button class="w" id="sayc" style="border:0;background:var(--tint);border-radius:8px;padding:2px 8px;font-weight:800;color:var(--bleu2)">🔊 anhören</button></p></div>`:""}
- ${vt?"":`<a class="big blue" href="../vokabeln/index.html?lang=fr" style="margin-bottom:10px">📚 Jetzt noch 5 Minuten Vokabeln</a>`}<button class="big ${vt?"":"green"}" id="home">Fertig</button></div>`;
+ ${vt?"":`<a class="big blue" href="../vokabeln/index.html?kind=elsa&lang=fr&from=fr" style="margin-bottom:10px">📚 Jetzt noch 5 Minuten Vokabeln</a>`}<button class="big ${vt?"":"green"}" id="home">Fertig</button></div>`;
  tone(true);confetti(first?48:20);if(up)setTimeout(()=>confetti(40,["🏆","⭐","🎉"]),900);
  if($("#sayc"))$("#sayc").onclick=()=>say(D.cards[newCard][3],true);
  $("#home").onclick=()=>{M=null;view="home";render();scrollTo(0,0)};$("#tabs").style.display="none"}

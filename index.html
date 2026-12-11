@@ -56,6 +56,17 @@ h2.sec{font-size:30px;color:var(--c);margin:6px 0 14px}
 .go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--c);color:#fff;text-decoration:none;font-weight:700;font-size:17px}
 .score{font-size:14px;color:var(--mute);margin-left:10px}
 .none{background:var(--card);border:2px dashed var(--line);border-radius:12px;padding:20px;color:var(--mute)}
+.vt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 22px}
+.vt h2{font-size:26px;color:var(--c);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.vt h2 small{font:600 15px "Source Sans 3",sans-serif;color:var(--mute)}
+.vtl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.vtl a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 14px;min-height:72px}
+.vtl a:hover,.vtl a:focus-visible{border-color:var(--c);outline:none}
+.vtl .fl{font-size:30px;line-height:1}
+.vtl b{display:block;font-size:18px}
+.vtl small{display:block;font-size:14px;color:var(--mute)}
+.vtl .due{color:var(--red);font-weight:700}.vtl .ok{color:#1d7a4c;font-weight:700}
+.kv{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 30px}
 @media(max-width:560px){.kids{grid-template-columns:1fr}.kid{min-height:0;flex-direction:row;align-items:center}.kid h2{font-size:30px}}
 </style>
@@ -89,15 +100,24 @@ function status(t){const n=tage(t.datum);if(n===null)return"";
 function best(t){try{const b=localStorage.getItem("lc-best-"+t.id),v=localStorage.getItem("lc-best-"+t.id+"-von");return b?`<span class="score">Bester Probetest: ${esc(b)} von ${esc(v||15)}</span>`:""}catch(e){return""}}
 function sortT(a){return[...a].sort((x,y)=>{const nx=tage(x.datum),ny=tage(y.datum),px=nx===null||nx<0,py=ny===null||ny<0;if(px!==py)return px?1:-1;return px?(y.datum||"").localeCompare(x.datum||""):(x.datum||"").localeCompare(y.datum||"")})}
 
+const VK={lorenz:[["it","Italienisch","🇮🇹","italienisch"],["el","Englisch","🇬🇧","englisch"]],elsa:[["fr","Französisch","🇫🇷","franzoesisch"],["ee","Englisch","🇬🇧","englisch"]]};
+const vtToday=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+function vtSum(kid){try{return JSON.parse(localStorage.getItem("vt-sum-"+kid)||"null")}catch(e){return null}}
+function vtDue(r){if(!r)return null;const t=vtToday();let n=r.nw||0;for(const[d,c]of Object.entries(r.due||{}))if(+d<=t)n+=c;return n}
+function vtTotalDue(kid){const S=vtSum(kid);if(!S)return null;let n=0;for(const[l]of VK[kid]||[])n+=vtDue(S.L&&S.L[l])||0;return n}
+function vtBlock(k,only){const list=(VK[k.id]||[]).filter(x=>!only||x[3]===only);if(!list.length)return"";const S=vtSum(k.id),t=vtToday();
+ const st=S&&S.last!=null&&S.last>=t-1?S.streak:0,done=S&&S.last===t;
+ return `<section class="vt"><h2>📚 Vokabeltrainer <small>${S?`🔥 ${st} ${st===1?"Tag":"Tage"} in Folge${done?" ✓ heute geübt":""} | ⭐ ${S.stars||0}`:"5 Minuten am Tag reichen"}</small></h2><div class="vtl">${list.map(([l,n,f])=>{const r=S&&S.L&&S.L[l],d=vtDue(r);
+  return `<a href="vokabeln/index.html?kind=${k.id}&lang=${l}&from=lc"><span class="fl" aria-hidden="true">${f}</span><span><b>${n}</b>${r?(d?`<small class="due">${d} ${d===1?"Wort":"Wörter"} heute dran</small>`:`<small class="ok">✓ heute alles erledigt</small>`)+`<small>${r.ok} von ${r.n} sicher gelernt</small>`:`<small>Jetzt üben →</small>`}</span></a>`}).join("")}</div></section>`}
 function kinder(){
  return `<p class="intro">Wer lernt heute?</p><div class="kids">${D.kinder.map(k=>{const n=themenVon(k.id).filter(t=>{const d=tage(t.datum);return d===null||d>=0}).length;
-  return `<a class="kid" href="#${k.id}" style="--kc:${k.farbe}"><div class="av">${esc(k.name[0])}</div><div><h2>${esc(k.name)}</h2><span>${n?n+(n===1?" aktuelles Lernthema":" aktuelle Lernthemen"):"Noch keine aktuellen Lernthemen"}</span></div></a>`}).join("")}</div>`}
+  return `<a class="kid" href="#${k.id}" style="--kc:${k.farbe}"><div class="av">${esc(k.name[0])}</div><div><h2>${esc(k.name)}</h2><span>${n?n+(n===1?" aktuelles Lernthema":" aktuelle Lernthemen"):"Noch keine aktuellen Lernthemen"}</span>${(()=>{const v=vtTotalDue(k.id);return v===null?"":`<span class="kv">📚 ${v?v+(v===1?" Vokabel":" Vokabeln")+" heute dran":"Vokabeln für heute erledigt ✓"}</span>`})()}</div></a>`}).join("")}</div>`}
 
 function faecher(k){
  const list=k.faecher.map(f=>{const n=themenVon(k.id,f).length,F=D.faecher[f]||{name:f,kurz:"?"};
   return `<a class="sub${n?"":" empty"}" href="#${k.id}/${f}"><i>${esc(F.kurz)}</i><span><b>${esc(F.name)}</b><small>${n?n+(n===1?" Lernthema":" Lernthemen"):"noch leer"}</small></span></a>`}).join("");
  const next=sortT(themenVon(k.id)).filter(t=>{const d=tage(t.datum);return d!==null&&d>=0});
- return (next.length?`<h2 class="sec">Als Nächstes</h2>${next.slice(0,2).map(t=>card(t,false)).join("")}`:"")+`<h2 class="sec">Fächer</h2><div class="subs">${list}</div>`}
+ return (next.length?`<h2 class="sec">Als Nächstes</h2>${next.slice(0,2).map(t=>card(t,false)).join("")}`:"")+vtBlock(k)+`<h2 class="sec">Fächer</h2><div class="subs">${list}</div>`}
 
 function card(t,open){const F=D.faecher[t.fach]||{name:t.fach};
  return `<details class="topic"${open?" open":""}><summary><h3>${esc(t.titel)}</h3><span class="arrow" aria-hidden="true">›</span><div class="meta">${status(t)}<span>${esc(F.name)}</span>${t.datum?`<span>${esc(datStr(t.datum))}</span>`:""}</div></summary>
@@ -106,7 +126,7 @@ function card(t,open){const F=D.faecher[t.fach]||{name:t.fach};
  <a class="go" href="${esc(t.datei)}">Lernen starten →</a>${best(t)}</div></details>`}
 
 function themen(k,f){const T=sortT(themenVon(k.id,f)),F=D.faecher[f]||{name:f};
- return `<h2 class="sec">${esc(F.name)}</h2>`+(T.length?T.map((t,i)=>card(t,T.length===1)).join(""):`<p class="none">Für ${esc(F.name)} gibt es noch keine Lernthemen. Neue Unterlagen einfach in den Ordner legen, dann kommen sie hier dazu.</p>`)}
+ return `<h2 class="sec">${esc(F.name)}</h2>`+vtBlock(k,f)+(T.length?T.map((t,i)=>card(t,T.length===1)).join(""):`<p class="none">Für ${esc(F.name)} gibt es noch keine Lernthemen. Neue Unterlagen einfach in den Ordner legen, dann kommen sie hier dazu.</p>`)}
 
 function render(){
  const [kid_,f]=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent),k=kid(kid_);
@@ -117,9 +137,9 @@ function render(){
  else if(!f||!D.faecher[f]){cr=`<a href="#">Start</a> › <span>${esc(k.name)}</span>`;h=faecher(k);document.title="Lerncoach – "+k.name}
  else{cr=`<a href="#">Start</a> › <a href="#${k.id}">${esc(k.name)}</a> › <span>${esc(D.faecher[f].name)}</span>`;h=themen(k,f);document.title="Lerncoach – "+k.name+" – "+D.faecher[f].name}
  $("#crumbs").innerHTML=cr;$("#main").innerHTML=h;
- $("#ft").innerHTML=`<a href="vokabeln/index.html" style="color:var(--c);font-weight:700">📚 Vokabeltrainer</a>${k&&k.id==="elsa"?` | <a href="franzoesisch/index.html" style="color:var(--c);font-weight:700">🇫🇷 Französisch-Coach</a>`:""}<br>Stand der Inhalte: `+new Date((D.stand||"")+"T00:00:00").toLocaleDateString("de-AT");
+ $("#ft").innerHTML=`<a href="vokabeln/index.html${k?"?kind="+k.id+"&from=lc":""}" style="color:var(--c);font-weight:700">📚 Vokabeltrainer</a>${k&&k.id==="elsa"?` | <a href="franzoesisch/index.html" style="color:var(--c);font-weight:700">🇫🇷 Französisch-Coach</a>`:""}<br>Stand der Inhalte: `+new Date((D.stand||"")+"T00:00:00").toLocaleDateString("de-AT");
  window.scrollTo(0,0)}
-addEventListener("hashchange",render);render();
+addEventListener("hashchange",render);addEventListener("pageshow",e=>{if(e.persisted)render()});render();
 }
 </script>
 </body>
