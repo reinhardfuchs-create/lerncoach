@@ -82,6 +82,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 30px}
 <main id="main" tabindex="-1"></main>
 <footer id="ft"></footer>
 <script src="themen.js"></script>
+<script src="lc-sync.js"></script>
 <script>
 {
 const D=window.LERNCOACH||{kinder:[],faecher:{},themen:[]};
@@ -109,6 +110,18 @@ function vtBlock(k,only){const list=(VK[k.id]||[]).filter(x=>!only||x[3]===only)
  const st=S&&S.last!=null&&S.last>=t-1?S.streak:0,done=S&&S.last===t;
  return `<section class="vt"><h2>📚 Vokabeltrainer <small>${S?`🔥 ${st} ${st===1?"Tag":"Tage"} in Folge${done?" ✓ heute geübt":""} | ⭐ ${S.stars||0}`:"5 Minuten am Tag reichen"}</small></h2><div class="vtl">${list.map(([l,n,f])=>{const r=S&&S.L&&S.L[l],d=vtDue(r);
   return `<a href="vokabeln/index.html?kind=${k.id}&lang=${l}&from=lc"><span class="fl" aria-hidden="true">${f}</span><span><b>${n}</b>${r?(d?`<small class="due">${d} ${d===1?"Wort":"Wörter"} heute dran</small>`:`<small class="ok">✓ heute alles erledigt</small>`)+`<small>${r.ok} von ${r.n} sicher gelernt</small>`:`<small>Jetzt üben →</small>`}</span></a>`}).join("")}</div></section>`}
+/* Cloud: Vokabel-Kurzfassung und Probetest-Bestwerte pro Kind abgleichen */
+const synced={};
+async function cloudKid(id){if(!window.LCSync||synced[id])return false;synced[id]=1;let changed=false;
+ try{const r=await LCSync.get(id,"vtsum"),loc=vtSum(id);if(r&&r.data&&(r.data.t||0)>((loc&&loc.t)||0)){localStorage.setItem("vt-sum-"+id,JSON.stringify(r.data));changed=true}}catch(e){}
+ try{const r=await LCSync.get(id,"bests"),R=(r&&r.data)||{},M=Object.assign({},R);let up=false;
+  for(const t of themenVon(id)){const b=+(localStorage.getItem("lc-best-"+t.id)||0),v=localStorage.getItem("lc-best-"+t.id+"-von");const rb=R[t.id]&&+R[t.id].b||0;
+   if(rb>b){localStorage.setItem("lc-best-"+t.id,String(rb));if(R[t.id].v)localStorage.setItem("lc-best-"+t.id+"-von",String(R[t.id].v));changed=true}
+   else if(b>rb){M[t.id]={b,v:v||null};up=true}}
+  if(up)await LCSync.put(id,"bests",M)}catch(e){}
+ return changed}
+function cloudAll(ids){Promise.all(ids.map(cloudKid)).then(r=>{if(r.some(Boolean))render(true)})}
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){for(const k in synced)delete synced[k];render(true)}});
 function kinder(){
  return `<p class="intro">Wer lernt heute?</p><div class="kids">${D.kinder.map(k=>{const n=themenVon(k.id).filter(t=>{const d=tage(t.datum);return d===null||d>=0}).length;
   return `<a class="kid" href="#${k.id}" style="--kc:${k.farbe}"><div class="av">${esc(k.name[0])}</div><div><h2>${esc(k.name)}</h2><span>${n?n+(n===1?" aktuelles Lernthema":" aktuelle Lernthemen"):"Noch keine aktuellen Lernthemen"}</span>${(()=>{const v=vtTotalDue(k.id);return v===null?"":`<span class="kv">📚 ${v?v+(v===1?" Vokabel":" Vokabeln")+" heute dran":"Vokabeln für heute erledigt ✓"}</span>`})()}</div></a>`}).join("")}</div>`}
@@ -128,7 +141,7 @@ function card(t,open){const F=D.faecher[t.fach]||{name:t.fach};
 function themen(k,f){const T=sortT(themenVon(k.id,f)),F=D.faecher[f]||{name:f};
  return `<h2 class="sec">${esc(F.name)}</h2>`+vtBlock(k,f)+(T.length?T.map((t,i)=>card(t,T.length===1)).join(""):`<p class="none">Für ${esc(F.name)} gibt es noch keine Lernthemen. Neue Unterlagen einfach in den Ordner legen, dann kommen sie hier dazu.</p>`)}
 
-function render(){
+function render(soft){
  const [kid_,f]=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent),k=kid(kid_);
  const c=k?k.farbe:"#0e4a6e";document.documentElement.style.setProperty("--c",c);$("#hd").style.background=c;
  document.querySelector('meta[name=theme-color]').content=c;
@@ -138,7 +151,7 @@ function render(){
  else{cr=`<a href="#">Start</a> › <a href="#${k.id}">${esc(k.name)}</a> › <span>${esc(D.faecher[f].name)}</span>`;h=themen(k,f);document.title="Lerncoach – "+k.name+" – "+D.faecher[f].name}
  $("#crumbs").innerHTML=cr;$("#main").innerHTML=h;
  $("#ft").innerHTML=`<a href="vokabeln/index.html${k?"?kind="+k.id+"&from=lc":""}" style="color:var(--c);font-weight:700">📚 Vokabeltrainer</a>${k&&k.id==="elsa"?` | <a href="franzoesisch/index.html" style="color:var(--c);font-weight:700">🇫🇷 Französisch-Coach</a>`:""}<br>Stand der Inhalte: `+new Date((D.stand||"")+"T00:00:00").toLocaleDateString("de-AT");
- window.scrollTo(0,0)}
+ if(!soft)window.scrollTo(0,0);cloudAll(k?[k.id]:D.kinder.map(x=>x.id))}
 addEventListener("hashchange",render);addEventListener("pageshow",e=>{if(e.persisted)render()});render();
 }
 </script>

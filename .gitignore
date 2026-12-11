@@ -1,3 +1,4 @@
-.netlify
 .DS_Store
 .lerncoach/
+.netlify
+node_modules

@@ -130,6 +130,7 @@ details.sp summary small{font:700 13px Nunito;color:var(--mute)}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav class="tabs" id="tabs"></nav>
 <script src="data.js"></script>
+<script src="../lc-sync.js"></script>
 <script>
 {
 const D=window.FR,$=s=>document.querySelector(s);
@@ -139,7 +140,14 @@ const LEVELS=[[0,"Débutante","🌱"],[60,"Touriste","🎒"],[160,"Exploratrice"
 let S;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){S=null}
  S=Object.assign({name:"Elsa",stars:0,streak:0,best:0,last:null,joker:null,missions:0,cards:[],topic:{},wrong:[],li:0,ri:0,goal:{text:"",stars:300,pin:""},sound:true,slow:false,done:null},S||{})}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){S._ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}frPush()}
+/* Cloud: Lernstand von Elsa auf allen Geräten (der neuere Stand gewinnt) */
+let frT=null;
+function frPush(){if(!window.LCSync)return;clearTimeout(frT);frT=setTimeout(()=>LCSync.put("elsa","franzoesisch",S).catch(()=>{}),1200)}
+async function frPull(re){if(!window.LCSync)return;try{const r=await LCSync.get("elsa","franzoesisch");const R=r&&r.data;
+ if(R&&(R._ts||0)>(S._ts||0)){S=Object.assign(S,R);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(re)render()}
+ else if(!R||(S._ts||0)>(R._ts||0))frPush()}catch(e){}}
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")frPull()});
 const lvl=()=>{let L=LEVELS[0],n=null;for(let i=0;i<LEVELS.length;i++)if(S.stars>=LEVELS[i][0]){L=LEVELS[i];n=LEVELS[i+1]||null}return{L,n}};
 const doneToday=()=>S.done===today();
 const curStreak=()=>{if(S.last==null)return 0;const g=today()-S.last;return g<=1||(g===2&&S.joker!==today()-1&&canJoker())?S.streak:0};
@@ -312,7 +320,7 @@ function finish(){$("#fb").classList.remove("on");const first=!doneToday(),d=tod
  tone(true);confetti(first?48:20);if(up)setTimeout(()=>confetti(40,["🏆","⭐","🎉"]),900);
  if($("#sayc"))$("#sayc").onclick=()=>say(D.cards[newCard][3],true);
  $("#home").onclick=()=>{M=null;view="home";render();scrollTo(0,0)};$("#tabs").style.display="none"}
-load();render();
+load();render();frPull(true);
 addEventListener("visibilitychange",()=>{if(!document.hidden&&!M)render()});
 }
 </script>

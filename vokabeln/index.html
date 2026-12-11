@@ -109,6 +109,7 @@ details.tip.in[open]{padding-bottom:6px}
 <main id="main"></main>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="../lc-sync.js"></script>
 <script>
 /* Hier den Link zur veröffentlichten Google-Tabelle (CSV) eintragen: */
 const SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vTp9a6-4zIWSlsr8qpk-JUkbYrKb_aZGKTyOVKcIpxRuY7nn_yZRhq6yGtZ-iggbHn8Tf0NV9cu1vt0/pub?gid=0&single=true&output=csv";
@@ -153,11 +154,38 @@ const KID=KIDS[(QS.get("kind")||"").toLowerCase()]?(QS.get("kind")||"").toLowerC
 const PK=KID?"vt-prog2-"+KID:"vt-prog2";
 const kidLangs=()=>KID?KIDS[KID].langs:Object.keys(L);
 /* Kurzfassung für die Lerncoach-Startseite: pro Sprache Anzahl Wörter, gelernt, neu und Fälligkeiten nach Tag */
-function writeSum(){if(!KID)return;try{const o={d:today(),last:rw().last,streak:curStreak(),stars:rw().stars,L:{}};
+function writeSum(){if(!KID)return;try{const o={t:P._mod||0,d:today(),last:rw().last,streak:curStreak(),stars:rw().stars,L:{}};
  for(const k of kidLangs()){const ws=V[k]||[];if(!ws.length)continue;const bx=P.boxes[k]||{},du=P.due[k]||{},r={n:ws.length,ok:0,nw:0,due:{}};
   for(const w of ws){if((bx[w.id]||0)>=4)r.ok++;const d=du[w.id];if(d==null)r.nw++;else r.due[d]=(r.due[d]||0)+1}o.L[k]=r}
  ls("vt-sum-"+KID,JSON.stringify(o))}catch(e){}}
-const saveP=()=>{ls(PK,JSON.stringify(P));writeSum()};
+const saveP=()=>{P._mod=Date.now();ls(PK,JSON.stringify(P));writeSum();cloudPush()};
+/* ===== Cloud: Lernstand pro Kind auf allen Geräten ===== */
+const touch=w=>{const o=(P.ts=P.ts||{})[P.lang]=(P.ts[P.lang]||{});o[w.id]=Date.now()};
+let cloud={st:KID?"…":"",at:null},pushT=null,pulling=null;
+function mergeP(a,b){if(!b)return a;if(!a)return b;const m=JSON.parse(JSON.stringify(a));
+ for(const f of["boxes","due","miss","known","ts","resetAt","pf"])m[f]=m[f]||{};
+ const R=Object.assign({},b.resetAt||{});for(const[l,t]of Object.entries(m.resetAt))R[l]=Math.max(R[l]||0,t);m.resetAt=R;
+ const langs=new Set([...Object.keys(m.boxes),...Object.keys(b.boxes||{}),...Object.keys(m.ts),...Object.keys(b.ts||{})]);
+ for(const l of langs){const ids=new Set();for(const P2 of[m,b])for(const f of["boxes","due","miss","known","ts"])Object.keys((P2[f]||{})[l]||{}).forEach(i=>ids.add(i));
+  for(const id of ids){const ta=((m.ts[l]||{})[id])||0,tb=(((b.ts||{})[l]||{})[id])||0;
+   const bA=(m.boxes[l]||{})[id],bB=((b.boxes||{})[l]||{})[id];const useB=tb>ta||(tb===ta&&(bB??-1)>(bA??-1));
+   if(useB)for(const f of["boxes","due","miss","known","ts"]){const src=((b[f]||{})[l]||{});const dst=m[f][l]=m[f][l]||{};if(id in src)dst[id]=src[id];else delete dst[id]}
+   const t=Math.max(ta,tb);if(R[l]&&t<R[l])for(const f of["boxes","due","miss","known","ts"])if(m[f][l])delete m[f][l][id]}}
+ for(const[l,o]of Object.entries(b.pf||{}))if(!m.pf[l])m.pf[l]=o;
+ const ra=m.rw||{},rb=b.rw||{};if(b.rw){const r=Object.assign({},ra);for(const k of["stars","rounds","perfect","best"])r[k]=Math.max(ra[k]||0,rb[k]||0);
+  if((rb.last??-1)>(ra.last??-1)){r.last=rb.last;r.streak=rb.streak}else if(rb.last===ra.last)r.streak=Math.max(ra.streak||0,rb.streak||0);
+  r.badges=Object.assign({},rb.badges||{},ra.badges||{});for(const[k,d]of Object.entries(rb.badges||{}))if(r.badges[k]>d)r.badges[k]=d;m.rw=r}
+ if(!m.name&&b.name)m.name=b.name;m._mod=Math.max(a._mod||0,b._mod||0);return m}
+function cloudNote(){if(!KID)return"";return cloud.st==="ok"?`☁️ Lernstand in der Cloud gesichert${cloud.at?" ("+new Date(cloud.at).toLocaleTimeString("de-AT",{hour:"2-digit",minute:"2-digit"})+")":""}, gleich auf iPad und Handy.`:cloud.st==="off"?"⚠️ Gerade keine Verbindung zur Cloud. Es wird auf diesem Gerät gespeichert und später übertragen.":"☁️ Verbinde mit der Cloud …"}
+function showCloud(){const n=$("#note");if(n&&KID)n.textContent=cloudNote()}
+async function cloudPull(rerender){if(!KID||!window.LCSync)return;if(pulling)return pulling;pulling=(async()=>{try{const r=await LCSync.get(KID,"vokabeln");
+  if(r&&r.data){const before=JSON.stringify(P);P=mergeP(P,r.data);S=pf(P.lang);ls(PK,JSON.stringify(P));if(rerender&&JSON.stringify(P)!==before&&ready){render()}}
+  cloud.st="ok";cloud.at=r&&r.ts||cloud.at;
+  if(!r||!r.data||JSON.stringify(mergeP(r.data,P))!==JSON.stringify(r.data))cloudPush(true)}catch(e){cloud.st="off"}finally{pulling=null;showCloud()}})();return pulling}
+function cloudPush(now){if(!KID||!window.LCSync)return;clearTimeout(pushT);pushT=setTimeout(async()=>{try{const r=await LCSync.get(KID,"vokabeln");if(r&&r.data){P=mergeP(P,r.data);S=pf(P.lang);ls(PK,JSON.stringify(P))}
+  const w=await LCSync.put(KID,"vokabeln",P);cloud.st="ok";cloud.at=w.ts;try{const sm=ls("vt-sum-"+KID);if(sm)await LCSync.put(KID,"vtsum",JSON.parse(sm))}catch(e){}}catch(e){cloud.st="off"}showCloud()},now?50:1500)}
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")cloudPull(true)});
+addEventListener("online",()=>cloudPull(true));
 const lekList=()=>[...new Set(W().map(w=>w.lek).filter(Boolean))];
 const catList=()=>[...new Set(W().map(w=>w.cat).filter(Boolean))];
 const pool=()=>{const a=S.leks.filter(l=>lekList().includes(l)),c=S.cats.filter(l=>catList().includes(l));return W().filter(w=>(!a.length||a.includes(w.lek))&&(!c.length||c.includes(w.cat)))};
@@ -201,7 +229,9 @@ async function init(){
  if(KID&&!P.name)P.name=KIDS[KID].n;
  if(!L[P.lang]||!kidLangs().includes(P.lang))P.lang=kidLangs()[0];
  try{const q=QS.get("lang");if(q&&L[q]&&kidLangs().includes(q))P.lang=q}catch(e){}
- S=pf(P.lang);ready=true;await load()}
+ S=pf(P.lang);
+ if(KID){await Promise.race([cloudPull(false),new Promise(r=>setTimeout(r,2500))]);S=pf(P.lang)}
+ ready=true;await load()}
 /* Runde: nur fällige Wörter; free=true heißt freiwilliges Üben ohne Einfluss auf den Lernstand */
 function start(free){const p=pool(),d=free?p:p.filter(isDue);
  Q={free:!!free,list:d.map(w=>({w,k:box(w)+Math.random()*2})).sort((a,b)=>a.k-b.k).slice(0,20).map(x=>x.w),i:0,shown:false,res:null,val:"",ok:0,no:0}}
@@ -213,7 +243,7 @@ function toggleCat(i){const l=catList()[i],k=S.cats.indexOf(l);k<0?S.cats.push(l
 function clearCats(){S.cats=[];saveP();start();render()}
 function setDir(v){S.dir=v;saveP();start();render()}
 function setSheet(){const v=$("#sheeturl").value.trim();ls("vt-sheet",v);load()}
-function resetProg(){P.boxes[P.lang]={};P.due[P.lang]={};P.miss[P.lang]={};P.known[P.lang]={};saveP();msg="Dein Fortschritt wurde zurückgesetzt.";start();render()}
+function resetProg(){(P.resetAt=P.resetAt||{})[P.lang]=Date.now();if(P.ts)P.ts[P.lang]={};P.boxes[P.lang]={};P.due[P.lang]={};P.miss[P.lang]={};P.known[P.lang]={};saveP();msg="Dein Fortschritt wurde zurückgesetzt.";start();render()}
 const norm=s=>s.toLowerCase().replace(/\(.*?\)/g,"").replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 const front=w=>S.dir==="it-de"?w.it:w.de, back=w=>S.dir==="it-de"?w.de:w.it;
 /* Aussprache: 1) Audio-Link aus der Tabelle, 2) Muttersprachler-Aufnahme von Wiktionary/Commons, 3) Sprachausgabe des Geräts */
@@ -276,14 +306,14 @@ function confetti(n=40){try{if(matchMedia("(prefers-reduced-motion: reduce)").ma
 function newBadges(nw){if(!nw.length)return;nw.forEach(b=>toast(`${b.i} Super${cn()}! Neues Abzeichen: ${b.n}`));confetti()}
 
 function finish(ok){const w=Q.list[Q.i],r=rw();
- if(!Q.free){const b=box(w);
+ if(!Q.free){const b=box(w);touch(w);
   if(ok){r.stars++;Q.st=(Q.st||0)+1;
    if(missD(w)===today())setDue(w,today()+1);
    else{const n=Math.min(4,b+1);setBox(w,n);setDue(w,today()+(b>=4?INT4:INT[n]));if(n===4&&b===3)toast(`🎓 „${w.it}“ sitzt jetzt sicher!`)}}
   else{setBox(w,Math.max(0,b-1));setDue(w,today());setMiss(w,today());setKnown(w,false)}}
  ok?Q.ok++:Q.no++;Q.i++;Q.shown=false;Q.res=null;Q.val="";endRound()}
 /* Wort in der Runde als „kann ich schon“ markieren */
-function markKnown(){const w=Q.list[Q.i];setBox(w,4);setDue(w,today()+INT4);setKnown(w,true);
+function markKnown(){const w=Q.list[Q.i];touch(w);setBox(w,4);setDue(w,today()+INT4);setKnown(w,true);
  Q.kn=(Q.kn||0)+1;Q.i++;Q.shown=false;Q.res=null;Q.val="";toast(`✓ „${w.it}“ ist gelernt. In ${INT4} Tagen kommt es zur Kontrolle.`);endRound()}
 function endRound(){const r=rw();
  if(!Q.free&&Q.i>=Q.list.length&&Q.ok+Q.no>0){
@@ -292,7 +322,7 @@ function endRound(){const r=rw();
   if(Q.nb.length)newBadges(Q.nb);else if(Q.perf)confetti(30)}
  saveP();render()}
 /* In der Vokabelliste umschalten */
-function toggleKnown(i){const w=W()[i];if(isKnown(w)){setKnown(w,false);setBox(w,0);setDue(w,today())}else{setKnown(w,true);setBox(w,4);setDue(w,today()+INT4)}saveP();start();render()}
+function toggleKnown(i){const w=W()[i];touch(w);if(isKnown(w)){setKnown(w,false);setBox(w,0);setDue(w,today())}else{setKnown(w,true);setBox(w,4);setDue(w,today()+INT4)}saveP();start();render()}
 function check(){const w=Q.list[Q.i],a=$("#ans").value;Q.val=a;if(!norm(a))return;
  const t=back(w),alts=t.split(/\s*[\/;]\s*/);
  Q.res={ok:norm(t)===norm(a)||alts.some(x=>norm(x)===norm(a))};render()}
@@ -333,7 +363,9 @@ function lernen(){
 async function exportP(){const d=JSON.stringify({app:"vokabeltrainer",version:2,date:new Date().toISOString(),progress:P},null,1),name="lernstand-vokabeltrainer.json";
  try{const f=new File([d],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Lernstand Vokabeltrainer"});msg="Lernstand gesichert.";render();return}}catch(e){if(e&&e.name==="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([d],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();msg="Lernstand als Datei gespeichert.";render()}
-function importP(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),p=j&&j.progress;if(!p||typeof p.boxes!=="object"||typeof p.pf!=="object")throw 0;P=Object.assign({lang:"it",pf:{},boxes:{},due:{},miss:{},known:{}},p);if(!P.due)P.due={};if(!P.miss)P.miss={};if(!P.known)P.known={};if(!L[P.lang])P.lang="it";S=pf(P.lang);saveP();start();msg="Lernstand geladen."}catch(e){msg="Die Datei passt nicht. Bitte eine Sicherung aus dem Vokabeltrainer wählen."}render()};r.readAsText(f)}
+function importP(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),p=j&&j.progress;if(!p||typeof p.boxes!=="object"||typeof p.pf!=="object")throw 0;let q=Object.assign({pf:{},boxes:{},due:{},miss:{},known:{}},p);
+  if(KID){const keep=KIDS[KID].langs;for(const f of["pf","boxes","due","miss","known","ts"])if(q[f])for(const k of Object.keys(q[f]))if(!keep.includes(k))delete q[f][k];delete q.lang;delete q.name}
+  P=KID?mergeP(P,q):Object.assign({lang:"it",pf:{},boxes:{},due:{},miss:{},known:{}},q);if(!P.due)P.due={};if(!P.miss)P.miss={};if(!P.known)P.known={};if(!L[P.lang]||(KID&&!kidLangs().includes(P.lang)))P.lang=kidLangs()[0];S=pf(P.lang);saveP();start();msg=KID?"Lernstand übernommen und mit dem bisherigen zusammengeführt. Er wird jetzt auch in die Cloud übertragen.":"Lernstand geladen."}catch(e){msg="Die Datei passt nicht. Bitte eine Sicherung aus dem Vokabeltrainer wählen."}render()};r.readAsText(f)}
 function vokabeln(){
  const st={lädt:"Vokabeln werden geladen …",aktuell:"Vokabeln sind aktuell.",offline:"Keine Verbindung zur Tabelle. "+errD+" Es wird der zuletzt geladene Stand verwendet.",keine:"Noch keine Tabelle verbunden."}[stat]||"";
  let h=`<p class="note">${st}</p><div class="row" style="margin-top:0"><button class="b yes" onclick="load()">Vokabeln aktualisieren</button></div>
@@ -347,7 +379,7 @@ function vokabeln(){
   h+=`<p class="note">Ein Wort steigt pro richtiger Antwort eine Stufe auf und kommt dann erst nach einer Pause wieder dran (1, 3, 7, 14 Tage). Bei einem Fehler geht es eine Stufe zurück; wird es am selben Tag noch richtig beantwortet, steigt es nicht auf, sondern kommt am nächsten Tag noch einmal. Ab Stufe 4 gilt es als sicher gelernt und wird alle ${INT4} Tage aufgefrischt. Mit „kann ich“ kommt ein Wort direkt zu den gelernten und erst in ${INT4} Tagen zur Kontrolle; wird es dann nicht gewusst, kommt es zurück ins Üben. (Dafür gibt es keine Sterne.)</p>`;
   h+=`<h2>Vokabeln ${L[P.lang].n} (${ws.length})</h2><div class="scroll"><table>${ws.map((w,i)=>`<tr><td><button class="x" aria-label="Vorlesen" onclick="say(W()[${i}])">🔊</button> ${esc(w.it)}${tip(w,true)}</td><td class="d">${esc(w.de)}<br><small>${esc([w.lek,w.cat].filter(Boolean).join(" · "))}</small></td><td class="dots" title="Lernstufe ${box(w)} von 4, wieder dran: ${inDays(w)}">${"●".repeat(box(w))}${"○".repeat(4-box(w))}<br><button class="kb${isKnown(w)?" on":""}" aria-pressed="${isKnown(w)}" onclick="toggleKnown(${i})">${isKnown(w)?"✓ kann ich":"kann ich"}</button></td></tr>`).join("")}</table></div>
   <div class="bar" style="margin-top:16px"><button class="sm" onclick="resetProg()">Meinen Fortschritt zurücksetzen</button></div>`}
-h+=`<h2>Lernstand sichern</h2><p class="note">Sichere deinen Lernstand vor einem Gerätewechsel und lade ihn auf dem neuen Gerät wieder. Die Datei enthält deine Lernstufen, Sterne und Abzeichen.</p><div class="bar"><button class="sm" onclick="exportP()">Lernstand sichern</button><label>Lernstand laden (Datei)<input type="file" accept=".json,application/json" onchange="importP(this)"></label></div>`;
+h+=`<h2>Lernstand sichern</h2><p class="note">${KID?"Der Lernstand wird automatisch in der Cloud gespeichert und auf allen Geräten abgeglichen. Hier kannst du zusätzlich eine Sicherungsdatei machen oder einen Lernstand aus dem alten Vokabeltrainer übernehmen: Er wird mit dem jetzigen zusammengeführt, es geht nichts verloren.":"Sichere deinen Lernstand vor einem Gerätewechsel und lade ihn auf dem neuen Gerät wieder. Die Datei enthält deine Lernstufen, Sterne und Abzeichen."}</p><div class="bar"><button class="sm" onclick="exportP()">Lernstand sichern</button><label>Lernstand laden (Datei)<input type="file" accept=".json,application/json" onchange="importP(this)"></label></div>`;
  return h}
 function erfolge(){const r=rw(),cs=curStreak(),earned=BADGES.filter(b=>r.badges[b.id]),open=BADGES.filter(b=>!r.badges[b.id]);
  let h=`${P.name?`<h2 style="margin-top:0">Deine Erfolge, ${esc(P.name)}</h2>`:""}<div class="stats"><div class="stat"><b>🔥 ${cs}</b><span>${cs===1?"Tag":"Tage"} in Folge · Rekord ${r.best}</span></div><div class="stat"><b>⭐ ${r.stars}</b><span>Sterne</span></div><div class="stat"><b>🎓 ${learnedAll()}</b><span>Wörter sicher gelernt</span></div><div class="stat"><b>📚 ${r.rounds}</b><span>Runden · ${r.perfect} fehlerfrei</span></div></div>`;
@@ -363,7 +395,7 @@ function render(){
  if(!ready)return;
  const ws=W(),done=ws.filter(w=>box(w)>=4).length,due=ws.filter(isDue).length;
  $("#sub").textContent=ws.length?`${ws.length} Vokabeln, ${done} sicher gelernt, ${due} heute dran`:"Noch keine Vokabeln";
- $("#note").textContent=KID?`Das ist der Lernstand von ${KIDS[KID].n}. Er wird nur auf diesem Gerät gespeichert.`:"Dein Lernstand wird nur auf diesem Gerät gespeichert.";
+ $("#note").textContent=KID?cloudNote():"Dein Lernstand wird nur auf diesem Gerät gespeichert.";
  $("#hi").textContent=greet();$("#hi").style.display=P.name?"":"none";
  {const cs=curStreak(),done=rw().last===today();$("#rwl").innerHTML=`<span class="${done?"":"cold"}" title="Tage in Folge">🔥 ${cs} ${cs===1?"Tag":"Tage"}</span><span>⭐ ${rw().stars}</span><span>🏅 ${Object.keys(rw().badges).length}</span>`}
  $("#langs").innerHTML=kidLangs().map(k=>`<button class="chip${P.lang===k?" on":""}" onclick="setLang('${k}')">${L[k].n}</button>`).join("");
