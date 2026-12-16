@@ -4,7 +4,7 @@
 // Pro Kind und Bereich ein Eintrag; zusätzlich eine Tagessicherung (…@JJJJ-MM-TT).
 import { getStore } from "@netlify/blobs";
 
-const KIDS = ["elsa", "lorenz"];
+const KIDS = ["elsa", "lorenz", "ray"];
 const KEYS = ["vokabeln", "franzoesisch", "bests", "vtsum"];
 const H = { "content-type": "application/json", "cache-control": "no-store" };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: H });
