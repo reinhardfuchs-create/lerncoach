@@ -112,7 +112,9 @@ details.tip.in[open]{padding-bottom:6px}
 <script src="../lc-sync.js"></script>
 <script>
 /* Hier den Link zur veröffentlichten Google-Tabelle (CSV) eintragen: */
-const SHEET_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vTp9a6-4zIWSlsr8qpk-JUkbYrKb_aZGKTyOVKcIpxRuY7nn_yZRhq6yGtZ-iggbHn8Tf0NV9cu1vt0/pub?gid=0&single=true&output=csv";
+const OLD_SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vTp9a6-4zIWSlsr8qpk-JUkbYrKb_aZGKTyOVKcIpxRuY7nn_yZRhq6yGtZ-iggbHn8Tf0NV9cu1vt0/pub?gid=0&single=true&output=csv";
+/* Vokabeln liegen als Datei in der App (vokabeln/Vokabeln.csv, gepflegt vom Lerncoach) */
+const SHEET_URL="Vokabeln.csv";
 
 /* Lernkartei: Tage bis zur nächsten Wiederholung, je nach erreichter Stufe (Index = Stufe).
    Stufe 4 = sicher gelernt; danach Auffrischung alle INT4 Tage. */
@@ -130,7 +132,7 @@ addEventListener("pointerdown",()=>touched=true,{once:true});addEventListener("k
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-const SHEET=()=>ls("vt-sheet")||SHEET_URL;
+const SHEET=()=>{const s=ls("vt-sheet");return s&&s.trim()!==OLD_SHEET&&!/2PACX-1vTp9a6/.test(s)?s:SHEET_URL};
 const W=()=>V[P.lang]||[];
 const pf=k=>{const o=P.pf[k]||(P.pf[k]={dir:"it-de",leks:[],cats:[],auto:false});if(!o.cats)o.cats=[];return o};
 const box=w=>((P.boxes[P.lang]||{})[w.id])||0;
@@ -204,20 +206,21 @@ function build(t){const rows=csv(t);if(!rows.length)return;
  let ix={l:0,w:1,d:2,k:3,c:4,a:5,h:6},h=rows[0].map(x=>x.toLowerCase().trim());
  if(h.some(x=>/sprache|language|wort|word/.test(x))){rows.shift();const f=(...n)=>{const i=h.findIndex(x=>n.some(y=>x.includes(y)));return i};
   ix={l:f("sprache","lang"),w:f("wort","word"),d:f("deutsch","german"),k:f("lektion","lesson","kapitel","unit"),c:f("kategorie","category"),a:f("audio"),h:f("hinweis","hint","erklärung")}}
- const nv=emptyV();
+ const nv=emptyV(),seen={};
+ /* Dasselbe Wort (gleiche Sprache, Wort und Bedeutung) noch einmal mit anderer Lektion → keine zweite Karte, nur zweite Lektion */
  for(const r of rows){const ks=langOf(r[ix.l]||""),w=(r[ix.w]||"").trim(),d=(r[ix.d]||"").trim();if(!ks.length||!w||!d)continue;
-  for(const lang of ks)nv[lang].push({id:hid(lang+"|"+w+"|"+d),it:w,de:d,lek:(ix.k>=0&&r[ix.k]||"").trim(),cat:(ix.c>=0&&r[ix.c]||"").trim(),audio:(ix.a>=0&&r[ix.a]||"").trim(),hint:(ix.h>=0&&r[ix.h]||"").trim()})}
+  for(const lang of ks){const id=hid(lang+"|"+w+"|"+d),lek=(ix.k>=0&&r[ix.k]||"").trim(),hint=(ix.h>=0&&r[ix.h]||"").trim(),o=seen[id];
+   if(o){if(lek&&lek!==o.lek)o.lek2=lek;if(!o.hint&&hint)o.hint=hint;continue}
+   nv[lang].push(seen[id]={id,it:w,de:d,lek,cat:(ix.c>=0&&r[ix.c]||"").trim(),audio:(ix.a>=0&&r[ix.a]||"").trim(),hint})}}
  V=nv}
-/* Zusatzliste des Lerncoachs (vokabeln/extra.csv): wird zu den Vokabeln aus der Tabelle dazugefügt */
-function addExtra(t){if(!t)return;const keep=V;build(t);const ex=V;V=keep;for(const k of Object.keys(ex)){V[k]=V[k]||[];const have=new Map(V[k].map(w=>[w.id,w]));for(const w of ex[k]){const o=have.get(w.id);if(o){if(o.lek!==w.lek)o.lek2=w.lek;if(!o.hint&&w.hint)o.hint=w.hint}else V[k].push(w)}}}
 let errD="";
 function fixUrl(u){u=u.trim();let m=u.match(/^(https:\/\/docs\.google\.com\/spreadsheets\/d\/e\/[^\/?#]+)\/pub(html)?(\?.*)?$/);if(m&&!/output=csv/.test(u)){const g=(u.match(/gid=(\d+)/)||[])[1];return m[1]+"/pub?output=csv"+(g?"&gid="+g:"")}return u}
 async function load(){stat="lädt";render();let t=null;const u=SHEET();
  errD="";
- if(u){try{const url=fixUrl(u);const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("Antwort "+r.status);t=await r.text();if(/^\s*<(!doctype|html)/i.test(t))throw new Error("Die Adresse liefert eine Webseite statt CSV. Bitte „Kommagetrennte Werte (.csv)“ wählen und den neuen Link verwenden.");ls("vt-vcache",t);stat="aktuell"}catch(e){stat="offline";errD=(e&&e.message&&!/^Failed to fetch|Load failed|NetworkError/i.test(e.message))?e.message:"Die Tabelle konnte nicht abgerufen werden (Link falsch, Tabelle nicht veröffentlicht oder keine Internetverbindung)."}}else stat="keine";
+ if(u){try{const url=fixUrl(u);const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error("Antwort "+r.status);t=await r.text();if(/^\s*<(!doctype|html)/i.test(t))throw new Error("Die Adresse liefert eine Webseite statt CSV. Bitte „Kommagetrennte Werte (.csv)“ wählen und den neuen Link verwenden.");ls("vt-vcache",t);stat="aktuell"}catch(e){stat="offline";errD=(e&&e.message&&!/^Failed to fetch|Load failed|NetworkError/i.test(e.message))?e.message:"Keine Internetverbindung."}}else stat="keine";
  if(t===null)t=ls("vt-vcache");
  if(t){build(t);if(stat==="keine")stat="offline"}
- if(t||ls("vt-xcache")){let x=null;try{const r=await fetch("extra.csv",{cache:"no-store"});if(r.ok){x=await r.text();ls("vt-xcache",x)}}catch(e){}addExtra(x||ls("vt-xcache"))}
+ try{localStorage.removeItem("vt-xcache")}catch(e){}
  start();render()}
 async function init(){
  if(!KID&&location.protocol!=="file:"&&!QS.has("alle")){chooser();return}
@@ -336,7 +339,7 @@ function stk(p){const c=[0,0,0,0,0];p.forEach(w=>c[box(w)]++);const n=p.length||
 function nextDue(p){let m=Infinity;for(const w of p){const d=dueD(w);if(d!=null&&d>today()&&d<m)m=d}if(m===Infinity)return"";
  const n=p.filter(w=>dueD(w)===m).length,t=m-today();return `${t===1?"Morgen":"In "+t+" Tagen"} ${n===1?"ist 1 Wort":"sind "+n+" Wörter"} wieder dran.`}
 function lernen(){
- if(!W().length)return `<p class="empty">${stat==="keine"?"Noch keine Tabelle verbunden. Trage den Tabellen-Link im Tab „Vokabeln“ ein.":"Noch keine Vokabeln für "+L[P.lang].n+" in der Tabelle."}</p>`;
+ if(!W().length)return `<p class="empty">${stat==="keine"?"Noch keine Tabelle verbunden. Trage den Tabellen-Link im Tab „Vokabeln“ ein.":"Noch keine Vokabeln für "+L[P.lang].n+" in der Vokabelliste."}</p>`;
  const grp=(t,items,sel,tg,cl)=>items.length?`<div class="lab">${t}, mehrere wählbar</div><div class="chips"><button class="chip${sel.length?"":" on"}" onclick="${cl}()">Alle</button>${items.map((l,i)=>`<button class="chip${sel.includes(l)?" on":""}" onclick="${tg}(${i})">${esc(l)}</button>`).join("")}</div>`:"",lo=grp("Unit / Lektion",lekList(),S.leks,"toggleLek","clearLeks")+grp("Kategorie",catList(),S.cats,"toggleCat","clearCats");
  const p=pool();
  let rest=`${p.length?`<div class="lab">Fortschritt in dieser Auswahl</div>${stk(p)}`:""}<div class="bar"><label>Richtung<select onchange="setDir(this.value)"><option value="it-de"${S.dir==="it-de"?" selected":""}>${sn(P.lang)} → Deutsch</option><option value="de-it"${S.dir==="de-it"?" selected":""}>Deutsch → ${sn(P.lang)}</option></select></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" ${S.auto?"checked":""} onchange="S.auto=this.checked;saveP()" style="width:auto"> Automatisch vorlesen</label></div>`;
@@ -370,9 +373,8 @@ function importP(inp){const f=inp.files[0];if(!f)return;const r=new FileReader()
   if(KID){const keep=KIDS[KID].langs;for(const f of["pf","boxes","due","miss","known","ts"])if(q[f])for(const k of Object.keys(q[f]))if(!keep.includes(k))delete q[f][k];delete q.lang;delete q.name}
   P=KID?mergeP(P,q):Object.assign({lang:"it",pf:{},boxes:{},due:{},miss:{},known:{}},q);if(!P.due)P.due={};if(!P.miss)P.miss={};if(!P.known)P.known={};if(!L[P.lang]||(KID&&!kidLangs().includes(P.lang)))P.lang=kidLangs()[0];S=pf(P.lang);saveP();start();msg=KID?"Lernstand übernommen und mit dem bisherigen zusammengeführt. Er wird jetzt auch in die Cloud übertragen.":"Lernstand geladen."}catch(e){msg="Die Datei passt nicht. Bitte eine Sicherung aus dem Vokabeltrainer wählen."}render()};r.readAsText(f)}
 function vokabeln(){
- const st={lädt:"Vokabeln werden geladen …",aktuell:"Vokabeln sind aktuell.",offline:"Keine Verbindung zur Tabelle. "+errD+" Es wird der zuletzt geladene Stand verwendet.",keine:"Noch keine Tabelle verbunden."}[stat]||"";
- let h=`<p class="note">${st}</p><div class="row" style="margin-top:0"><button class="b yes" onclick="load()">Vokabeln aktualisieren</button></div>
- <details><summary>Tabelle verbinden</summary><div class="bar" style="margin-top:8px"><label>Link zur veröffentlichten Tabelle (CSV)<input type="text" id="sheeturl" value="${esc(ls("vt-sheet")||"")}" placeholder="${esc(SHEET_URL||"https://docs.google.com/spreadsheets/d/e/…/pub?output=csv")}"></label><button class="sm" onclick="setSheet()">Speichern und laden</button></div></details>`;
+ const st={lädt:"Vokabeln werden geladen …",aktuell:"Vokabeln sind aktuell.",offline:"Die Vokabelliste konnte gerade nicht geladen werden. "+errD+" Es wird der zuletzt geladene Stand verwendet.",keine:"Noch keine Tabelle verbunden."}[stat]||"";
+ let h=`<p class="note">${st}</p><div class="row" style="margin-top:0"><button class="b yes" onclick="load()">Vokabeln aktualisieren</button></div>`;
  if(msg)h+=`<p class="msg">${esc(msg)}</p>`;
  const ws=W();
  if(ws.length){
