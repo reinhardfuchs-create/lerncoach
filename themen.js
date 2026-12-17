@@ -2,7 +2,7 @@
    Neue Lernthemen hier eintragen. Jede Lernseite liegt als eigene Datei im Ordner „themen/“.
    kind: lorenz | elsa · fach: Schlüssel aus „faecher“ · datum: Test/Schularbeit (JJJJ-MM-TT) */
 window.LERNCOACH = {
-  stand: "2026-12-14",
+  stand: "2026-12-17",
   kinder: [
     { id: "lorenz", name: "Lorenz", farbe: "#0e4a6e", faecher: ["geografie", "physik", "mathematik", "englisch", "italienisch", "deutsch"] },
     { id: "elsa",   name: "Elsa",   farbe: "#9a2f5a", faecher: ["mathematik", "englisch", "franzoesisch", "deutsch", "geografie", "geschichte"] }
@@ -18,6 +18,30 @@ window.LERNCOACH = {
     deutsch:      { name: "Deutsch",      kurz: "D"  }
   },
   themen: [
+    {
+      id: "lorenz-deutsch-inhaltsangabe",
+      kind: "lorenz",
+      fach: "deutsch",
+      titel: "Deutsch-Schularbeit: Inhaltsangabe",
+      art: "Schularbeit",
+      hinweis: "Merk dir die 4 K für den Hauptteil: Kette, Kurz, Konjunktionen, Konjunktiv, alles im Präsens. Einmal die Übungsgeschichte selbst zusammenfassen und mit der Musterlösung vergleichen.",
+      datei: "themen/lorenz-deutsch-inhaltsangabe.html",
+      kurz: "Inhaltsangabe zu einer Kurzgeschichte (ca. 250 Wörter): genau lesen in 3 Durchgängen, Hauptteil-Rezept in 5 Schritten, Streuselschnecke zerlegt, Wortkiste, Übungsgeschichte mit Musterlösung, Übungen, Beistriche, Fachbegriffe, Textbausteine und Probetest.",
+      kapitel: [
+        ["ueberblick", "Überblick", "Einleitung, Hauptteil, Schluss"],
+        ["lesen", "Genau lesen", "3 Durchgänge, Sinnabschnitte, markieren, Pointe"],
+        ["rezept", "Hauptteil-Rezept", "5 Schritte und die 4 K"],
+        ["beispiel", "Beispiel Streuselschnecke", "Gerüst und Sätze nebeneinander"],
+        ["wortkiste", "Wortkiste", "Verbindungswörter und Satzanfänge"],
+        ["geschichte", "Übungsgeschichte", "„Der Fensterplatz“ mit Musterlösung"],
+        ["uebungen", "Übungen", "Verbindungswörter, indirekte Rede, Hauptteil ja oder nein"],
+        ["beistrich", "Beistriche", "6 Regeln mit Übung"],
+        ["begriffe", "Fachbegriffe", "18 Karteikarten zur Erzähltextanalyse"],
+        ["bausteine", "Textbausteine", "die Lücken vom Arbeitsblatt ausgefüllt"],
+        ["plan", "Plan für die Schularbeit", "Zeiteinteilung und Checkliste"],
+        ["test", "Probetest", "12 Zufallsfragen"]
+      ]
+    },
     {
       id: "lorenz-italienisch-fragewoerter-verben",
       kind: "lorenz",

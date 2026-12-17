@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch: Inhaltsangabe – Lerncoach</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Lorenz | Deutsch: Inhaltsangabe (Schularbeit)
+   VOICE: ruhig, klar, ermutigend; ein System (die 4 K) statt vieler Merkhilfen
+   IDEA: der Hauptteil als Kette aus Handlungsschritten und Verbindungswörtern
+   COLOUR and TYPE: Lorenz-Blau, Gelb als Textmarker-Akzent; Barlow Condensed + Source Sans 3 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1720);--ink:light-dark(#0f1c26,#e7eef3);--mute:light-dark(#4c5d69,#9db0bd);--sea:light-dark(#0e4a6e,#7cc0e8);--seabg:light-dark(#0e4a6e,#0f2f45);--tint:light-dark(#eaf3f9,#132634);--line:light-dark(#cfdde6,#25404f);--red:light-dark(#c8323a,#ff7a7f);--grn:light-dark(#1f7a45,#6fd3a0);--ok:light-dark(#1d7a4c,#6fd3a0);--card:light-dark(#ffffff,#10212c);--paper:light-dark(#fbf4e4,#2b2414);--paperline:light-dark(#d9b96a,#8a7337)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+h1,h2,h3,h4{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,58px)}h2{font-size:clamp(30px,4vw,42px);color:var(--sea)}h3{font-size:24px;margin:22px 0 8px}h4{font-size:20px;margin:14px 0 4px}
+a{color:var(--sea)}p{margin:8px 0}
+.topbar{padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600}.topbar a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.flag{height:8px;background:linear-gradient(90deg,#1f8a4c 0 33.3%,#fff 33.3% 66.6%,#c8323a 66.6%)}
+.hero{background:var(--seabg);color:#fff;padding:clamp(24px,4vw,52px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero p{max-width:60ch;color:#dbe9f3}
+.hero .pill{display:inline-block;background:#fff;color:#0e4a6e;border-radius:999px;padding:6px 14px;font-weight:700;margin-top:10px}
+.bubbles{display:grid;gap:10px}
+.bub{background:#fff;color:#0f1c26;border-radius:18px;padding:10px 16px;max-width:85%;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.bub small{display:block;font-weight:400;color:#4c5d69}
+.bub.r{justify-self:end;background:#e9f6ee;border-bottom-right-radius:4px}.bub.l{border-bottom-left-radius:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--sea);color:var(--sea)}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.in{max-width:900px;margin:0 auto}
+.lead{font-size:19px;max-width:70ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--sea)}
+td.it{font-weight:700;color:var(--sea);white-space:nowrap}
+.say{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-width:40px;min-height:40px;cursor:pointer}
+.merk{background:var(--paper);border:2px solid var(--paperline);border-radius:12px;padding:12px 18px;margin:16px 0}
+.merk h4{margin-top:0;color:light-dark(#7a5a10,#e8c66a)}.merk h4::before{content:"💡 "}
+.trap{background:color-mix(in srgb,var(--red) 9%,var(--card));border-left:6px solid var(--red);border-radius:0 12px 12px 0;padding:10px 16px;margin:16px 0}
+.trap h4{margin-top:0;color:var(--red)}.trap h4::before{content:"⚠️ "}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.panel h4{margin-top:0}
+.conj{width:100%;font-size:17px}
+.conj td{padding:5px 8px}
+.conj .e{color:var(--red);font-weight:700}
+.conj .s{color:var(--mute)}
+.vcard{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.vcard h4{margin:0;color:var(--sea);font-size:22px}
+.vcard .de{color:var(--mute);font-size:15px}
+.vcard p{margin:6px 0 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ex{background:var(--card);border:2.5px solid var(--sea);border-radius:14px;padding:14px 18px;margin-top:14px}
+.ex .q{font:700 clamp(22px,3.5vw,28px)/1.25 "Barlow Condensed",sans-serif;margin:6px 0}
+.ex .hint{color:var(--mute);font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bank button,.btn{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--tint);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.bank button.r{background:var(--ok);color:#fff;border-color:var(--ok)}.bank button.w{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.p{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+input.ans{font:600 20px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:48px;width:min(260px,100%)}
+input.ans.r{border-color:var(--ok)}input.ans.w{border-color:var(--red)}
+.acc{display:flex;gap:4px}.acc button{min-width:44px}
+.fb{min-height:1.6em;font-weight:600;margin-top:8px}.fb.good{color:var(--ok)}.fb.bad{color:var(--red)}
+.stat{color:var(--mute);font-size:15px}
+.tbl input{font:600 17px "Source Sans 3",sans-serif;width:100%;max-width:180px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px}
+.tbl input.r{border-color:var(--ok)}.tbl input.w{border-color:var(--red)}
+.tips{counter-reset:t;list-style:none;padding:0;margin:10px 0}
+.tips li{counter-increment:t;position:relative;padding:8px 0 8px 46px}
+.tips li::before{content:counter(t);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:var(--grn);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.qq{margin:16px 0 0}.qq p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opts button{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.opts button.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.exp{margin:6px 0 0;font-size:16px;color:var(--mute)}
+.score{font:700 22px "Barlow Condensed",sans-serif;color:var(--sea);margin-top:14px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.two,.three{grid-template-columns:1fr}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:700;color:var(--sea)}}
+
+.kk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kk div{background:#fff;color:#0f1c26;border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(0,0,0,.18);font:700 22px "Barlow Condensed",sans-serif}
+.kk div b{color:#c8323a;font-size:30px}.kk small{display:block;font:400 15px "Source Sans 3",sans-serif;color:#4c5d69}
+.kknote{grid-column:1/-1;margin:0;color:#dbe9f3}
+.wc{font:400 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.panel.hl{border-color:var(--sea);border-width:2.5px}
+.mk{padding:0 6px;border-radius:4px;color:#0f1c26}.mk.y{background:#ffe766}.mk.g{background:#a8e6b8}
+mark.cj{background:light-dark(#ffe766,#5a4b00);color:inherit;border-radius:3px;padding:0 2px}
+.steps{display:grid;gap:10px;margin-top:10px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.step>b{width:40px;height:40px;border-radius:50%;background:var(--sea);color:var(--bg);display:grid;place-items:center;font:700 22px "Barlow Condensed",sans-serif}
+.step h4{margin:2px 0 2px}.step p{margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.cl{background:var(--seabg);color:#fff;border-radius:12px;padding:10px 14px;font:700 20px "Barlow Condensed",sans-serif;flex:1 1 140px}
+.cl small{display:block;font:400 14px "Source Sans 3",sans-serif;color:#dbe9f3}
+.ar{font-weight:700;color:var(--sea);font-size:14px;text-align:center;flex:0 1 auto}.ar::after{content:" →"}
+td.no{color:var(--red)}td.yes{color:var(--ok)}
+.bsp td:first-child{font-weight:700;white-space:nowrap}
+.kiste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.kb{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--sea);border-radius:12px;padding:10px 14px}
+.kb h4{margin:0}.kb h4 small{font:400 14px "Source Sans 3",sans-serif;color:var(--mute)}.kb p{margin:6px 0 0;font-weight:600}
+.story{background:var(--paper);border:2px solid var(--paperline);border-radius:12px;padding:16px 22px;margin:14px 0;font-family:Georgia,serif;font-size:17px;line-height:1.7}
+.story h3{margin-top:0;font-family:Georgia,serif}
+details.sol{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}
+details.sol summary{font-weight:700;cursor:pointer;min-height:36px;color:var(--sea)}
+.muster .part{font:700 18px "Barlow Condensed",sans-serif;color:var(--sea);margin:14px 0 2px}
+.orow{grid-template-columns:repeat(2,minmax(0,140px))}
+.ord{display:grid;gap:8px}
+.ord button{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;cursor:pointer}
+.ord button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));order:-1}.ord button.w{border-color:var(--red)}
+.ord .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok);color:var(--bg);font-weight:700;margin-right:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.rule{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.rule>b{width:32px;height:32px;border-radius:50%;background:var(--sea);color:var(--bg);display:grid;place-items:center}
+.rule p{margin:0}b.c{color:var(--red);font-size:1.3em}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.fc{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;min-height:110px;cursor:pointer;text-align:left}
+.fc b{display:block;font:700 22px "Barlow Condensed",sans-serif;color:var(--sea)}.fc span{display:none;margin-top:6px}
+.fc.on{border-color:var(--sea);background:var(--tint)}.fc.on span{display:block}
+.lk li{margin:6px 0}.lk u{text-decoration:none;background:light-dark(#ffe766,#5a4b00);padding:0 3px;border-radius:3px;font-weight:600}
+.timeline{display:flex;gap:4px;margin:12px 0}
+.tl{flex:var(--w) 1 0;background:var(--tint);border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+.tl b{display:block;font:700 20px "Barlow Condensed",sans-serif;color:var(--sea)}
+.check{list-style:none;padding:0}.check li{margin:4px 0}.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+@media(max-width:760px){.timeline{flex-direction:column}.kk div{font-size:20px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="topbar"><a href="../index.html#lorenz/deutsch">← Lerncoach › Lorenz › Deutsch</a></div>
+<header class="hero">
+ <div>
+  <h1>Inhaltsangabe: So schreibst du den Hauptteil</h1>
+  <p>Bei der Schularbeit liest du eine Kurzgeschichte und schreibst dazu eine Inhaltsangabe mit etwa 250 Wörtern. Der Hauptteil ist kein Hexenwerk: Er ist eine <b>Kette</b>. Du suchst die wichtigsten Handlungsschritte und hängst sie mit den richtigen Verbindungswörtern aneinander. Hier lernst du, wie das geht, Schritt für Schritt.</p>
+  <span class="pill">Merk dir nur eins: die 4 K 🔗</span>
+ </div>
+ <div class="kk" aria-label="Die 4 K des Hauptteils">
+  <div><b>K</b>ette<small>Handlungsschritte der Reihe nach</small></div>
+  <div><b>K</b>urz<small>nur das Wichtige, keine Details</small></div>
+  <div><b>K</b>onjunktionen<small>weil, obwohl, sodass, um … zu</small></div>
+  <div><b>K</b>onjunktiv<small>indirekte Rede statt Zitate</small></div>
+  <p class="kknote">… und alles im <b>Präsens</b>.</p>
+ </div>
+</header>
+<nav aria-label="Kapitel"><div class="scroll">
+ <a href="#ueberblick">1 Überblick</a><a href="#lesen">2 Genau lesen</a><a href="#rezept">3 Hauptteil-Rezept</a><a href="#beispiel">4 Beispiel Streuselschnecke</a><a href="#wortkiste">5 Wortkiste</a><a href="#geschichte">6 Übungsgeschichte</a><a href="#uebungen">7 Übungen</a><a href="#beistrich">8 Beistriche</a><a href="#begriffe">9 Fachbegriffe</a><a href="#bausteine">10 Textbausteine</a><a href="#plan">11 Plan für die Schularbeit</a><a href="#test">12 Probetest</a>
+</div></nav>
+
+<section id="ueberblick"><div class="in">
+ <h2>1. Überblick: Was ist eine Inhaltsangabe?</h2>
+ <p class="lead">Eine Inhaltsangabe erzählt das Wesentliche einer Geschichte so, dass jemand sie versteht, <b>ohne die Geschichte gelesen zu haben</b>. Sachlich, in eigenen Worten, im Präsens.</p>
+ <div class="three">
+  <div class="panel"><h4>Einleitung <span class="wc">ca. 40 Wörter</span></h4><p><b>TATE + Thema</b> in einem Satz: <b>T</b>itel, <b>A</b>utor/in, <b>T</b>extsorte, <b>E</b>rscheinungsjahr. Dazu: Worum geht es im Kern?</p></div>
+  <div class="panel hl"><h4>Hauptteil <span class="wc">ca. 150 Wörter</span></h4><p>Die Handlung in der richtigen Reihenfolge, <b>verdichtet</b> und <b>logisch verbunden</b>. Keine Meinung, keine direkte Rede.</p></div>
+  <div class="panel"><h4>Schluss <span class="wc">ca. 60 Wörter</span></h4><p><b>Wirkung</b> (berührt, weil …), <b>Fachbegriffe</b> (Ich-Erzähler, Pointe, Dingsymbol …) und <b>Absicht</b> des Autors oder der Autorin.</p></div>
+ </div>
+ <div class="merk"><h4>Merk dir</h4><p>Der Hauptteil ist die Hälfte der Arbeit und der Teil, bei dem man am meisten falsch machen kann. Darum geht es hier vor allem um ihn. Die Einleitung und den Schluss kannst du mit den <a href="#bausteine">Textbausteinen</a> fast auswendig schreiben.</p></div>
+</div></section>
+
+<section id="lesen"><div class="in">
+ <h2>2. Genau lesen: Der Hauptteil entsteht beim Lesen</h2>
+ <p class="lead">Wer gut liest, muss beim Schreiben nicht mehr nachdenken, was wichtig ist. Lies die Geschichte <b>dreimal</b>, jedes Mal mit einem anderen Auftrag.</p>
+ <ol class="tips">
+  <li><b>1. Durchgang: Überfliegen (2 Minuten).</b> Titel, Anfang und Ende lesen. Frag dich: Worum geht es vermutlich? Was könnte der Titel bedeuten? Ist das eine Kurzgeschichte?</li>
+  <li><b>2. Durchgang: Genau lesen mit Bleistift.</b> Langsam lesen. Ein <b>?</b> an jede Stelle, die du nicht verstehst, und danach klären. Am Ende beantwortest du am Rand die <b>W-Fragen</b>: Wer? Wo? Wann? Was passiert? Warum? Wie endet es?</li>
+  <li><b>3. Durchgang: Abschnitte und Markieren.</b> Teile den Text in <b>Sinnabschnitte</b> und schreib zu jedem eine <b>Zwischenüberschrift</b> an den Rand. Das sind schon deine Handlungsschritte für den Hauptteil!</li>
+ </ol>
+ <div class="two">
+  <div class="panel"><h4>✂️ Wo beginnt ein neuer Abschnitt?</h4><p>Wenn sich etwas ändert:</p><ul><li>die <b>Zeit</b> (am nächsten Tag, zwei Jahre später)</li><li>der <b>Ort</b> (im Krankenhaus, im Bus)</li><li>eine <b>Figur</b> kommt dazu oder geht</li><li>es passiert etwas <b>Neues</b> (Streit, Entscheidung, Überraschung)</li></ul></div>
+  <div class="panel"><h4>🖍️ Markieren mit zwei Farben</h4><ul><li><span class="mk y">Gelb</span> = was <b>passiert</b> (Handlung)</li><li><span class="mk g">Grün</span> = was <b>auffällt</b>: Gefühle, Wiederholungen, das Titelwort, besondere Gegenstände</li></ul><p>Gelb brauchst du für den Hauptteil, Grün für den Schluss. Markier sparsam: höchstens 2 bis 3 Stellen pro Absatz.</p></div>
+ </div>
+ <div class="trap"><h4>Pointen-Falle</h4><p>Kurzgeschichten haben oft eine überraschende Wende am Schluss (Pointe). Lies nach dem Ende <b>noch einmal den Titel und den Anfang</b>: Was verstehst du jetzt anders? Bei „Streuselschnecke“ erfährst du erst am Ende, dass der fremde Mann der Vater ist. Das gehört unbedingt in deine Inhaltsangabe!</p></div>
+ <div class="merk"><h4>Kurzgeschichte erkennen</h4><p>Unvermittelter Einstieg (es geht sofort los) | Alltagssituation | wenige Figuren | kurze Zeitspanne | Wendepunkt oder Pointe | oft offenes Ende | ein Gegenstand mit tieferer Bedeutung (Dingsymbol).</p></div>
+</div></section>
+
+<section id="rezept"><div class="in">
+ <h2>3. Hauptteil-Rezept in 5 Schritten</h2>
+ <p class="lead">So baust du den Hauptteil, wenn du nicht weißt, wie anfangen.</p>
+ <div class="steps">
+  <div class="step"><b>1</b><div><h4>Gerüst: 5 bis 7 Handlungsschritte</h4><p>Nimm deine Zwischenüberschriften vom Rand. Schreib sie untereinander auf dein Konzeptblatt, in Stichworten. Mehr als 7 werden zu viel.</p></div></div>
+  <div class="step"><b>2</b><div><h4>Pro Schritt ein bis zwei Sätze</h4><p>Jeder Satz beantwortet: <b>Wer tut was? Warum? Was folgt daraus?</b></p></div></div>
+  <div class="step"><b>3</b><div><h4>Verbinden statt aufzählen</h4><p>Jeder Satz bekommt ein Verbindungswort aus der <a href="#wortkiste">Wortkiste</a>: <i>weil, obwohl, sodass, um … zu, daraufhin, stattdessen</i>. Nicht: <i>und dann … und dann …</i></p></div></div>
+  <div class="step"><b>4</b><div><h4>In Absätze teilen</h4><p>Meist drei bis vier Absätze: <b>Ausgangslage</b> | <b>Entwicklung</b> | <b>Wendepunkt</b> | <b>Ende oder Pointe</b>.</p></div></div>
+  <div class="step"><b>5</b><div><h4>Check mit den 4 K</h4><p>Kette (Reihenfolge stimmt?) | Kurz (Details raus?) | Konjunktionen (abwechslungsreich?) | Konjunktiv (keine Zitate?) | alles im Präsens?</p></div></div>
+ </div>
+ <h3>Die Kette als Bild</h3>
+ <div class="chain" aria-label="Kette des Hauptteils">
+  <div class="cl">Ausgangslage<small>Wer? Wo? Was ist los?</small></div><span class="ar">obwohl | weil</span>
+  <div class="cl">Entwicklung<small>Was tun die Figuren?</small></div><span class="ar">daraufhin | sodass</span>
+  <div class="cl">Wendepunkt<small>Was ändert sich?</small></div><span class="ar">infolgedessen | stattdessen</span>
+  <div class="cl">Ende<small>Wie geht es aus? Pointe?</small></div>
+ </div>
+ <h3>Die 4 K genauer</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>K</th><th>So nicht</th><th>So schon</th></tr></thead>
+  <tbody>
+   <tr><td><b>Kette</b></td><td class="no">Zuerst das Ende erzählen, dann zurückspringen.</td><td class="yes">Handlungsschritte in zeitlicher Reihenfolge. Rückblenden ordnest du richtig ein.</td></tr>
+   <tr><td><b>Kurz</b></td><td class="no">Er trägt einen grauen Mantel und riecht nach Pfefferminz.</td><td class="yes">Nur, was man braucht, um die Handlung zu verstehen.</td></tr>
+   <tr><td><b>Konjunktionen</b></td><td class="no">Er wird krank. Und dann besucht sie ihn. Dann will er Morphium.</td><td class="yes">Als er schwer erkrankt, besucht sie ihn trotz der Fremdheit im Krankenhaus.</td></tr>
+   <tr><td><b>Konjunktiv</b></td><td class="no">Er sagt: „Ich möchte dich kennenlernen.“</td><td class="yes">Er sagt, er wolle sie kennenlernen. Oder: Er äußert den Wunsch, sie kennenzulernen.</td></tr>
+   <tr><td><b>Präsens</b></td><td class="no">Sie besuchte ihn im Krankenhaus.</td><td class="yes">Sie besucht ihn. Was vorher passiert ist: Perfekt („Nachdem er gebeten <b>hat</b>, …“).</td></tr>
+  </tbody>
+ </table></div>
+ <div class="merk"><h4>Profi-Trick: indirekte Rede vermeiden</h4><p>Statt Konjunktiv kannst du oft ein Nomen nehmen. „Er äußert den <b>Wunsch</b> nach Morphium.“ | „Sie <b>willigt</b> in ein Treffen <b>ein</b>.“ | „Er <b>bittet</b> um Streuselschnecken.“ Das klingt sachlich und erspart dir Konjunktiv-Fehler.</p></div>
+ <h3>Konjunktiv I in 30 Sekunden</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Direkt</th><th>Indirekt</th></tr></thead>
+  <tbody>
+   <tr><td>„Ich <b>bin</b> krank.“</td><td>Er sagt, er <b>sei</b> krank.</td></tr>
+   <tr><td>„Ich <b>habe</b> Hunger.“</td><td>Er sagt, er <b>habe</b> Hunger.</td></tr>
+   <tr><td>„Ich <b>komme</b> morgen.“</td><td>Sie sagt, sie <b>komme</b> am nächsten Tag.</td></tr>
+   <tr><td>„<b>Kannst</b> du mir helfen?“</td><td>Er fragt, <b>ob</b> sie ihm helfen <b>könne</b>.</td></tr>
+   <tr><td>„Wir <b>haben</b> keine Zeit.“</td><td>Sie sagen, sie <b>hätten</b> keine Zeit. (Konjunktiv I klingt wie normal → Konjunktiv II)</td></tr>
+  </tbody>
+ </table></div>
+ <p class="stat">Achte auch auf die Pronomen: ich → er/sie, du → sie/ihn, mein → sein/ihr, morgen → am nächsten Tag.</p>
+</div></section>
+
+<section id="beispiel"><div class="in">
+ <h2>4. Beispiel: Der Hauptteil von „Streuselschnecke“ zerlegt</h2>
+ <p class="lead">So habt ihr die Inhaltsangabe in der Klasse geschrieben. Links das Gerüst (Stichworte), rechts der fertige Satz. Die <mark class="cj">Verbindungswörter</mark> sind markiert.</p>
+ <div class="scroll"><table class="stack bsp">
+  <thead><tr><th>Handlungsschritt</th><th>Satz im Hauptteil</th></tr></thead>
+  <tbody>
+   <tr><td>1. Anruf eines Fremden</td><td>Der epische Text beginnt <mark class="cj">damit, dass</mark> die 14-jährige Ich-Erzählerin einen Anruf von einem ihr unbekannten Mann erhält, der sie kennenlernen möchte.</td></tr>
+   <tr><td>2. Zögern, dann Zusage</td><td><mark class="cj">Obwohl</mark> sie zunächst Unbehagen empfindet, willigt sie <mark class="cj">schließlich</mark> in ein Treffen ein.</td></tr>
+   <tr><td>3. Zwei Jahre Treffen</td><td><mark class="cj">Nach</mark> dem ersten persönlichen Kontakt in einem Berliner Kaffeehaus begegnen sich die beiden in den folgenden zwei Jahren regelmäßig. Sie gehen ins Kino, besuchen Restaurants und lernen einander allmählich besser kennen.</td></tr>
+   <tr><td>4. Freunde, Arbeit</td><td><mark class="cj">So</mark> trifft die Protagonistin <mark class="cj">nicht nur</mark> seine Freunde an, <mark class="cj">sondern</mark> begleitet ihn <mark class="cj">auch</mark> bei seiner Arbeit als Regisseur, von der sie <mark class="cj">allerdings</mark> nicht finanziell profitiert.</td></tr>
+   <tr><td>5. Krankheit, Besuch</td><td><mark class="cj">Als</mark> das Mädchen sechzehn Jahre alt ist, erkrankt der Mann schwer, <mark class="cj">woraufhin</mark> die Erzählerin ihn <mark class="cj">trotz</mark> andauernder Fremdheit im Krankenhaus besucht.</td></tr>
+   <tr><td>6. Morphium oder Kuchen</td><td>Dabei äußert er den Wunsch nach Morphium, das sie ihm <mark class="cj">jedoch</mark> nicht besorgt. <mark class="cj">Stattdessen</mark> fragt sie den Mann, ob sie ihm einen Kuchen backen solle. <mark class="cj">Nachdem</mark> er um Streuselschnecken gebeten <b>hat</b>, bringt sie ihm sein Lieblingsgebäck.</td></tr>
+   <tr><td>7. Tod und Pointe</td><td><mark class="cj">Kurz darauf</mark> stirbt der Mann, <mark class="cj">wodurch</mark> die Pointe eingeleitet wird: So erfährt der Leser oder die Leserin, dass es sich bei dem Fremden um den Vater der Ich-Erzählerin handelt.</td></tr>
+   <tr><td>8. Begräbnis</td><td><mark class="cj">Daraufhin</mark> besuchen die Protagonistin und ihre Schwester <mark class="cj">abschließend</mark> das Begräbnis des Vaters, <mark class="cj">ohne</mark> von ihrer Mutter begleitet <mark class="cj">zu</mark> werden.</td></tr>
+  </tbody>
+ </table></div>
+ <div class="two">
+  <div class="merk"><h4>Was dir auffallen soll</h4><ul><li>Fast jeder Satz hat ein Verbindungswort, und fast keines kommt zweimal vor.</li><li>Kein einziges „und dann“.</li><li>Keine direkte Rede: „äußert den Wunsch“, „fragt, ob sie … solle“.</li><li>Präsens, nur Vorzeitiges im Perfekt („gebeten hat“).</li></ul></div>
+  <div class="merk"><h4>Was weggelassen wurde</h4><p>Was im Kaffeehaus gegessen wurde, welche Filme sie gesehen haben, wie das Krankenhaus aussah. Alles Details, die man für die Handlung nicht braucht.</p></div>
+ </div>
+</div></section>
+
+<section id="wortkiste"><div class="in">
+ <h2>5. Wortkiste: Verbindungswörter für den Hauptteil</h2>
+ <p class="lead">Lern diese Kiste auswendig. Sie macht aus einer Aufzählung einen Hauptteil. Die Frage in der Klammer hilft dir, das richtige Wort zu finden.</p>
+ <div class="kiste">
+  <div class="kb"><h4>Begründung <small>(Warum?)</small></h4><p>weil | da | denn | deshalb | aus diesem Grund</p></div>
+  <div class="kb"><h4>Gegensatz <small>(Aber anders?)</small></h4><p>aber | jedoch | allerdings | stattdessen | während | hingegen</p></div>
+  <div class="kb"><h4>Folge <small>(Was passiert deshalb?)</small></h4><p>sodass | daher | folglich | infolgedessen | woraufhin | wodurch</p></div>
+  <div class="kb"><h4>Zweck <small>(Wozu?)</small></h4><p>um … zu | damit</p></div>
+  <div class="kb"><h4>Einräumung <small>(Trotzdem?)</small></h4><p>obwohl | trotz | dennoch | trotzdem</p></div>
+  <div class="kb"><h4>Zeit <small>(sparsam!)</small></h4><p>nachdem | als | während | daraufhin | kurz darauf | schließlich</p></div>
+ </div>
+ <h3>Satzanfänge, die immer passen</h3>
+ <div class="cards">
+  <div class="vcard"><p><b>Der Text beginnt damit, dass …</b></p></div>
+  <div class="vcard"><p><b>Im Verlauf der Handlung …</b></p></div>
+  <div class="vcard"><p><b>Obwohl …, …</b> (Verb gleich nach dem Komma)</p></div>
+  <div class="vcard"><p><b>Nachdem … hat, …</b></p></div>
+  <div class="vcard"><p><b>Infolgedessen …</b></p></div>
+  <div class="vcard"><p><b>Stattdessen …</b></p></div>
+  <div class="vcard"><p><b>Als sich herausstellt, dass …, …</b></p></div>
+  <div class="vcard"><p><b>Die Handlung endet damit, dass …</b></p></div>
+ </div>
+</div></section>
+
+<section id="geschichte"><div class="in">
+ <h2>6. Übungsgeschichte: „Der Fensterplatz“</h2>
+ <p class="lead">Eine kurze Geschichte zum Üben, extra für dich geschrieben. Lies sie mit den drei Durchgängen aus Kapitel 2. Dann bau den Hauptteil selbst und vergleiche mit der Musterlösung.</p>
+ <article class="story">
+  <h3>Der Fensterplatz</h3>
+  <p>Um 7.09 Uhr stieg der alte Mann wieder ein. Ich wusste es, bevor ich ihn sah, denn er roch nach Pfefferminz und nassem Mantel. Er ging an allen leeren Sitzen vorbei und blieb vor meinem stehen. Fensterplatz, vorletzte Reihe, links. Mein Platz.</p>
+  <p>„Darf ich?“, fragte er, wie jeden Morgen.</p>
+  <p>Ich nahm die Kopfhörer nicht ab und rutschte zur Seite. Seit drei Wochen ging das so. Es gab vierzig andere Plätze im Bus, aber er wollte genau diesen.</p>
+  <p>Am Freitag reichte es mir. Ich blieb sitzen und sah ihn nicht an. „Es ist alles frei“, sagte ich.</p>
+  <p>Er nickte, als hätte er das erwartet. Dann setzte er sich neben mich, ganz vorsichtig. „Um 7.14 Uhr fahren wir am Haus Sonnhang vorbei“, sagte er leise. „Dritter Stock, viertes Fenster. Dort wohnt meine Frau, seit sie mich nicht mehr erkennt. Aber das Winken, das erkennt sie.“</p>
+  <p>Ich wusste nicht, was ich sagen sollte. Also sagte ich nichts. Um 7.14 Uhr beugte er sich über mich und hob die Hand. Hinter dem vierten Fenster im dritten Stock bewegte sich etwas Weißes. Eine Hand, vielleicht auch nur ein Vorhang.</p>
+  <p>Am Montag ließ ich den Fensterplatz frei. Am Dienstag auch. Wir redeten nicht viel. Er bot mir Pfefferminzbonbons an, und ich nahm eins. Einmal erzählte er, dass er und seine Frau früher mit genau diesem Bus zur Arbeit gefahren waren, jeden Tag, vierzig Jahre lang.</p>
+  <p>Im März kam er drei Tage lang nicht. Am vierten Tag setzte ich mich ans Fenster. Um 7.14 Uhr sah ich hinauf, dritter Stock, viertes Fenster. Der Vorhang bewegte sich.</p>
+  <p>Ich hob die Hand.</p>
+ </article>
+ <details class="sol"><summary>Schritt 1: Sinnabschnitte und Zwischenüberschriften (erst selbst probieren!)</summary>
+  <ol><li><b>Der Fremde auf „meinem“ Platz:</b> Ein alter Mann will jeden Morgen den Fensterplatz des Erzählers, der Erzähler ist genervt.</li><li><b>Der Erzähler wehrt sich:</b> Am Freitag bleibt er sitzen und weist auf die freien Plätze hin.</li><li><b>Wendepunkt, die Erklärung:</b> Die Frau des Mannes wohnt im Heim an der Strecke, erkennt ihn nicht mehr, reagiert aber auf sein Winken.</li><li><b>Annäherung:</b> Der Erzähler lässt den Platz frei, die beiden kommen sich näher, er erfährt die Vorgeschichte.</li><li><b>Offenes Ende:</b> Der Mann bleibt aus, der Erzähler winkt an seiner Stelle.</li></ol>
+ </details>
+ <details class="sol"><summary>Schritt 2: Reihenfolge üben (Handlungsschritte ordnen)</summary>
+  <p>Tipp die Handlungsschritte in der richtigen Reihenfolge an.</p>
+  <div class="ex" id="ox"></div>
+ </details>
+ <details class="sol"><summary>Schritt 3: Musterlösung der ganzen Inhaltsangabe (ca. 250 Wörter)</summary>
+  <div class="muster">
+   <p class="part">Einleitung</p>
+   <p>„Der Fensterplatz“, eine Kurzgeschichte aus dem Lerncoach, handelt von einem Jugendlichen, der durch die Begegnung mit einem alten Mann erkennt, dass hinter scheinbar lästigem Verhalten eine berührende Geschichte stecken kann.</p>
+   <p class="part">Hauptteil</p>
+   <p>Der epische Text beginnt <mark class="cj">damit, dass</mark> sich ein jugendlicher Ich-Erzähler über einen alten Mann ärgert, der jeden Morgen im Bus genau seinen Fensterplatz beansprucht, <mark class="cj">obwohl</mark> viele andere Sitze frei sind. <mark class="cj">Weil</mark> ihm dieses Verhalten seit Wochen missfällt, weigert er sich eines Tages, den Platz zu räumen, und weist den Mann auf die freien Sitze hin.</p>
+   <p><mark class="cj">Daraufhin</mark> setzt sich der Mann neben ihn und erklärt, seine Frau wohne in einem Heim an der Strecke. <mark class="cj">Obwohl</mark> sie ihn nicht mehr erkenne, reagiere sie auf sein tägliches Winken. <mark class="cj">Tatsächlich</mark> bemerkt der Erzähler, <mark class="cj">als</mark> der Bus am Heim vorbeifährt, eine Bewegung hinter dem Fenster.</p>
+   <p><mark class="cj">Infolgedessen</mark> lässt der Jugendliche den Fensterplatz von nun an frei, <mark class="cj">sodass</mark> sich zwischen den beiden eine stille Bekanntschaft entwickelt. <mark class="cj">Dabei</mark> erfährt er, dass das Ehepaar früher jahrzehntelang mit diesem Bus zur Arbeit gefahren ist.</p>
+   <p><mark class="cj">Als</mark> der alte Mann mehrere Tage nicht erscheint, setzt sich der Erzähler selbst ans Fenster, <mark class="cj">um</mark> an seiner Stelle der Frau <mark class="cj">zu</mark> winken. Die Geschichte endet offen, <mark class="cj">sodass</mark> unklar bleibt, warum der Mann fehlt.</p>
+   <p class="part">Schluss</p>
+   <p>Die Erzählung berührt, weil sich aus einem kleinen Ärgernis eine stille Verbindung zwischen zwei Fremden entwickelt. Auffallend sind der unvermittelte Einstieg und die Ich-Erzählung aus einer anfangs genervten Innensicht, die sich mit dem Wendepunkt verändert. Der Fensterplatz wird dabei zum Dingsymbol für Rücksicht und Treue. Mit der Geschichte weist der Autor darauf hin, dass man Menschen nicht vorschnell beurteilen sollte.</p>
+  </div>
+  <p class="stat">Vergleiche mit deinem Text: Hast du dieselben Schritte? Fehlt etwas Wichtiges? Hast du Details drin, die man nicht braucht (Pfefferminz, 7.14 Uhr, Kopfhörer)?</p>
+ </details>
+</div></section>
+
+<section id="uebungen"><div class="in">
+ <h2>7. Übungen</h2>
+ <h3>a) Das passende Verbindungswort</h3>
+ <p class="lead">Welches Wort passt? Jedes Mal 8 neue Sätze.</p>
+ <button class="btn p" type="button" data-run="kon">Neue Runde</button>
+ <div id="kon"></div>
+ <h3>b) Direkte Rede → indirekte Rede</h3>
+ <p class="lead">Welche Umformung ist richtig?</p>
+ <button class="btn p" type="button" data-run="ind">Neue Runde</button>
+ <div id="ind"></div>
+ <h3>c) Gehört der Satz in den Hauptteil?</h3>
+ <p class="lead">Ja oder nein? Die Begründung zeigt dir, welches K verletzt ist.</p>
+ <button class="btn p" type="button" data-run="hpt">Neue Runde</button>
+ <div id="hpt"></div>
+</div></section>
+
+<section id="beistrich"><div class="in">
+ <h2>8. Beistriche: Die 6 Regeln, die du brauchst</h2>
+ <p class="lead">In einer Inhaltsangabe mit vielen Verbindungswörtern kommen ständig Nebensätze vor. Diese Regeln decken fast alles ab.</p>
+ <div class="rules">
+  <div class="rule"><b>1</b><p><b>Vor Nebensätzen:</b> vor <i>weil, obwohl, dass, damit, sodass, nachdem, als, ob, während, der/die/das</i> (Relativsatz).<br><span class="stat">Sie willigt ein<b class="c">,</b> obwohl sie Unbehagen empfindet.</span></p></div>
+  <div class="rule"><b>2</b><p><b>Nebensatz vorne:</b> Komma nach dem Nebensatz, dann kommt gleich das Verb.<br><span class="stat">Nachdem er gebeten hat<b class="c">,</b> bringt sie ihm das Gebäck.</span></p></div>
+  <div class="rule"><b>3</b><p><b>Eingeschoben:</b> Komma vorne <b>und</b> hinten.<br><span class="stat">Der Mann<b class="c">,</b> der jeden Morgen einsteigt<b class="c">,</b> will den Fensterplatz.</span></p></div>
+  <div class="rule"><b>4</b><p><b>um … zu, ohne … zu, statt … zu:</b> immer Komma.<br><span class="stat">Er setzt sich ans Fenster<b class="c">,</b> um zu winken.</span></p></div>
+  <div class="rule"><b>5</b><p><b>Vor aber, jedoch, sondern:</b> Komma.<br><span class="stat">Er will Morphium<b class="c">,</b> aber sie besorgt es nicht.</span></p></div>
+  <div class="rule"><b>6</b><p><b>Aufzählung:</b> Komma zwischen den Teilen, aber <b>nicht vor und/oder</b>.<br><span class="stat">Sie gehen ins Kino<b class="c">,</b> besuchen Restaurants und lernen einander kennen.</span></p></div>
+ </div>
+ <div class="merk"><h4>Bonus für die Einleitung</h4><p>Beifügung (Apposition) in der Einleitung: Komma vorne und hinten. „Streuselschnecke“<b class="c">,</b> eine Kurzgeschichte von Julia Franck<b class="c">,</b> handelt von …</p></div>
+ <h3>Übung: Welcher Satz ist richtig?</h3>
+ <button class="btn p" type="button" data-run="kom">Neue Runde</button>
+ <div id="kom"></div>
+</div></section>
+
+<section id="begriffe"><div class="in">
+ <h2>9. Fachbegriffe der Erzähltextanalyse</h2>
+ <p class="lead">Die brauchst du für den Schluss. Tipp eine Karte an, dann siehst du die Erklärung. Zwei bis drei Begriffe pro Inhaltsangabe reichen.</p>
+ <div class="flip" id="fl"></div>
+</div></section>
+
+<section id="bausteine"><div class="in">
+ <h2>10. Deine Textbausteine, ausgefüllt</h2>
+ <p class="lead">So könnten die Lücken auf deinem Arbeitsblatt lauten. Vergleiche mit deiner Mitschrift: Wenn eure Lehrerin andere Wörter verwendet hat, gelten ihre.</p>
+ <h3>Einleitung</h3>
+ <ul class="lk">
+  <li>In der 1964 <u>erschienenen</u> Kurzgeschichte „…“ <u>beschreibt / thematisiert</u> der Autor oder die Autorin den Gewissenskonflikt eines Vertreters, der …</li>
+  <li>„Das Fenstertheater“, eine <u>Kurzgeschichte</u> von <u>Ilse Aichinger</u>, handelt <u>von</u> (nicht über!) …</li>
+ </ul>
+ <h3>Hauptteil</h3>
+ <ul class="lk">
+  <li>Ich gebe den <u>Inhalt</u> in zeitlich geordneten Handlungsschritten (= <u>Plot</u>) wieder. Dafür habe ich zuvor die <u>W-Fragen</u> beantwortet, <u>Zwischenüberschriften / Randnotizen</u> am Rand angeführt und <u>Schlüsselwörter</u> im Text markiert.</li>
+  <li>Um logische Zusammenhänge herzustellen, verwende ich abwechslungsreiche <u>Verknüpfungen (Konjunktionen)</u>: Begründung <u>weil, da, deshalb</u> | Gegensatz <u>jedoch, stattdessen</u> | Folge <u>sodass, woraufhin</u> | Zweck <u>um … zu, damit</u> | Einräumung <u>obwohl, trotz</u>.</li>
+  <li>Ich schreibe <u>sachlich</u> und in <u>eigenen</u> Worten (nicht vom Text ab!).</li>
+  <li>Tempusform = <u>Präsens</u> (für Vorzeitiges verwende ich das <u>Perfekt</u>).</li>
+  <li><u>Keine</u> Details, <u>keine</u> direkte Rede (sondern <u>indirekte</u> Rede im <u>Konjunktiv</u>).</li>
+ </ul>
+ <h3>Schluss</h3>
+ <ul class="lk">
+  <li>Ich formuliere meine <u>Meinung / Deutung</u> zum Plot (keine <u>Wiederholung des Inhalts</u>).</li>
+  <li>Ich beschreibe die <u>Wirkung</u> der Handlung (z. B. Die Erzählung berührt, weil …).</li>
+  <li>Außerdem baue ich Begriffe aus der Epikanalyse ein, z. B. <u>Ich-Erzähler</u>, <u>Pointe</u>, <u>Wendepunkt</u>, <u>innerer Monolog</u>, <u>Dingsymbol</u>, <u>offenes Ende</u>.</li>
+  <li>Darüber hinaus stelle ich <u>Vermutungen</u> über die <u>Absicht (Intention)</u> des Autors oder der Autorin an: Der Autor <u>verfolgt</u> dabei die Absicht, … | Mit der Kurzgeschichte <u>weist</u> die Autorin darauf hin, dass … | <u>stellt</u> die Autorin dar, dass … | Die Intention des Autors ist es zu <u>zeigen / verdeutlichen</u>, dass …</li>
+ </ul>
+</div></section>
+
+<section id="plan"><div class="in">
+ <h2>11. Dein Plan für die Schularbeit</h2>
+ <p class="lead">Die Zeiten gelten für 100 Minuten. Bei 50 Minuten einfach halbieren.</p>
+ <div class="timeline">
+  <div class="tl" style="--w:25"><b>25 Min</b>Lesen: 3 Durchgänge, Abschnitte, Randnotizen, markieren</div>
+  <div class="tl" style="--w:15"><b>15 Min</b>Planen: Gerüst mit 5 bis 7 Schritten, TATE, 2 Fachbegriffe</div>
+  <div class="tl" style="--w:45"><b>45 Min</b>Schreiben: Einleitung, Hauptteil, Schluss</div>
+  <div class="tl" style="--w:15"><b>15 Min</b>Überarbeiten: Checkliste</div>
+ </div>
+ <h3>Checkliste vor der Abgabe</h3>
+ <ul class="check" id="ck">
+  <li><label><input type="checkbox"> Einleitung: Titel, Autor/in, Textsorte, Jahr und Thema (handelt <b>von</b> …)</label></li>
+  <li><label><input type="checkbox"> Hauptteil in zeitlicher Reihenfolge, Wendepunkt und Ende sind drin</label></li>
+  <li><label><input type="checkbox"> Keine Details, keine direkte Rede, keine Meinung im Hauptteil</label></li>
+  <li><label><input type="checkbox"> Mindestens 5 verschiedene Verbindungswörter, kein „und dann“</label></li>
+  <li><label><input type="checkbox"> Alles im Präsens (Vorzeitiges im Perfekt)</label></li>
+  <li><label><input type="checkbox"> Schluss: Wirkung, 2 bis 3 Fachbegriffe, Absicht des Autors oder der Autorin</label></li>
+  <li><label><input type="checkbox"> Beistriche vor weil, obwohl, dass, um … zu, aber kontrolliert</label></li>
+  <li><label><input type="checkbox"> Etwa 250 Wörter (ca. 25 Zeilen)</label></li>
+ </ul>
+</div></section>
+
+<section id="test"><div class="in">
+ <h2>12. Probetest</h2>
+ <p class="lead">12 gemischte Fragen aus allen Kapiteln, jedes Mal andere. Ab 10 richtigen bist du bereit.</p>
+ <button class="btn p" type="button" id="tnew">Neuen Test starten</button>
+ <div id="tq"></div>
+</div></section>
+
+<footer>Lerncoach | Lorenz | Deutsch, Schularbeit Inhaltsangabe | Grundlage: Themenblatt, Schreibkompass, Textbausteine, Lesestrategien und eure Inhaltsangabe „Streuselschnecke“ vom 10.12.2026. Die Übungsgeschichte „Der Fensterplatz“ ist für den Lerncoach geschrieben.</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ID="lorenz-deutsch-inhaltsangabe";
+const PRAISE=["Super!","Genau!","Richtig!","Stark!","Perfekt!"];const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+
+/* Aufgaben: [Frage, [richtige Antwort zuerst, …], Erklärung] */
+const KON=[
+ ["Die Erzählerin willigt in ein Treffen ein, ___ sie zunächst Unbehagen empfindet.",["obwohl","weil","damit","sodass"],"Einräumung: Sie hat ein ungutes Gefühl und sagt trotzdem zu → obwohl."],
+ ["Der Mann wünscht sich Morphium. ___ fragt sie ihn, ob sie ihm einen Kuchen backen solle.",["Stattdessen","Deshalb","Damit","Obwohl"],"Gegensatz: Sie tut etwas anderes als das, worum er bittet → stattdessen."],
+ ["Der Junge lässt den Platz frei, ___ der alte Mann seiner Frau winken kann.",["damit","obwohl","weil","trotzdem"],"Zweck: Wozu lässt er ihn frei? → damit."],
+ ["Der Mann erkrankt schwer, ___ die Erzählerin ihn im Krankenhaus besucht.",["woraufhin","obwohl","damit","trotz"],"Folge: Weil er krank wird, passiert etwas → woraufhin."],
+ ["___ ihm das Verhalten seit Wochen missfällt, bleibt er sitzen.",["Weil","Damit","Obwohl","Stattdessen"],"Begründung: Warum bleibt er sitzen? → weil."],
+ ["Sie begleitet ihn zur Arbeit, profitiert ___ nicht finanziell davon.",["allerdings","deshalb","damit","weil"],"Gegensatz innerhalb des Satzes → allerdings (oder jedoch)."],
+ ["Der Erzähler setzt sich ans Fenster, ___ der Frau zu winken.",["um","damit","sodass","obwohl"],"Zweck mit Infinitiv: um … zu."],
+ ["Der Vater stirbt, ___ die Pointe eingeleitet wird.",["wodurch","obwohl","um","damit"],"Folge: Durch den Tod wird die Wende ausgelöst → wodurch."],
+ ["___ der Bus am Heim vorbeifährt, hebt der Mann die Hand.",["Als","Obwohl","Damit","Stattdessen"],"Zeit, einmaliges Ereignis → als. Zeitwörter aber sparsam verwenden."],
+ ["Sie besucht ihn im Krankenhaus, ___ er ihr noch immer fremd ist.",["obwohl","weil","sodass","damit"],"Einräumung: Er ist fremd, sie besucht ihn trotzdem → obwohl."],
+ ["Der Junge erfährt den Grund. ___ ändert er sein Verhalten.",["Infolgedessen","Obwohl","Damit","Um"],"Folge am Satzanfang → infolgedessen (oder daher)."],
+ ["___ er um Streuselschnecken gebeten hat, bringt sie ihm sein Lieblingsgebäck.",["Nachdem","Obwohl","Damit","Stattdessen"],"Zuerst bittet er, danach bringt sie → nachdem (+ Perfekt)."],
+ ["Der Mann fehlt drei Tage, ___ der Erzähler sich Sorgen macht.",["sodass","obwohl","damit","um"],"Folge im selben Satz → sodass."],
+ ["Er setzt sich neben den Jungen, ___ alle anderen Plätze frei sind.",["obwohl","weil","damit","sodass"],"Einräumung → obwohl."]];
+const IND=[
+ ["„Ich möchte dich kennenlernen.“",["Er sagt, er wolle sie kennenlernen.","Er sagt: „Ich möchte dich kennenlernen.“","Er sagt, ich will dich kennenlernen.","Er sagt, er wollte sie kennenlernen."],"Konjunktiv I (wolle) und die Pronomen ändern: ich → er, dich → sie."],
+ ["„Es ist alles frei.“",["Er sagt, es sei alles frei.","Er sagt, es ist alles frei.","Er sagt, es war alles frei.","Er sagt, es wäre alles frei gewesen."],"ist → sei."],
+ ["„Meine Frau wohnt im Heim.“",["Er erklärt, seine Frau wohne im Heim.","Er erklärt, meine Frau wohne im Heim.","Er erklärt, seine Frau wohnte im Heim.","Er erklärt: Meine Frau wohnt im Heim."],"wohnt → wohne, meine → seine."],
+ ["„Ich habe Hunger.“",["Er sagt, er habe Hunger.","Er sagt, er hat Hunger.","Er sagt, ich habe Hunger.","Er sagt, er hatte Hunger."],"habe = Konjunktiv I von haben."],
+ ["„Wir haben keine Zeit.“",["Sie sagen, sie hätten keine Zeit.","Sie sagen, sie haben keine Zeit.","Sie sagen, sie habe keine Zeit.","Sie sagen, sie hatten keine Zeit."],"Konjunktiv I „sie haben“ klingt wie normal, darum Konjunktiv II: hätten."],
+ ["„Kannst du mir Morphium besorgen?“",["Er fragt, ob sie ihm Morphium besorgen könne.","Er fragt, ob sie ihm Morphium besorgen kann.","Er fragt: Kannst du mir Morphium besorgen?","Er fragt, ob sie ihm Morphium besorgen konnte."],"Ja-Nein-Frage → ob + Konjunktiv (könne)."],
+ ["„Ich komme morgen wieder.“",["Sie verspricht, sie komme am nächsten Tag wieder.","Sie verspricht, ich komme morgen wieder.","Sie verspricht, sie kommt morgen wieder.","Sie verspricht, sie kam am nächsten Tag wieder."],"komme = Konjunktiv I, morgen → am nächsten Tag."],
+ ["„Soll ich dir einen Kuchen backen?“",["Sie fragt, ob sie ihm einen Kuchen backen solle.","Sie fragt, ob ich dir einen Kuchen backen soll.","Sie fragt, ob sie ihm einen Kuchen backen sollte.","Sie fragt: Soll ich ihm einen Kuchen backen?"],"Genau so steht es in eurer Inhaltsangabe: ob sie … solle."]];
+const HPT=[
+ ["Der Mann trägt einen grauen Mantel und riecht nach Pfefferminz.",["Nein","Ja"],"Kurz: Das ist ein Detail, die Handlung versteht man auch ohne."],
+ ["„Darf ich?“, fragt er jeden Morgen.",["Nein","Ja"],"Konjunktiv: keine direkte Rede. Besser: Jeden Morgen bittet er um den Platz."],
+ ["Obwohl viele Plätze frei sind, beansprucht er genau den Fensterplatz.",["Ja","Nein"],"Wichtiger Handlungsschritt, verbunden mit obwohl, im Präsens."],
+ ["Ich finde den alten Mann voll nervig.",["Nein","Ja"],"Meinung und Umgangssprache gehören nicht in den Hauptteil. Deine Meinung kommt sachlich in den Schluss."],
+ ["Plötzlich passierte etwas Unglaubliches!",["Nein","Ja"],"Keine Spannung erzeugen, kein Präteritum. Die Inhaltsangabe ist sachlich."],
+ ["Daraufhin erklärt der Mann, seine Frau wohne in einem Heim an der Strecke.",["Ja","Nein"],"Verbindungswort, indirekte Rede, Präsens: perfekt."],
+ ["Der Junge lässt den Platz frei, nachdem er den Grund erfahren hat.",["Ja","Nein"],"Präsens, das Vorzeitige im Perfekt (erfahren hat)."],
+ ["Und dann fährt der Bus weiter und dann steigt der Junge aus.",["Nein","Ja"],"Konjunktionen: „und dann“ ist eine Aufzählung, keine Verbindung."],
+ ["Der Mann setzte sich neben ihn.",["Nein","Ja"],"Präsens! Richtig: Der Mann setzt sich neben ihn."],
+ ["Als der Mann fehlt, winkt der Erzähler an seiner Stelle.",["Ja","Nein"],"Wichtiger Schritt am Ende, sachlich und im Präsens."],
+ ["Um 7.14 Uhr fährt der Bus am Haus Sonnhang im dritten Stock vorbei.",["Nein","Ja"],"Uhrzeit, Hausname, Stockwerk: Details. Es reicht: an einem Heim an der Strecke."]];
+const KOM=[
+ ["Welcher Satz ist richtig?",["Sie willigt ein, obwohl sie Unbehagen empfindet.","Sie willigt ein obwohl sie Unbehagen empfindet.","Sie willigt, ein obwohl sie Unbehagen empfindet."],"Regel 1: Komma vor obwohl."],
+ ["Welcher Satz ist richtig?",["Er setzt sich ans Fenster, um zu winken.","Er setzt sich ans Fenster um zu winken.","Er setzt sich, ans Fenster um zu winken."],"Regel 4: um … zu immer mit Komma."],
+ ["Welcher Satz ist richtig?",["Der Mann, der jeden Morgen einsteigt, will den Fensterplatz.","Der Mann, der jeden Morgen einsteigt will den Fensterplatz.","Der Mann der jeden Morgen einsteigt, will den Fensterplatz."],"Regel 3: Eingeschobener Nebensatz, Komma vorne und hinten."],
+ ["Welcher Satz ist richtig?",["Sie gehen ins Kino, besuchen Restaurants und lernen einander kennen.","Sie gehen ins Kino, besuchen Restaurants, und lernen einander kennen.","Sie gehen ins Kino besuchen Restaurants und lernen einander kennen."],"Regel 6: Aufzählung mit Komma, aber kein Komma vor und."],
+ ["Welcher Satz ist richtig?",["Er will Morphium, aber sie besorgt es nicht.","Er will Morphium aber sie besorgt es nicht.","Er will, Morphium aber sie besorgt es nicht."],"Regel 5: Komma vor aber."],
+ ["Welcher Satz ist richtig?",["Nachdem er gebeten hat, bringt sie ihm das Gebäck.","Nachdem er gebeten hat bringt sie ihm das Gebäck.","Nachdem, er gebeten hat bringt sie ihm das Gebäck."],"Regel 2: Nebensatz vorne, Komma danach."],
+ ["Welcher Satz ist richtig?",["Er erklärt, dass seine Frau ihn nicht erkenne.","Er erklärt dass seine Frau ihn nicht erkenne.","Er erklärt dass, seine Frau ihn nicht erkenne."],"Regel 1: Komma vor dass."],
+ ["Welcher Satz ist richtig?",["„Streuselschnecke“, eine Kurzgeschichte von Julia Franck, handelt von einer Vater-Tochter-Beziehung.","„Streuselschnecke“, eine Kurzgeschichte von Julia Franck handelt von einer Vater-Tochter-Beziehung.","„Streuselschnecke“ eine Kurzgeschichte von Julia Franck, handelt von einer Vater-Tochter-Beziehung."],"Beifügung (Apposition): Komma vorne und hinten."],
+ ["Welcher Satz ist richtig?",["Er fragt, ob sie ihm helfen könne.","Er fragt ob sie ihm helfen könne.","Er fragt ob, sie ihm helfen könne."],"Regel 1: Komma vor ob."]];
+const BASIS=[
+ ["In welcher Zeitform schreibst du eine Inhaltsangabe?",["Präsens","Präteritum","Perfekt","Futur"],"Präsens. Nur Vorzeitiges steht im Perfekt."],
+ ["Was bedeutet TATE in der Einleitung?",["Titel, Autor/in, Textsorte, Erscheinungsjahr","Thema, Absicht, Text, Ende","Titel, Anfang, Teil, Ende","Text, Autor, Thema, Erzähler"],"TATE + Thema = dein Einleitungssatz."],
+ ["Wohin gehört deine Meinung zur Geschichte?",["In den Schluss","In die Einleitung","In den Hauptteil","Nirgends"],"Im Schluss: Wirkung, Deutung, Absicht."],
+ ["Wie lang soll die Inhaltsangabe etwa sein?",["ca. 250 Wörter","ca. 100 Wörter","ca. 500 Wörter","so lang wie die Geschichte"],"So steht es im Themenblatt."],
+ ["„Die Geschichte handelt ___ einer Vater-Tochter-Beziehung.“",["von","über","um","mit"],"handelt von (nicht über!)."],
+ ["Was ist eine Pointe?",["Eine überraschende Wendung am Schluss","Der erste Satz der Geschichte","Die Hauptfigur","Ein spannender Titel"],"Bei „Streuselschnecke“: Der Fremde ist der Vater."],
+ ["Was ist ein Dingsymbol?",["Ein Gegenstand mit tieferer Bedeutung","Eine Figur, die nicht spricht","Ein Bild im Buch","Ein Satzzeichen"],"Die Streuselschnecke steht für Zuneigung ohne große Worte."],
+ ["Wie beginnt eine Kurzgeschichte meistens?",["Unvermittelt, mitten im Geschehen","Mit „Es war einmal“","Mit einer Vorstellung aller Figuren","Mit einer Zusammenfassung"],"Unvermittelter Einstieg ist typisch."],
+ ["Was machst du beim zweiten Lesen?",["Genau lesen, unklare Stellen mit ? markieren und klären","Nur den Titel lesen","Gleich die Einleitung schreiben","Die Wörter zählen"],"Genau lesen und Fragen klären."],
+ ["Woran erkennst du einen neuen Sinnabschnitt?",["Zeit, Ort oder Figuren ändern sich, oder etwas Neues passiert","An jedem neuen Satz","Nur an Überschriften","An der direkten Rede"],"Wechsel von Zeit, Ort, Figur oder Handlung."],
+ ["Was ist ein innerer Monolog?",["Gedanken einer Figur in der Ich-Form, ohne „dachte sie“","Ein Gespräch zwischen zwei Figuren","Die Beschreibung eines Ortes","Ein Brief in der Geschichte"],"Man hört direkt die Gedanken mit."],
+ ["Welche Satzverbindung ist für den Hauptteil am besten?",["Als er schwer erkrankt, besucht sie ihn im Krankenhaus.","Er wird krank. Und dann besucht sie ihn.","Dann wird er krank und dann besucht sie ihn.","Er wurde krank, sie besuchte ihn."],"Logisch verbunden und im Präsens."]];
+const BEGR=[
+ ["Ich-Erzähler/in","Eine Figur erzählt selbst, was sie erlebt (ich, mir, mein)."],
+ ["Er/Sie-Erzähler","Jemand erzählt von außen über die Figuren (er, sie)."],
+ ["Innensicht","Man erfährt Gedanken und Gefühle einer Figur."],
+ ["Außensicht","Man sieht nur, was passiert, wie mit einer Kamera, ohne Gedanken."],
+ ["Innerer Monolog","Gedanken einer Figur in der Ich-Form und im Präsens, ohne „dachte sie“."],
+ ["Erlebte Rede","Gedanken in der Er/Sie-Form, aber aus Sicht der Figur: „Warum wollte er genau diesen Platz?“"],
+ ["Protagonist/in","Die Hauptfigur."],
+ ["Unvermittelter Einstieg","Die Geschichte beginnt ohne Einleitung, mitten im Geschehen."],
+ ["Wendepunkt","Die Stelle, an der sich die Handlung oder die Sicht einer Figur ändert."],
+ ["Pointe","Überraschende Wende am Schluss, nach der man die Geschichte neu versteht."],
+ ["Offenes Ende","Die Geschichte hört auf, ohne alles zu klären. Die Leser denken weiter."],
+ ["Dingsymbol","Ein Gegenstand, der für etwas Größeres steht (Streuselschnecke, Fensterplatz)."],
+ ["Leitmotiv","Etwas, das in der Geschichte mehrmals wiederkehrt (ein Wort, ein Bild, ein Geruch)."],
+ ["Zeitraffung","Viel Zeit wird kurz erzählt („In den folgenden zwei Jahren …“)."],
+ ["Zeitdehnung","Ein kurzer Moment wird ausführlich erzählt."],
+ ["Rückblende","Die Erzählung springt in die Vergangenheit zurück."],
+ ["Epischer Text","Ein erzählender Text (Roman, Kurzgeschichte, Erzählung)."],
+ ["Plot","Die Handlung, die Abfolge der Ereignisse."]];
+
+/* Mehrfachauswahl-Runde */
+function mc(box,items,n,opts={}){const L=shuf(items).slice(0,n);let r=0,d=0;
+ box.innerHTML=L.map((q,i)=>{const o=opts.yn?["Ja","Nein"].map(t=>[t,t===q[1][0]]):shuf(q[1].map((t,j)=>[t,j===0]));return `<div class="qq"><p>${i+1}. ${esc(q[0])}</p><div class="opts${opts.row?" orow":""}">${o.map(([t,c])=>`<button type="button" data-c="${c?1:0}">${esc(t)}</button>`).join("")}</div><p class="exp" hidden></p></div>`}).join("")+`<p class="score" aria-live="polite"></p>`;
+ box.onclick=e=>{const b=e.target.closest(".opts button");if(!b)return;const qq=b.closest(".qq");if(qq.dataset.done)return;qq.dataset.done=1;d++;const ok=b.dataset.c==="1";if(ok)r++;b.classList.add(ok?"r":"w");if(!ok)qq.querySelector('[data-c="1"]').classList.add("r");
+  const ex=qq.querySelector(".exp");ex.hidden=false;ex.textContent=(ok?"✔ "+praise()+" ":"✘ ")+L[[...box.querySelectorAll(".qq")].indexOf(qq)][2];
+  const sc=box.querySelector(".score");sc.textContent=`${r} von ${d} richtig`;if(d===L.length&&opts.done)opts.done(r,L.length,sc)}}
+const SETS={kon:[KON,8],ind:[IND,6],hpt:[HPT,8,{yn:true,row:true}],kom:[KOM,6]};
+for(const k in SETS)mc($("#"+k),...SETS[k]);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-run]");if(b){const k=b.dataset.run;mc($("#"+k),...SETS[k])}});
+
+/* Reihenfolge */
+const ORD=["Ein alter Mann beansprucht jeden Morgen den Fensterplatz des Erzählers.","Der Erzähler weigert sich, den Platz zu räumen.","Der Mann erklärt, seine Frau wohne im Heim und erkenne nur noch sein Winken.","Der Erzähler sieht eine Bewegung hinter dem Fenster.","Er lässt den Platz frei und erfährt die Vorgeschichte des Ehepaars.","Als der Mann ausbleibt, winkt der Erzähler an seiner Stelle."];
+function ordStart(){const box=$("#ox");let next=0,err=0;const S=shuf(ORD.map((t,i)=>[t,i]));
+ box.innerHTML=`<div class="ord">${S.map(([t,i])=>`<button type="button" data-i="${i}">${esc(t)}</button>`).join("")}</div><p class="fb" aria-live="polite">Welcher Schritt kommt zuerst?</p><button class="btn" type="button" id="oagain">Neu mischen</button>`;
+ box.querySelector(".ord").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const fb=box.querySelector(".fb");
+  if(+b.dataset.i===next){b.disabled=true;b.classList.add("r");b.insertAdjacentHTML("afterbegin",`<span class="n">${next+1}</span>`);next++;fb.className="fb good";fb.textContent=next===ORD.length?(err?`Geschafft, mit ${err} Fehlversuch${err>1?"en":""}.`:"Perfekt, alles richtig! 🎉"):"Richtig! Und dann?"}
+  else{err++;b.classList.add("w");setTimeout(()=>b.classList.remove("w"),600);fb.className="fb bad";fb.textContent="Noch nicht. Was passiert davor?"}};
+ $("#oagain").onclick=ordStart}
+ordStart();
+
+/* Karteikarten */
+$("#fl").innerHTML=shuf(BEGR).map(([b,e])=>`<button type="button" class="fc"><b>${esc(b)}</b><span>${esc(e)}</span></button>`).join("");
+$("#fl").onclick=e=>{const c=e.target.closest(".fc");if(c)c.classList.toggle("on")};
+
+/* Checkliste merken */
+try{const k="lc-de-ia-check",s=JSON.parse(localStorage.getItem(k)||"[]");const cb=[...document.querySelectorAll("#ck input")];cb.forEach((c,i)=>{c.checked=!!s[i];c.onchange=()=>localStorage.setItem(k,JSON.stringify(cb.map(x=>x.checked)))})}catch(e){}
+
+/* Probetest */
+$("#tnew").onclick=()=>{const pool=[...shuf(BASIS).slice(0,5),...shuf(KON).slice(0,3),...shuf(IND).slice(0,2),...shuf(KOM).slice(0,2)];
+ mc($("#tq"),pool,12,{done:(r,n,sc)=>{sc.textContent=`Fertig: ${r} von ${n} richtig. `+(r>=11?"Du bist bereit! 🏆":r>=10?"Gut vorbereitet! 💪":r>=7?"Schon gut. Schau dir die Kapitel 3, 5 und 8 nochmal an.":"Wiederhole das Hauptteil-Rezept und die Wortkiste, dann nochmal.");
+  try{const k="lc-best-"+ID,best=+(localStorage.getItem(k)||0);if(r>=best)localStorage.setItem(k,String(r));localStorage.setItem(k+"-von","12")}catch(e){}}});
+ $("#tq").scrollIntoView({behavior:"smooth",block:"start"})};
+}
+</script>
+<script src="../lc-notes.js" defer></script>
+</body>
+</html>
