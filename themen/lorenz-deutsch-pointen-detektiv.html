@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deutsch: Pointen-Detektiv – Lerncoach</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Lorenz | Deutsch: Inhaltsangabe (Schularbeit)
+   VOICE: ruhig, klar, ermutigend; ein System (die 4 K) statt vieler Merkhilfen
+   IDEA: der Hauptteil als Kette aus Handlungsschritten und Verbindungswörtern
+   COLOUR and TYPE: Lorenz-Blau, Gelb als Textmarker-Akzent; Barlow Condensed + Source Sans 3 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1720);--ink:light-dark(#0f1c26,#e7eef3);--mute:light-dark(#4c5d69,#9db0bd);--sea:light-dark(#0e4a6e,#7cc0e8);--seabg:light-dark(#0e4a6e,#0f2f45);--tint:light-dark(#eaf3f9,#132634);--line:light-dark(#cfdde6,#25404f);--red:light-dark(#c8323a,#ff7a7f);--grn:light-dark(#1f7a45,#6fd3a0);--ok:light-dark(#1d7a4c,#6fd3a0);--card:light-dark(#ffffff,#10212c);--paper:light-dark(#fbf4e4,#2b2414);--paperline:light-dark(#d9b96a,#8a7337)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+h1,h2,h3,h4{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,58px)}h2{font-size:clamp(30px,4vw,42px);color:var(--sea)}h3{font-size:24px;margin:22px 0 8px}h4{font-size:20px;margin:14px 0 4px}
+a{color:var(--sea)}p{margin:8px 0}
+.topbar{padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600}.topbar a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.flag{height:8px;background:linear-gradient(90deg,#1f8a4c 0 33.3%,#fff 33.3% 66.6%,#c8323a 66.6%)}
+.hero{background:var(--seabg);color:#fff;padding:clamp(24px,4vw,52px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero p{max-width:60ch;color:#dbe9f3}
+.hero .pill{display:inline-block;background:#fff;color:#0e4a6e;border-radius:999px;padding:6px 14px;font-weight:700;margin-top:10px}
+.bubbles{display:grid;gap:10px}
+.bub{background:#fff;color:#0f1c26;border-radius:18px;padding:10px 16px;max-width:85%;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.bub small{display:block;font-weight:400;color:#4c5d69}
+.bub.r{justify-self:end;background:#e9f6ee;border-bottom-right-radius:4px}.bub.l{border-bottom-left-radius:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--sea);color:var(--sea)}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.in{max-width:900px;margin:0 auto}
+.lead{font-size:19px;max-width:70ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--sea)}
+td.it{font-weight:700;color:var(--sea);white-space:nowrap}
+.say{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-width:40px;min-height:40px;cursor:pointer}
+.merk{background:var(--paper);border:2px solid var(--paperline);border-radius:12px;padding:12px 18px;margin:16px 0}
+.merk h4{margin-top:0;color:light-dark(#7a5a10,#e8c66a)}.merk h4::before{content:"💡 "}
+.trap{background:color-mix(in srgb,var(--red) 9%,var(--card));border-left:6px solid var(--red);border-radius:0 12px 12px 0;padding:10px 16px;margin:16px 0}
+.trap h4{margin-top:0;color:var(--red)}.trap h4::before{content:"⚠️ "}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.panel h4{margin-top:0}
+.conj{width:100%;font-size:17px}
+.conj td{padding:5px 8px}
+.conj .e{color:var(--red);font-weight:700}
+.conj .s{color:var(--mute)}
+.vcard{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.vcard h4{margin:0;color:var(--sea);font-size:22px}
+.vcard .de{color:var(--mute);font-size:15px}
+.vcard p{margin:6px 0 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ex{background:var(--card);border:2.5px solid var(--sea);border-radius:14px;padding:14px 18px;margin-top:14px}
+.ex .q{font:700 clamp(22px,3.5vw,28px)/1.25 "Barlow Condensed",sans-serif;margin:6px 0}
+.ex .hint{color:var(--mute);font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bank button,.btn{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--tint);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.bank button.r{background:var(--ok);color:#fff;border-color:var(--ok)}.bank button.w{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.p{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+input.ans{font:600 20px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:48px;width:min(260px,100%)}
+input.ans.r{border-color:var(--ok)}input.ans.w{border-color:var(--red)}
+.acc{display:flex;gap:4px}.acc button{min-width:44px}
+.fb{min-height:1.6em;font-weight:600;margin-top:8px}.fb.good{color:var(--ok)}.fb.bad{color:var(--red)}
+.stat{color:var(--mute);font-size:15px}
+.tbl input{font:600 17px "Source Sans 3",sans-serif;width:100%;max-width:180px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px}
+.tbl input.r{border-color:var(--ok)}.tbl input.w{border-color:var(--red)}
+.tips{counter-reset:t;list-style:none;padding:0;margin:10px 0}
+.tips li{counter-increment:t;position:relative;padding:8px 0 8px 46px}
+.tips li::before{content:counter(t);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:var(--grn);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.qq{margin:16px 0 0}.qq p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opts button{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.opts button.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.exp{margin:6px 0 0;font-size:16px;color:var(--mute)}
+.score{font:700 22px "Barlow Condensed",sans-serif;color:var(--sea);margin-top:14px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.two,.three{grid-template-columns:1fr}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:700;color:var(--sea)}}
+
+.kk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kk div{background:#fff;color:#0f1c26;border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(0,0,0,.18);font:700 22px "Barlow Condensed",sans-serif}
+.kk div b{color:#c8323a;font-size:30px}.kk small{display:block;font:400 15px "Source Sans 3",sans-serif;color:#4c5d69}
+.kknote{grid-column:1/-1;margin:0;color:#dbe9f3}
+.wc{font:400 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.panel.hl{border-color:var(--sea);border-width:2.5px}
+.mk{padding:0 6px;border-radius:4px;color:#0f1c26}.mk.y{background:#ffe766}.mk.g{background:#a8e6b8}
+mark.cj{background:light-dark(#ffe766,#5a4b00);color:inherit;border-radius:3px;padding:0 2px}
+.steps{display:grid;gap:10px;margin-top:10px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.step>b{width:40px;height:40px;border-radius:50%;background:var(--sea);color:var(--bg);display:grid;place-items:center;font:700 22px "Barlow Condensed",sans-serif}
+.step h4{margin:2px 0 2px}.step p{margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.cl{background:var(--seabg);color:#fff;border-radius:12px;padding:10px 14px;font:700 20px "Barlow Condensed",sans-serif;flex:1 1 140px}
+.cl small{display:block;font:400 14px "Source Sans 3",sans-serif;color:#dbe9f3}
+.ar{font-weight:700;color:var(--sea);font-size:14px;text-align:center;flex:0 1 auto}.ar::after{content:" →"}
+td.no{color:var(--red)}td.yes{color:var(--ok)}
+.bsp td:first-child{font-weight:700;white-space:nowrap}
+.kiste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.kb{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--sea);border-radius:12px;padding:10px 14px}
+.kb h4{margin:0}.kb h4 small{font:400 14px "Source Sans 3",sans-serif;color:var(--mute)}.kb p{margin:6px 0 0;font-weight:600}
+.story{background:var(--paper);border:2px solid var(--paperline);border-radius:12px;padding:16px 22px;margin:14px 0;font-family:Georgia,serif;font-size:17px;line-height:1.7}
+.story h3{margin-top:0;font-family:Georgia,serif}
+details.sol{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}
+details.sol summary{font-weight:700;cursor:pointer;min-height:36px;color:var(--sea)}
+.muster .part{font:700 18px "Barlow Condensed",sans-serif;color:var(--sea);margin:14px 0 2px}
+.orow{grid-template-columns:repeat(2,minmax(0,140px))}
+.ord{display:grid;gap:8px}
+.ord button{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;cursor:pointer}
+.ord button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));order:-1}.ord button.w{border-color:var(--red)}
+.ord .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok);color:var(--bg);font-weight:700;margin-right:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.rule{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.rule>b{width:32px;height:32px;border-radius:50%;background:var(--sea);color:var(--bg);display:grid;place-items:center}
+.rule p{margin:0}b.c{color:var(--red);font-size:1.3em}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.fc{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;min-height:110px;cursor:pointer;text-align:left}
+.fc b{display:block;font:700 22px "Barlow Condensed",sans-serif;color:var(--sea)}.fc span{display:none;margin-top:6px}
+.fc.on{border-color:var(--sea);background:var(--tint)}.fc.on span{display:block}
+.lk li{margin:6px 0}.lk u{text-decoration:none;background:light-dark(#ffe766,#5a4b00);padding:0 3px;border-radius:3px;font-weight:600}
+.timeline{display:flex;gap:4px;margin:12px 0}
+.tl{flex:var(--w) 1 0;background:var(--tint);border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+.tl b{display:block;font:700 20px "Barlow Condensed",sans-serif;color:var(--sea)}
+.check{list-style:none;padding:0}.check li{margin:4px 0}.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+@media(max-width:760px){.timeline{flex-direction:column}.kk div{font-size:20px}}
+.det{display:grid;gap:8px;margin:12px 0}
+.dl{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.dl small{display:block;color:var(--mute);font-size:14px}
+.dl textarea{width:100%;margin-top:6px;font:17px/1.4 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px}
+.kk div b{margin-right:4px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="topbar"><a href="../index.html#lorenz/deutsch">← Lerncoach › Lorenz › Deutsch</a></div>
+<header class="hero">
+ <div>
+  <h1>Pointen-Detektiv: 3 echte Geschichten</h1>
+  <p>Heute schreibst du keine ganze Inhaltsangabe. Du übst nur das Wichtigste: <b>den Kern einer Geschichte erkennen</b> und <b>die Pointe finden</b>. Drei echte Texte, jeder mit einer Überraschung am Ende. Zusammen höchstens eine Stunde.</p>
+  <span class="pill">🕵️ ca. 50 Minuten | dann ist Schluss</span>
+ </div>
+ <div class="kk" aria-label="Detektiv-Fragen">
+  <div><b>1</b> Wer und wo?<small>Figuren, Ort, Zeit</small></div>
+  <div><b>2</b> Was ist das Problem?<small>Was will oder fürchtet die Hauptfigur?</small></div>
+  <div><b>3</b> Was ändert sich?<small>der Wendepunkt</small></div>
+  <div><b>4</b> Die Pointe<small>Was verstehe ich erst am Ende? Was bedeutet der Titel?</small></div>
+ </div>
+</header>
+<nav aria-label="Kapitel"><div class="scroll">
+ <a href="#sorum">So geht's</a><a href="#ratten">1 Nachts schlafen die Ratten doch</a><a href="#koenige">2 Die drei dunklen Könige</a><a href="#kannit">3 Kannitverstan</a><a href="#vergleich">Vergleich</a>
+</div></nav>
+
+<section id="sorum"><div class="in">
+ <h2>So geht's</h2>
+ <ol class="tips">
+  <li><b>Lies zuerst die 4 Detektiv-Fragen</b> (oben). Dann weißt du beim Lesen, worauf du achten musst.</li>
+  <li><b>Öffne die Geschichte</b> über den Knopf. Sie ist kostenlos beim Projekt Gutenberg. Lies sie einmal ganz, dann das Ende und den Titel noch einmal.</li>
+  <li><b>Füll die 4 Kästchen aus</b>, in Stichworten. Dann den Kern in genau <b>3 Sätzen</b>: Anfang, Wendepunkt, Ende. Deine Antworten bleiben auf diesem Gerät gespeichert.</li>
+  <li><b>Erst dann die Lösung aufdecken</b> und vergleichen. Zum Schluss 3 kurze Fragen.</li>
+ </ol>
+ <div class="timeline">
+  <div class="tl" style="--w:20"><b>20 Min</b>Ratten</div>
+  <div class="tl" style="--w:15"><b>15 Min</b>Könige</div>
+  <div class="tl" style="--w:10"><b>10 Min</b>Kannitverstan (lustig, zum Schluss)</div>
+  <div class="tl" style="--w:5"><b>5 Min</b>Vergleich</div>
+ </div>
+ <div class="merk"><h4>Der Pointen-Trick</h4><p>Frag dich am Ende immer: <b>Wer hat sich geirrt? Wer hat gelogen? Was weiß ich jetzt, was ich am Anfang nicht wusste?</b> Und: <b>Warum heißt die Geschichte so?</b> Fast immer steckt die Pointe im Titel.</p></div>
+</div></section>
+
+<section id="ratten"><div class="in">
+ <h2>1. Wolfgang Borchert: „Nachts schlafen die Ratten doch“ (1947)</h2>
+ <p class="lead">Ein Junge sitzt zwischen den Trümmern einer zerbombten Stadt und will nicht weg. Ein alter Mann kommt vorbei. Ca. 4 Seiten, Trümmerliteratur wie „Das Brot“.</p>
+ <p><a class="btn p" href="https://projekt-gutenberg.org/authors/wolfgang-borchert/books/an-diesem-dienstag/chapter/17" target="_blank" rel="noopener">📖 Geschichte lesen</a></p>
+ <div class="det" data-k="ratten"></div>
+ <details class="sol"><summary>Lösung aufdecken (erst nach dem Ausfüllen!)</summary>
+  <div class="scroll"><table class="stack"><thead><tr><th>Frage</th><th>Lösung</th></tr></thead><tbody>
+   <tr><td>Wer und wo?</td><td>Jürgen, ein neunjähriger Junge, und ein alter Mann mit einem Korb voll Kaninchenfutter. Trümmer einer zerbombten Stadt, Nachkriegszeit, am Abend.</td></tr>
+   <tr><td>Problem</td><td>Jürgen bewacht Tag und Nacht einen Schuttberg. Darunter liegt sein kleiner Bruder, der beim Bombenangriff gestorben ist. Er hat gehört, dass Ratten Tote fressen, und will das verhindern. Er schläft kaum und geht nicht nach Hause.</td></tr>
+   <tr><td>Wendepunkt</td><td>Der alte Mann versteht, warum Jürgen dort sitzt. Er erzählt ihm, dass Ratten nachts schlafen, und verspricht ihm ein Kaninchen.</td></tr>
+   <tr><td>Pointe</td><td>„Nachts schlafen die Ratten doch“ ist eine <b>Notlüge aus Fürsorge</b>: Der Mann lügt, damit der Junge nach Hause gehen und schlafen kann. Das Kaninchen gibt ihm etwas Lebendiges und Hoffnung. Der Titel ist genau diese Lüge.</td></tr>
+  </tbody></table></div>
+  <p><b>Kern in 3 Sätzen:</b> Der neunjährige Jürgen bewacht in den Trümmern einer zerbombten Stadt die Stelle, unter der sein toter Bruder liegt, weil er Angst hat, dass Ratten ihn fressen. Ein alter Mann gewinnt sein Vertrauen und erklärt ihm, dass Ratten nachts schlafen. So kann der erschöpfte Junge nach Hause gehen und freut sich auf ein Kaninchen, das ihm der Mann versprochen hat.</p>
+  <p class="stat">Leicht zu übersehen: <b>warum</b> Jürgen dort sitzt. Er sagt es nicht gleich, der Mann (und du) müssen es herausfinden. Und: Der Mann lügt bewusst, genau wie die Frau in „Das Brot“.</p>
+ </details>
+ <h3>3 Fragen</h3><div class="qz" data-q="ratten"></div>
+</div></section>
+
+<section id="koenige"><div class="in">
+ <h2>2. Wolfgang Borchert: „Die drei dunklen Könige“ (1946)</h2>
+ <p class="lead">Eine kalte Nacht in einer kaputten Vorstadt. Ein Mann sucht Holz für den Ofen. Zu Hause warten seine Frau und ein ganz kleines Kind. Ca. 2 Seiten.</p>
+ <p><a class="btn p" href="https://projekt-gutenberg.org/authors/wolfgang-borchert/books/an-diesem-dienstag/chapter/9" target="_blank" rel="noopener">📖 Geschichte lesen</a></p>
+ <div class="det" data-k="koenige"></div>
+ <details class="sol"><summary>Lösung aufdecken (erst nach dem Ausfüllen!)</summary>
+  <div class="scroll"><table class="stack"><thead><tr><th>Frage</th><th>Lösung</th></tr></thead><tbody>
+   <tr><td>Wer und wo?</td><td>Ein Mann, seine Frau und ihr neugeborenes Kind. Später drei Soldaten. Eine zerbombte Vorstadt, kalte Nacht, nach dem Krieg.</td></tr>
+   <tr><td>Problem</td><td>Kälte, Hunger, Armut. Der Mann bricht morsches Holz ab, damit der Ofen brennt. Er ist wütend und verzweifelt, weil er seiner Familie kaum etwas geben kann.</td></tr>
+   <tr><td>Wendepunkt</td><td>Drei frierende, abgerissene Soldaten kommen herein, wärmen sich und beugen sich über das schlafende Kind. Sie haben selbst fast nichts, geben aber kleine Geschenke, zum Beispiel zwei gelbe Bonbons für die Frau.</td></tr>
+   <tr><td>Pointe</td><td>Die Geschichte ist eine <b>Weihnachtsgeschichte in den Trümmern</b>: Vater, Mutter und Kind erinnern an Josef, Maria und das Jesuskind, die drei Soldaten an die Heiligen Drei Könige. Nur sind diese Könige „dunkel“: arm, krank, vom Krieg gezeichnet. Trotzdem bringen sie Geschenke und Wärme. Mitten im Elend gibt es Menschlichkeit und Hoffnung.</td></tr>
+  </tbody></table></div>
+  <p><b>Kern in 3 Sätzen:</b> In einer kalten Nachkriegsnacht sucht ein Mann in der zerstörten Vorstadt Holz, um seine Frau und das neugeborene Kind zu wärmen. Drei frierende Soldaten kommen zu ihnen, wärmen sich und schenken trotz ihrer eigenen Armut Kleinigkeiten. Durch den Titel wird klar, dass die Szene die Weihnachtsgeschichte mit den Heiligen Drei Königen widerspiegelt.</p>
+  <p class="stat">Leicht zu übersehen: Die Pointe steht hier nicht im letzten Satz, sondern im <b>Titel</b>. Wer nur die Handlung nacherzählt, verpasst sie.</p>
+ </details>
+ <h3>3 Fragen</h3><div class="qz" data-q="koenige"></div>
+</div></section>
+
+<section id="kannit"><div class="in">
+ <h2>3. Johann Peter Hebel: „Kannitverstan“ (1808)</h2>
+ <p class="lead">Zum Schluss etwas Lustiges. Ein junger Handwerker aus Deutschland kommt nach Amsterdam und staunt über die reiche Stadt. Die Sprache ist über 200 Jahre alt, lass dich davon nicht stören. Ca. 2 Seiten. Keine Kurzgeschichte, sondern eine Kalendergeschichte, aber mit einer wunderbaren Pointe.</p>
+ <p><a class="btn p" href="https://projekt-gutenberg.org/authors/johann-peter-hebel/books/schatzkaestlein-des-rheinischen-hausfreundes/chapter/60" target="_blank" rel="noopener">📖 Geschichte lesen</a></p>
+ <div class="det" data-k="kannit"></div>
+ <details class="sol"><summary>Lösung aufdecken (erst nach dem Ausfüllen!)</summary>
+  <div class="scroll"><table class="stack"><thead><tr><th>Frage</th><th>Lösung</th></tr></thead><tbody>
+   <tr><td>Wer und wo?</td><td>Ein junger deutscher Handwerksbursche in Amsterdam, vor rund 200 Jahren.</td></tr>
+   <tr><td>Problem</td><td>Er bewundert ein prächtiges Haus und ein Schiff voller Waren und fragt, wem das gehört. Jedes Mal antwortet man ihm „Kannitverstan“. Er glaubt, das sei ein steinreicher Herr, und fühlt sich daneben arm und unzufrieden.</td></tr>
+   <tr><td>Wendepunkt</td><td>Er sieht einen Leichenzug und fragt, wer gestorben ist. Antwort: „Kannitverstan“.</td></tr>
+   <tr><td>Pointe</td><td>„Kannitverstan“ ist kein Name, sondern heißt auf Niederländisch: <b>„Ich kann Euch nicht verstehen.“</b> Der Bursche merkt das nie. Er ist sogar getröstet: Auch der reichste Mann muss sterben. Die Lehre: Reichtum macht nicht unsterblich, sei zufrieden mit dem, was du hast. Der Irrtum führt ihn zur Wahrheit.</td></tr>
+  </tbody></table></div>
+  <p><b>Kern in 3 Sätzen:</b> Ein junger deutscher Handwerker bewundert in Amsterdam ein prächtiges Haus und ein reich beladenes Schiff und erhält auf seine Frage nach dem Besitzer jedes Mal die Antwort „Kannitverstan“. Er hält das für den Namen eines reichen Mannes, bis er einen Leichenzug sieht und erfährt, der Tote heiße ebenfalls „Kannitverstan“. Getröstet erkennt er, dass auch Reichtum nicht vor dem Tod schützt, obwohl das Wort in Wahrheit nur „Ich verstehe Sie nicht“ bedeutet.</p>
+ </details>
+ <h3>3 Fragen</h3><div class="qz" data-q="kannit"></div>
+</div></section>
+
+<section id="vergleich"><div class="in">
+ <h2>Vergleich: Was haben die Pointen gemeinsam?</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Geschichte</th><th>Art der Pointe</th><th>Wo steckt sie?</th></tr></thead><tbody>
+  <tr><td>Das Brot</td><td>Notlüge aus Liebe</td><td>Ende: sie gibt ihm ihr Brot</td></tr>
+  <tr><td>Die Kirschen</td><td>Irrtum: Blut statt Saft</td><td>Mitte, man muss genau lesen</td></tr>
+  <tr><td>Die Küchenuhr</td><td>späte Erkenntnis: das war das Paradies</td><td>letzte Sätze</td></tr>
+  <tr><td>Nachts schlafen die Ratten doch</td><td>Notlüge aus Fürsorge</td><td>Titel und Ende</td></tr>
+  <tr><td>Die drei dunklen Könige</td><td>versteckte Weihnachtsgeschichte</td><td>Titel</td></tr>
+  <tr><td>Kannitverstan</td><td>Missverständnis</td><td>Titel und Ende</td></tr>
+ </tbody></table></div>
+ <div class="merk"><h4>Deine 3 Pointen-Fragen für die Schularbeit</h4><p>1. Wer hat sich geirrt oder wer hat gelogen? | 2. Was verstehe ich am Ende anders als am Anfang? | 3. Warum heißt die Geschichte so? Schreib die Antwort als eigenen Satz an den Rand. Sie gehört ans Ende deines Hauptteils und in den Schluss.</p></div>
+ <p class="stat">Fertig! 🎉 Mehr als diese drei Geschichten brauchst du heute nicht.</p>
+</div></section>
+
+<footer>Lerncoach | Lorenz | Deutsch | Texte: Wolfgang Borchert (gest. 1947) und Johann Peter Hebel (gest. 1826), gemeinfrei, beim Projekt Gutenberg. Deine Antworten werden nur auf diesem Gerät gespeichert.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const F=[["wer","1 Wer und wo?","Figuren, Ort, Zeit"],["problem","2 Was ist das Problem?","Was will oder fürchtet die Hauptfigur?"],["wende","3 Was ändert sich?","der Wendepunkt"],["pointe","4 Die Pointe in 1 Satz","Was verstehe ich erst am Ende? Was bedeutet der Titel?"],["kern","Der Kern in 3 Sätzen","Anfang | Wendepunkt | Ende"]];
+const K="lc-de-pointe";let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+for(const d of $$(".det")){const k=d.dataset.k;S[k]=S[k]||{};
+ d.innerHTML=F.map(([f,t,h])=>`<label class="dl"><b>${t}</b><small>${h}</small><textarea rows="${f==="kern"?4:2}" data-f="${f}">${esc(S[k][f]||"")}</textarea></label>`).join("");
+ d.oninput=e=>{const t=e.target.closest("textarea");if(!t)return;S[k][t.dataset.f]=t.value;save()}}
+const Q={
+ ratten:[["Warum sitzt Jürgen zwischen den Trümmern?",["Er bewacht seinen toten Bruder vor den Ratten.","Er sucht nach Essen.","Er hat sich verlaufen.","Er wartet auf seinen Vater."],"Sein kleiner Bruder liegt unter dem Schutt."],
+  ["Was ist der Satz „Nachts schlafen die Ratten doch“?",["Eine Notlüge, damit der Junge nach Hause gehen kann","Eine wissenschaftliche Tatsache","Eine Drohung","Ein Rätsel für den Jungen"],"Der Mann lügt aus Fürsorge."],
+  ["Mit welcher Geschichte hat diese Pointe am meisten gemeinsam?",["Das Brot: Notlüge aus Liebe","Kannitverstan: Missverständnis","Die Kirschen: Blut statt Saft","Die Küchenuhr: das Paradies"],"In beiden lügt jemand, um einen anderen zu schützen."]],
+ koenige:[["Woran erinnern Vater, Mutter und Kind?",["An Josef, Maria und das Jesuskind","An eine Königsfamilie","An Hänsel und Gretel","An die Familie aus „Das Brot“"],"Die Szene spiegelt die Weihnachtsgeschichte."],
+  ["Warum sind die Könige „dunkel“?",["Sie sind arme, frierende Soldaten aus dem Krieg.","Sie kommen aus Afrika.","Sie sind Verbrecher.","Es ist Nacht und sie tragen schwarze Mäntel."],"Arm und vom Krieg gezeichnet, aber trotzdem schenken sie etwas."],
+  ["Wo steckt die Pointe dieser Geschichte vor allem?",["Im Titel","Im ersten Satz","In einer Zahl","Im Namen des Mannes"],"Wer den Titel nicht mitdenkt, verpasst die Weihnachtsgeschichte."]],
+ kannit:[["Was heißt „Kannitverstan“ wirklich?",["Ich kann Euch nicht verstehen.","Ein reicher Kaufmann","Herzlich willkommen","Ich weiß es nicht genau, frag jemand anderen."],"Niederländisch: Ik kan u niet verstaan."],
+  ["Warum ist der Handwerksbursche am Ende getröstet?",["Weil auch der „reiche“ Herr sterben musste","Weil er selbst reich wird","Weil er das Missverständnis aufklärt","Weil er das Haus kaufen darf"],"Reichtum schützt nicht vor dem Tod."],
+  ["Was für eine Pointe ist das?",["Ein Missverständnis, das zur Wahrheit führt","Eine Notlüge","Eine Weihnachtsgeschichte","Eine Rückblende"],"Durch den Irrtum zur Wahrheit."]]};
+for(const box of $$(".qz")){const L=Q[box.dataset.q];let r=0,d=0;
+ box.innerHTML=L.map((q,i)=>`<div class="qq"><p>${i+1}. ${esc(q[0])}</p><div class="opts">${shuf(q[1].map((t,j)=>[t,j===0])).map(([t,c])=>`<button type="button" data-c="${c?1:0}">${esc(t)}</button>`).join("")}</div><p class="exp" hidden></p></div>`).join("")+`<p class="score" aria-live="polite"></p>`;
+ box.onclick=e=>{const b=e.target.closest(".opts button");if(!b)return;const qq=b.closest(".qq");if(qq.dataset.done)return;qq.dataset.done=1;d++;const ok=b.dataset.c==="1";if(ok)r++;b.classList.add(ok?"r":"w");if(!ok)qq.querySelector('[data-c="1"]').classList.add("r");
+  const ex=qq.querySelector(".exp");ex.hidden=false;ex.textContent=(ok?"✔ ":"✘ ")+L[[...box.querySelectorAll(".qq")].indexOf(qq)][2];box.querySelector(".score").textContent=`${r} von ${d} richtig`+(d===3&&r===3?" 🎉":"")}}
+}
+</script>
+<script src="../lc-notes.js" defer></script>
+</body>
+</html>

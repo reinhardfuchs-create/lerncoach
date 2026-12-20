@@ -2,7 +2,7 @@
    Neue Lernthemen hier eintragen. Jede Lernseite liegt als eigene Datei im Ordner „themen/“.
    kind: lorenz | elsa · fach: Schlüssel aus „faecher“ · datum: Test/Schularbeit (JJJJ-MM-TT) */
 window.LERNCOACH = {
-  stand: "2026-12-17",
+  stand: "2026-12-20",
   kinder: [
     { id: "lorenz", name: "Lorenz", farbe: "#0e4a6e", faecher: ["geografie", "physik", "mathematik", "englisch", "italienisch", "deutsch"] },
     { id: "elsa",   name: "Elsa",   farbe: "#9a2f5a", faecher: ["mathematik", "englisch", "franzoesisch", "deutsch", "geografie", "geschichte"] }
@@ -18,6 +18,23 @@ window.LERNCOACH = {
     deutsch:      { name: "Deutsch",      kurz: "D"  }
   },
   themen: [
+    {
+      id: "lorenz-deutsch-pointen-detektiv",
+      kind: "lorenz",
+      fach: "deutsch",
+      titel: "Pointen-Detektiv: 3 echte Geschichten",
+      art: "Übung",
+      hinweis: "Höchstens 50 Minuten. Keine ganze Inhaltsangabe, nur 4 Detektiv-Fragen und der Kern in 3 Sätzen.",
+      datei: "themen/lorenz-deutsch-pointen-detektiv.html",
+      kurz: "Den Kern einer Geschichte und die Pointe erkennen: Borchert „Nachts schlafen die Ratten doch“ und „Die drei dunklen Könige“, Hebel „Kannitverstan“. Mit Eingabefeldern, Lösungen und Vergleich aller Pointen.",
+      kapitel: [
+        ["sorum", "So geht's", "4 Detektiv-Fragen, Zeitplan"],
+        ["ratten", "Nachts schlafen die Ratten doch", "Notlüge aus Fürsorge"],
+        ["koenige", "Die drei dunklen Könige", "Pointe im Titel"],
+        ["kannit", "Kannitverstan", "Missverständnis"],
+        ["vergleich", "Vergleich", "6 Pointen im Überblick"]
+      ]
+    },
     {
       id: "lorenz-deutsch-inhaltsangabe",
       kind: "lorenz",
