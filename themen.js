@@ -19,6 +19,28 @@ window.LERNCOACH = {
   },
   themen: [
     {
+      id: "lorenz-englisch-sa-2027-01",
+      kind: "lorenz",
+      fach: "englisch",
+      titel: "2. Englisch-Schularbeit",
+      art: "Schularbeit",
+      datum: "2027-01-08",
+      hinweis: "Jeden Tag ein Punkt aus dem Lernplan, dazu 5 Minuten Vokabeltrainer Unit 3 und 4. Bei jeder Zeit-Aufgabe zuerst das Signalwort suchen.",
+      datei: "themen/lorenz-englisch-sa-2027-01.html",
+      kurz: "Way to go 5, Unit 3 (Learning and Teaching) und Unit 4 (Eat, sleep, repeat): Mixed tenses, modal verbs, comparative & superlative mit Sofort-Korrektur, Schulsysteme UK/US/Austria, Essen bestellen, Ratschläge, Schlaf, Blog-Kommentar mit Beispiel und Korrektur durch Claude, Tipps für Listening und Reading, Probe-Schularbeit.",
+      kapitel: [
+        ["plan", "Lernplan", "bis 8.1. zum Abhaken"],
+        ["tenses", "Mixed tenses", "Signalwort-Tabelle und 35 Sätze"],
+        ["modal", "Modal verbs", "must, have to, mustn't, should …"],
+        ["comp", "Comparative & superlative", "Regeln und Übung"],
+        ["unit3", "Unit 3", "Schulsysteme, Phrasen, Lernmethoden"],
+        ["unit4", "Unit 4", "Bestellen, Ratschläge, Schlaf, Lückentexte"],
+        ["blog", "Blog comment", "Aufbau, 3 Aufgaben mit Beispiel"],
+        ["rl", "Lesen & Hören", "Tipps"],
+        ["test", "Probe-Schularbeit", "24 Zufallsaufgaben"]
+      ]
+    },
+    {
       id: "lorenz-deutsch-pointen-detektiv",
       kind: "lorenz",
       fach: "deutsch",
