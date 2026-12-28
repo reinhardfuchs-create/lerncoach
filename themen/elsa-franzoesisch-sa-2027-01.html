@@ -260,6 +260,7 @@ table.mini{border-collapse:collapse;margin:6px 0}table.mini td,table.mini th{bor
  <div class="kiste">
   <div class="kb"><h4>-er (porter)</h4><p>-e, -es, -e, -ons, -ez, -ent</p></div>
   <div class="kb"><h4>-ir (dormir, sortir)</h4><p>dors, dors, dort, dormons, dormez, dorment</p></div>
+  <div class="kb"><h4>-ir mit -iss- (finir, choisir)</h4><p>finis, finis, finit, fin<b>iss</b>ons, fin<b>iss</b>ez, fin<b>iss</b>ent</p></div>
   <div class="kb"><h4>-re (attendre)</h4><p>-s, -s, –, -ons, -ez, -ent</p></div>
   <div class="kb"><h4>se … (s'habiller)</h4><p>je me, tu te, il se, nous nous, vous vous, ils se</p></div>
  </div>
@@ -286,8 +287,8 @@ table.mini{border-collapse:collapse;margin:6px 0}table.mini td,table.mini th{bor
 </div></section>
 
 <section id="voc"><div class="in">
- <h2>5. Wörter: Schule, Portrait, Gefühle, Look</h2>
- <p class="lead">Die Wörter aus den Arbeitsblättern findest du auch im <a href="../vokabeln/index.html?kind=elsa&lang=fr">Vokabeltrainer</a> unter „Schularbeit 8.1.2027“. Hier übst du sie im Satz, mit der richtigen Endung.</p>
+ <h2>5. Wörter: Schule, Portrait, Gefühle, Look, Medien</h2>
+ <p class="lead">Die Wörter aus den Arbeitsblättern findest du auch im <a href="../vokabeln/index.html?kind=elsa&lang=fr">Vokabeltrainer</a> unter „Schularbeit 8.1.2027“ (darin auch alle Wörter der Unité 6 „Les médias et moi“). Hier übst du sie im Satz, mit der richtigen Endung.</p>
  <div class="set" data-set="voc" data-n="12"></div>
 </div></section>
 
@@ -506,7 +507,13 @@ const VOC=[
 ["Le prof crie parce que les élèves font du bruit: il est ___.",["en colère"],""],["Paul pense à Emma toute la journée: il est ___.",["amoureux"],""],
 ["Max veut tout savoir sur la nouvelle élève: il est ___.",["curieux"],""],["Anna a travaillé jusqu'à minuit: elle est ___.",["fatiguée"],""],
 ["Un gros chien court vers Lucas: il ___.",["a peur"],""],["Sarah rougit devant toute la classe: elle est ___.",["embarrassée"],""],
-["Mon frère a une très bonne note à l'examen: il est ___.",["fier"],""],["Camille a perdu son chat: elle est ___.",["triste"],""]];
+["Mon frère a une très bonne note à l'examen: il est ___.",["fier"],""],["Camille a perdu son chat: elle est ___.",["triste"],""],
+["Est-ce que tu as un ___ sur un réseau social? (Konto)",["compte"],""],["Le ___ est un vrai problème. (Cyber-Mobbing)",["cyberharcèlement"],""],
+["En ___, je passe une heure par jour sur Internet. (im Durchschnitt)",["moyenne"],""],["On s'envoie des messages ___. (Sprachnachrichten)",["vocaux"],"un message vocal → des messages vocaux."],
+["J'achète des vêtements ___. (gebraucht)",["d'occasion"],""],["Tu n'as ___ une seule application. (nur)",["qu'"],"ne … que = nur: Tu n'as qu'une …"],
+["Nous ___ une vidéo pour notre exposé. (drehen)",["tournons"],""],["Tu as ___ ta solution? (überprüft)",["vérifié"],""],
+["Un ___ est un programme pour smartphone. (App)",["application","appli"],""],["Je ___ ce livre ce soir. (beenden, je)",["finis"],""],
+["Ils ___ leur vieux vélo. (verkaufen)",["vendent"],"vendre wie attendre."],["Quel atelier ___-vous? (wählen)",["choisissez"],""]];
 /* Lückentexte mit Buchstaben-Wortbank */
 const LOOK={bank:{A:"faites",B:"beau",C:"sous",D:"nouvelle",E:"avec",F:"noir",G:"achètent",H:"en",I:"belles",J:"vont",K:"va",L:"nouveaux",M:"dans",N:"aimons",O:"mets",P:"sommes",Q:"pour",R:"blanches",S:"veut"},
  text:"Salut! Je m'appelle Jules et mon look est très important pour moi. Le matin, je [O] un jean [F] et un [B] pull gris. Mon frère [S] toujours des baskets de marque, mais mes parents [G] mes vêtements au marché. Ma sœur a une [D] veste et de [I] chaussures [R]. Cette veste [K] très bien à ma sœur. Mon amie et moi, nous [N] les mêmes couleurs. Et vous, qu'est-ce que vous [A] pour être à la mode? Samedi, je vais [M] une boutique de mode. La veste de mon père est [H] cuir. Je mets cette veste [Q] aller à la fête. Je discute [E] mes [L] copains."};
@@ -586,8 +593,9 @@ const CONJ={
 "manger":["mange","manges","mange","mangeons","mangez","mangent"],"nager":["nage","nages","nage","nageons","nagez","nagent"],
 "commencer":["commence","commences","commence","commençons","commencez","commencent"],"préférer":["préfère","préfères","préfère","préférons","préférez","préfèrent"],
 "acheter":["achète","achètes","achète","achetons","achetez","achètent"],"porter":["porte","portes","porte","portons","portez","portent"],
+"finir":["finis","finis","finit","finissons","finissez","finissent"],"choisir":["choisis","choisis","choisit","choisissons","choisissez","choisissent"],"vendre":["vends","vends","vend","vendons","vendez","vendent"],"télécharger":["télécharge","télécharges","télécharge","téléchargeons","téléchargez","téléchargent"],
 "se lever":["lève","lèves","lève","levons","levez","lèvent"],"s'appeler":["appelle","appelles","appelle","appelons","appelez","appellent"],"s'habiller":["habille","habilles","habille","habillons","habillez","habillent"]};
-const DE={"avoir":"haben","être":"sein","aller":"gehen","faire":"machen","prendre":"nehmen","apprendre":"lernen","comprendre":"verstehen","boire":"trinken","vouloir":"wollen","pouvoir":"können","venir":"kommen","voir":"sehen","mettre":"anziehen / legen","lire":"lesen","écrire":"schreiben","dormir":"schlafen","sortir":"ausgehen","attendre":"warten","manger":"essen","nager":"schwimmen","commencer":"beginnen","préférer":"bevorzugen","acheter":"kaufen","porter":"tragen","se lever":"aufstehen","s'appeler":"heißen","s'habiller":"sich anziehen"};
+const DE={"avoir":"haben","être":"sein","aller":"gehen","faire":"machen","prendre":"nehmen","apprendre":"lernen","comprendre":"verstehen","boire":"trinken","vouloir":"wollen","pouvoir":"können","venir":"kommen","voir":"sehen","mettre":"anziehen / legen","lire":"lesen","écrire":"schreiben","dormir":"schlafen","sortir":"ausgehen","attendre":"warten","manger":"essen","nager":"schwimmen","commencer":"beginnen","préférer":"bevorzugen","acheter":"kaufen","porter":"tragen","finir":"beenden","choisir":"wählen","vendre":"verkaufen","télécharger":"herunterladen","se lever":"aufstehen","s'appeler":"heißen","s'habiller":"sich anziehen"};
 
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
