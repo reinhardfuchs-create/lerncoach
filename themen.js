@@ -2,7 +2,7 @@
    Neue Lernthemen hier eintragen. Jede Lernseite liegt als eigene Datei im Ordner „themen/“.
    kind: lorenz | elsa · fach: Schlüssel aus „faecher“ · datum: Test/Schularbeit (JJJJ-MM-TT) */
 window.LERNCOACH = {
-  stand: "2026-12-20",
+  stand: "2026-12-28",
   kinder: [
     { id: "lorenz", name: "Lorenz", farbe: "#0e4a6e", faecher: ["geografie", "physik", "mathematik", "englisch", "italienisch", "deutsch"] },
     { id: "elsa",   name: "Elsa",   farbe: "#9a2f5a", faecher: ["mathematik", "englisch", "franzoesisch", "deutsch", "geografie", "geschichte"] }
@@ -106,6 +106,30 @@ window.LERNCOACH = {
         ["begriffe", "Die 57 Begriffe", "Lernkarten mit Fortschritt"],
         ["zeitreise", "Zeitreise-Spiel", "24 Ereignisse den Jahren zuordnen"],
         ["probetest", "Probetest", "15 Zufallsfragen + 2 Erklär-Aufgaben"]
+      ]
+    },
+    {
+      id: "elsa-franzoesisch-sa-2027-01",
+      kind: "elsa",
+      fach: "franzoesisch",
+      titel: "2. Französisch-Schularbeit",
+      art: "Schularbeit",
+      datum: "2027-01-08",
+      hinweis: "Jeden Tag ein Punkt aus dem Lernplan, dazu 5 Minuten Vokabeltrainer (Lektion „Schularbeit 8.1.2027“). Am 7.1. die Probe-Schularbeit.",
+      datei: "themen/elsa-franzoesisch-sa-2027-01.html",
+      kurz: "Adjektive (Stellung, Endung, beau/nouveau/vieux/fou), ce/cet/cette/ces und se/ses/c'est, qui/que/où, Verben im Präsens mit Verneinung, Wörter zu Rentrée, Schule, Portrait und Look. Alle Arbeitsblätter mit Sofort-Korrektur, Übersetzungen und Texte mit Musterlösung und Korrektur durch Claude.",
+      kapitel: [
+        ["plan", "Lernplan", "bis 8.1. zum Abhaken"],
+        ["adj", "Adjektive", "Regeln, Sonderformen, 2 Übungen"],
+        ["demo", "ce, cet, cette, ces", "und die Verwechsler se, ses, c'est"],
+        ["rel", "qui, que, où", "Regel und 2 Übungen"],
+        ["verbes", "Verben", "Karten, Verb-Trainer, 74 Sätze"],
+        ["voc", "Wörter", "Schule, Portrait, Gefühle im Satz"],
+        ["textes", "Lückentexte", "Rentrée, Mon look, Ma vie d'école"],
+        ["med", "Mediation", "Les Héritiers"],
+        ["trad", "Übersetzen", "55 Sätze und Wortgruppen"],
+        ["ecrire", "Text schreiben", "Ma rentrée, Portrait, Mon look"],
+        ["test", "Probe-Schularbeit", "25 Zufallsaufgaben"]
       ]
     },
     {

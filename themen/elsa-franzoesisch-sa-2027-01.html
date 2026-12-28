@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Französisch: Schularbeit 8.1. – Lerncoach</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Elsa | Französisch: 2. Schularbeit 8.1.2027 | Elsa-Farbe, Übungen mit Sofort-Korrektur */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1720);--ink:light-dark(#0f1c26,#e7eef3);--mute:light-dark(#4c5d69,#9db0bd);--sea:light-dark(#9a2f5a,#f28dbb);--seabg:light-dark(#9a2f5a,#3a1426);--tint:light-dark(#fbeef3,#2a1520);--line:light-dark(#cfdde6,#25404f);--red:light-dark(#c8323a,#ff7a7f);--grn:light-dark(#1f7a45,#6fd3a0);--ok:light-dark(#1d7a4c,#6fd3a0);--card:light-dark(#ffffff,#10212c);--paper:light-dark(#fbf4e4,#2b2414);--paperline:light-dark(#d9b96a,#8a7337)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+h1,h2,h3,h4{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,58px)}h2{font-size:clamp(30px,4vw,42px);color:var(--sea)}h3{font-size:24px;margin:22px 0 8px}h4{font-size:20px;margin:14px 0 4px}
+a{color:var(--sea)}p{margin:8px 0}
+.topbar{padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-weight:600}.topbar a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.flag{height:8px;background:linear-gradient(90deg,#1f8a4c 0 33.3%,#fff 33.3% 66.6%,#c8323a 66.6%)}
+.hero{background:var(--seabg);color:#fff;padding:clamp(24px,4vw,52px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero p{max-width:60ch;color:#dbe9f3}
+.hero .pill{display:inline-block;background:#fff;color:#0e4a6e;border-radius:999px;padding:6px 14px;font-weight:700;margin-top:10px}
+.bubbles{display:grid;gap:10px}
+.bub{background:#fff;color:#0f1c26;border-radius:18px;padding:10px 16px;max-width:85%;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.bub small{display:block;font-weight:400;color:#4c5d69}
+.bub.r{justify-self:end;background:#e9f6ee;border-bottom-right-radius:4px}.bub.l{border-bottom-left-radius:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{border-color:var(--sea);color:var(--sea)}
+section{padding:clamp(28px,4vw,56px) max(5vw,16px);border-bottom:1px solid var(--line)}
+.in{max-width:900px;margin:0 auto}
+.lead{font-size:19px;max-width:70ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Barlow Condensed",sans-serif;font-size:18px;color:var(--sea)}
+td.it{font-weight:700;color:var(--sea);white-space:nowrap}
+.say{font:inherit;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-width:40px;min-height:40px;cursor:pointer}
+.merk{background:var(--paper);border:2px solid var(--paperline);border-radius:12px;padding:12px 18px;margin:16px 0}
+.merk h4{margin-top:0;color:light-dark(#7a5a10,#e8c66a)}.merk h4::before{content:"💡 "}
+.trap{background:color-mix(in srgb,var(--red) 9%,var(--card));border-left:6px solid var(--red);border-radius:0 12px 12px 0;padding:10px 16px;margin:16px 0}
+.trap h4{margin-top:0;color:var(--red)}.trap h4::before{content:"⚠️ "}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.panel h4{margin-top:0}
+.conj{width:100%;font-size:17px}
+.conj td{padding:5px 8px}
+.conj .e{color:var(--red);font-weight:700}
+.conj .s{color:var(--mute)}
+.vcard{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px}
+.vcard h4{margin:0;color:var(--sea);font-size:22px}
+.vcard .de{color:var(--mute);font-size:15px}
+.vcard p{margin:6px 0 0;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.ex{background:var(--card);border:2.5px solid var(--sea);border-radius:14px;padding:14px 18px;margin-top:14px}
+.ex .q{font:700 clamp(22px,3.5vw,28px)/1.25 "Barlow Condensed",sans-serif;margin:6px 0}
+.ex .hint{color:var(--mute);font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.bank button,.btn{font:600 16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--tint);border:1.5px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.bank button.r{background:var(--ok);color:#fff;border-color:var(--ok)}.bank button.w{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.p{background:var(--sea);color:var(--bg);border-color:var(--sea)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+input.ans{font:600 20px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:8px 12px;min-height:48px;width:min(260px,100%)}
+input.ans.r{border-color:var(--ok)}input.ans.w{border-color:var(--red)}
+.acc{display:flex;gap:4px}.acc button{min-width:44px}
+.fb{min-height:1.6em;font-weight:600;margin-top:8px}.fb.good{color:var(--ok)}.fb.bad{color:var(--red)}
+.stat{color:var(--mute);font-size:15px}
+.tbl input{font:600 17px "Source Sans 3",sans-serif;width:100%;max-width:180px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:42px}
+.tbl input.r{border-color:var(--ok)}.tbl input.w{border-color:var(--red)}
+.tips{counter-reset:t;list-style:none;padding:0;margin:10px 0}
+.tips li{counter-increment:t;position:relative;padding:8px 0 8px 46px}
+.tips li::before{content:counter(t);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:var(--grn);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.qq{margin:16px 0 0}.qq p{margin:0 0 8px;font-weight:600}
+.opts{display:grid;gap:6px}
+.opts button{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
+.opts button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}.opts button.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.exp{margin:6px 0 0;font-size:16px;color:var(--mute)}
+.score{font:700 22px "Barlow Condensed",sans-serif;color:var(--sea);margin-top:14px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-30px;font-style:normal;font-size:26px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.two,.three{grid-template-columns:1fr}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;font-weight:700;color:var(--sea)}}
+
+.kk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kk div{background:#fff;color:#0f1c26;border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(0,0,0,.18);font:700 22px "Barlow Condensed",sans-serif}
+.kk div b{color:#c8323a;font-size:30px}.kk small{display:block;font:400 15px "Source Sans 3",sans-serif;color:#4c5d69}
+.kknote{grid-column:1/-1;margin:0;color:#dbe9f3}
+.wc{font:400 14px "Source Sans 3",sans-serif;color:var(--mute)}
+.panel.hl{border-color:var(--sea);border-width:2.5px}
+.mk{padding:0 6px;border-radius:4px;color:#0f1c26}.mk.y{background:#ffe766}.mk.g{background:#a8e6b8}
+mark.cj{background:light-dark(#ffe766,#5a4b00);color:inherit;border-radius:3px;padding:0 2px}
+.steps{display:grid;gap:10px;margin-top:10px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.step>b{width:40px;height:40px;border-radius:50%;background:var(--sea);color:var(--bg);display:grid;place-items:center;font:700 22px "Barlow Condensed",sans-serif}
+.step h4{margin:2px 0 2px}.step p{margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.cl{background:var(--seabg);color:#fff;border-radius:12px;padding:10px 14px;font:700 20px "Barlow Condensed",sans-serif;flex:1 1 140px}
+.cl small{display:block;font:400 14px "Source Sans 3",sans-serif;color:#dbe9f3}
+.ar{font-weight:700;color:var(--sea);font-size:14px;text-align:center;flex:0 1 auto}.ar::after{content:" →"}
+td.no{color:var(--red)}td.yes{color:var(--ok)}
+.bsp td:first-child{font-weight:700;white-space:nowrap}
+.kiste{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.kb{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--sea);border-radius:12px;padding:10px 14px}
+.kb h4{margin:0}.kb h4 small{font:400 14px "Source Sans 3",sans-serif;color:var(--mute)}.kb p{margin:6px 0 0;font-weight:600}
+.story{background:var(--paper);border:2px solid var(--paperline);border-radius:12px;padding:16px 22px;margin:14px 0;font-family:Georgia,serif;font-size:17px;line-height:1.7}
+.story h3{margin-top:0;font-family:Georgia,serif}
+details.sol{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px}
+details.sol summary{font-weight:700;cursor:pointer;min-height:36px;color:var(--sea)}
+.muster .part{font:700 18px "Barlow Condensed",sans-serif;color:var(--sea);margin:14px 0 2px}
+.orow{grid-template-columns:repeat(2,minmax(0,140px))}
+.ord{display:grid;gap:8px}
+.ord button{font:inherit;color:var(--ink);text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;cursor:pointer}
+.ord button.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card));order:-1}.ord button.w{border-color:var(--red)}
+.ord .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ok);color:var(--bg);font-weight:700;margin-right:8px}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.rule{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.rule>b{width:32px;height:32px;border-radius:50%;background:var(--sea);color:var(--bg);display:grid;place-items:center}
+.rule p{margin:0}b.c{color:var(--red);font-size:1.3em}
+.flip{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.fc{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px;min-height:110px;cursor:pointer;text-align:left}
+.fc b{display:block;font:700 22px "Barlow Condensed",sans-serif;color:var(--sea)}.fc span{display:none;margin-top:6px}
+.fc.on{border-color:var(--sea);background:var(--tint)}.fc.on span{display:block}
+.lk li{margin:6px 0}.lk u{text-decoration:none;background:light-dark(#ffe766,#5a4b00);padding:0 3px;border-radius:3px;font-weight:600}
+.timeline{display:flex;gap:4px;margin:12px 0}
+.tl{flex:var(--w) 1 0;background:var(--tint);border:1.5px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+.tl b{display:block;font:700 20px "Barlow Condensed",sans-serif;color:var(--sea)}
+.check{list-style:none;padding:0}.check li{margin:4px 0}.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+@media(max-width:760px){.timeline{flex-direction:column}.kk div{font-size:20px}}
+
+input.g{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:0;border-bottom:2px solid var(--sea);padding:2px 4px;margin:0 2px;min-width:4ch;max-width:100%}
+input.g.r,.vinp.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+input.g.a,.vinp.a{border-color:#d08a00;background:color-mix(in srgb,#d08a00 16%,var(--bg))}
+input.g.w,.vinp.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.gq p{line-height:2}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:15px}
+.acc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.acc button{font:600 18px "Source Sans 3",sans-serif;min-width:40px;min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.ptext{line-height:2.3;font-size:17px}
+.ptext select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--sea);border-radius:6px;padding:2px 4px;margin:0 2px}
+.ptext select.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.ptext select.w{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--bg))}
+.fq textarea,#ecrta{width:100%;font:17px/1.45 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px}
+.sol{background:var(--tint);border-radius:10px;padding:8px 12px;margin-top:6px}
+.chips span{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:12px;font-size:14px}
+.chips .cin{background:color-mix(in srgb,var(--ok) 20%,var(--bg));color:var(--ok)}.chips .cout{background:color-mix(in srgb,var(--red) 12%,var(--bg));color:var(--red)}
+table.mini{border-collapse:collapse;margin:6px 0}table.mini td,table.mini th{border:1px solid var(--line);padding:4px 10px;text-align:left}
+.vt{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.vq{font-size:20px;margin:10px 0}.vinp{width:100%;font:20px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--sea);border-radius:10px;padding:8px 10px}
+.fc small{display:block;color:var(--mute);font-size:14px}.fc span{font-size:16px;line-height:1.5}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="topbar"><a href="../index.html#elsa/franzoesisch">← Lerncoach › Elsa › Französisch</a></div>
+<header class="hero">
+ <div>
+  <h1>Französisch-Schularbeit am 8. Jänner</h1>
+  <p>Alles für die 2. Schularbeit: Adjektive, ce/cet/cette/ces, qui/que/où, die Verben und die Wörter zu Schule, Portrait und Look. Fast alle Übungen werden <b>sofort korrigiert</b>. Bei Übersetzungen und Texten siehst du eine Musterlösung und kannst dir dein Ergebnis von Claude korrigieren lassen.</p>
+  <span class="pill" id="countdown">Schularbeit am Fr 8.1.2027</span>
+ </div>
+ <div class="kk" aria-label="Die 4 großen Themen">
+  <div><b>1</b> Adjektive<small>Stellung | Endung | beau, nouveau, vieux, fou</small></div>
+  <div><b>2</b> ce, cet, cette, ces<small>und: se, ses, c'est</small></div>
+  <div><b>3</b> qui, que, où<small>Wer? Wen? Wo?</small></div>
+  <div><b>4</b> Verben<small>-er, -ir, -re, se …, unregelmäßige</small></div>
+ </div>
+</header>
+<nav aria-label="Kapitel"><div class="scroll">
+ <a href="#plan">Lernplan</a><a href="#adj">1 Adjektive</a><a href="#demo">2 ce/cet/cette/ces</a><a href="#rel">3 qui/que/où</a><a href="#verbes">4 Verben</a><a href="#voc">5 Wörter</a><a href="#textes">6 Lückentexte</a><a href="#med">7 Mediation</a><a href="#trad">8 Übersetzen</a><a href="#ecrire">9 Text schreiben</a><a href="#test">10 Probe-Schularbeit</a><a href="#korrektur">Korrektur</a>
+</div></nav>
+
+<section id="plan"><div class="in">
+ <h2>Lernplan bis zur Schularbeit</h2>
+ <p class="lead">Jeden Tag etwa 30 Minuten, dazu 5 Minuten <a href="../vokabeln/index.html?kind=elsa&lang=fr">Vokabeltrainer</a> (Lektion „Schularbeit 8.1.2027“). Hak ab, was du geschafft hast.</p>
+ <ul class="check" id="planlist"></ul>
+ <div class="merk"><h4>Tipp deiner Lehrerin</h4><p>Verbformen laut aufsagen und dabei im Zimmer auf und ab gehen, oder sie mit dem Handy aufnehmen und mehrmals anhören. Auf jeden Akzent achten, weibliche Nomen rot, männliche blau.</p></div>
+</div></section>
+
+<section id="adj"><div class="in">
+ <h2>1. Adjektive: Endung und Stellung</h2>
+ <div class="two">
+  <div class="panel"><h4>Regel 1: Das Adjektiv passt sich an</h4>
+   <table class="mini"><tr><th></th><th>männlich</th><th>weiblich</th></tr><tr><td>Einzahl</td><td>petit</td><td>petit<b>e</b></td></tr><tr><td>Mehrzahl</td><td>petit<b>s</b></td><td>petit<b>es</b></td></tr></table>
+   <p class="stat">Endet es schon auf -e, bleibt es weiblich gleich: rouge, pratique, difficile, timide.</p></div>
+  <div class="panel"><h4>Regel 2: Die meisten stehen HINTER dem Nomen</h4>
+   <p>un jean <b>bleu</b> | une histoire <b>vraie</b> | un exercice <b>difficile</b></p>
+   <p><b>Vor</b> dem Nomen stehen nur die kurzen, häufigen. Merkwort <b>BANGS</b>:</p>
+   <ul><li><b>B</b>eauté: beau, joli</li><li><b>A</b>ge: jeune, vieux, nouveau</li><li><b>N</b>ombre: premier, dernier</li><li><b>G</b>ood/bad: bon, mauvais</li><li><b>S</b>ize: grand, petit, gros, long</li></ul></div>
+ </div>
+ <h3>Sonderformen, die oft drankommen</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Endung</th><th>männlich</th><th>weiblich</th><th>Plural m.</th></tr></thead><tbody>
+  <tr><td>-eux → -euse</td><td>heureux, sérieux, ennuyeux, curieux, nerveux</td><td>heureuse, sérieuse …</td><td>heureux (bleibt!)</td></tr>
+  <tr><td>-if → -ive</td><td>sportif, créatif</td><td>sportive, créative</td><td>sportifs</td></tr>
+  <tr><td>-er → -ère</td><td>cher, premier</td><td>chère, première</td><td>chers</td></tr>
+  <tr><td>doppelter Konsonant</td><td>gentil, gros, bon</td><td>gentille, grosse, bonne</td><td>gentils, gros, bons</td></tr>
+  <tr><td>ganz anders</td><td>blanc, long, doux, frais</td><td>blanche, longue, douce, fraîche</td><td>blancs, longs, doux</td></tr>
+  <tr><td>-s / -x bleibt</td><td>gris, gros, heureux</td><td>grise, grosse</td><td>gris, gros, heureux</td></tr>
+  <tr><td>unveränderlich</td><td>marron, orange, chic</td><td>marron, orange, chic</td><td>marron, orange</td></tr>
+ </tbody></table></div>
+ <h3>beau, nouveau, vieux, fou</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th></th><th>beau</th><th>nouveau</th><th>vieux</th><th>fou</th></tr></thead><tbody>
+  <tr><td>m. Einzahl</td><td>un beau pull</td><td>un nouveau jean</td><td>un vieux sac</td><td>un fou rire</td></tr>
+  <tr><td>m. vor Vokal / h</td><td>un <b>bel</b> hôtel</td><td>un <b>nouvel</b> ami</td><td>un <b>vieil</b> ordinateur</td><td>un <b>fol</b> espoir</td></tr>
+  <tr><td>w. Einzahl</td><td>une belle robe</td><td>une nouvelle veste</td><td>une vieille jupe</td><td>une idée folle</td></tr>
+  <tr><td>m. Mehrzahl</td><td>de beaux pulls</td><td>de nouveaux amis</td><td>de vieux sacs</td><td>ils sont fous</td></tr>
+  <tr><td>w. Mehrzahl</td><td>de belles robes</td><td>de nouvelles bottes</td><td>de vieilles jupes</td><td>elles sont folles</td></tr>
+ </tbody></table></div>
+ <div class="trap"><h4>Achtung, zwei Fallen</h4><p><b>1. bel, nouvel, vieil</b> nur bei <b>männlichen</b> Wörtern, die mit Vokal oder stummem h beginnen. Weiblich heißt es immer belle, nouvelle, vieille.<br><b>2. des wird zu de</b>, wenn ein Adjektiv <b>vor</b> dem Nomen steht: <b>de</b> bonnes notes, <b>de</b> nouvelles bottes. (Im Buch steht manchmal noch des. In der Schularbeit ist de die sichere Wahl.)</p></div>
+ <h3>Übung A: Adjektiv an die richtige Stelle (Arbeitsblatt 9)</h3>
+ <p class="lead">Schreib die ganze Wortgruppe mit Adjektiv, zum Beispiel <i>un nouveau pull</i>. Steht nur eine Lücke nach „est/sont“, schreib nur das Adjektiv. Enter oder „Prüfen“.</p>
+ <div class="set" data-set="adj9" data-n="12"></div>
+ <h3>Übung B: beau und nouveau (Cahier 6)</h3>
+ <div class="set" data-set="nb6" data-n="15"></div>
+</div></section>
+
+<section id="demo"><div class="in">
+ <h2>2. ce, cet, cette, ces</h2>
+ <div class="kiste">
+  <div class="kb"><h4>ce</h4><p>männlich, Konsonant<br>ce pull | ce beau manteau</p></div>
+  <div class="kb"><h4>cet</h4><p>männlich, Vokal oder stummes h<br>cet anorak | cet élève | cet hôtel</p></div>
+  <div class="kb"><h4>cette</h4><p>weiblich<br>cette jupe | cette écharpe</p></div>
+  <div class="kb"><h4>ces</h4><p>Mehrzahl<br>ces baskets | ces cahiers</p></div>
+ </div>
+ <p class="stat">Es zählt das Wort <b>direkt danach</b>: <b>cet</b> ancien élève, aber <b>ce</b> beau manteau. Mit <b>-ci</b> (hier) und <b>-là</b> (dort): ces baskets-là.</p>
+ <h3>Die Verwechsler: ce, se, c'est, ces, ses</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Wort</th><th>bedeutet</th><th>Test</th><th>Beispiel</th></tr></thead><tbody>
+  <tr><td><b>se</b></td><td>sich</td><td>direkt danach ein Verb</td><td>Léa <b>se</b> lève.</td></tr>
+  <tr><td><b>ses</b></td><td>seine, ihre (Mehrzahl)</td><td>„seine/ihre“ passt</td><td>Paul prend <b>ses</b> cahiers.</td></tr>
+  <tr><td><b>ces</b></td><td>diese</td><td>„diese“ passt</td><td>Regarde <b>ces</b> baskets!</td></tr>
+  <tr><td><b>c'est</b></td><td>das ist, es ist</td><td>„das ist“ passt</td><td><b>C'est</b> trop cher.</td></tr>
+  <tr><td><b>ce</b></td><td>dieser | das (in ce que, ce qui, ce sont)</td><td>vor männlichem Nomen oder vor que/qui</td><td><b>Ce</b> qu'il aime … | <b>Ce</b> sont mes amis.</td></tr>
+ </tbody></table></div>
+ <h3>Übung A: ce, cet, cette oder ces? (Arbeitsblatt 4)</h3>
+ <div class="set" data-set="dem4" data-n="12"></div>
+ <h3>Übung B: ce, se, c'est, ces, ses, cette oder cet? (Arbeitsblatt 5)</h3>
+ <div class="set" data-set="dem5" data-n="12"></div>
+</div></section>
+
+<section id="rel"><div class="in">
+ <h2>3. Relativpronomen: qui, que, où</h2>
+ <div class="kiste">
+  <div class="kb"><h4>qui <small>(Wer oder was?)</small></h4><p>Subjekt. Danach kommt meist gleich das <b>Verb</b>.<br>une école <b>qui</b> est grande</p></div>
+  <div class="kb"><h4>que / qu' <small>(Wen oder was?)</small></h4><p>Objekt. Danach kommt eine <b>Person</b>: je, on, les élèves …<br>une école <b>que</b> les élèves aiment | <b>qu'</b>on fait</p></div>
+  <div class="kb"><h4>où <small>(Wo?)</small></h4><p>Ort (und Zeit).<br>une école <b>où</b> il y a une cantine</p></div>
+ </div>
+ <div class="merk"><h4>Merksatz</h4><p>Nach <b>qui</b> folgt das Verb, nach <b>que</b> eine Person. Vor Vokal wird que zu <b>qu'</b>, qui bleibt immer qui.</p></div>
+ <h3>Übung A: qui, que, qu' oder où?</h3>
+ <div class="set" data-set="rel" data-n="12"></div>
+ <h3>Übung B: Verbinde die beiden Sätze (Cahier 4c)</h3>
+ <div class="set" data-set="rel2" data-n="6"></div>
+</div></section>
+
+<section id="verbes"><div class="in">
+ <h2>4. Verben im Präsens</h2>
+ <div class="kiste">
+  <div class="kb"><h4>-er (porter)</h4><p>-e, -es, -e, -ons, -ez, -ent</p></div>
+  <div class="kb"><h4>-ir (dormir, sortir)</h4><p>dors, dors, dort, dormons, dormez, dorment</p></div>
+  <div class="kb"><h4>-re (attendre)</h4><p>-s, -s, –, -ons, -ez, -ent</p></div>
+  <div class="kb"><h4>se … (s'habiller)</h4><p>je me, tu te, il se, nous nous, vous vous, ils se</p></div>
+ </div>
+ <div class="trap"><h4>Kleine Stolpersteine bei -er</h4><p>nous man<b>ge</b>ons | nous commen<b>ç</b>ons | je préf<b>è</b>re, nous préf<b>é</b>rons | j'ach<b>è</b>te | je me l<b>è</b>ve | je m'appe<b>ll</b>e, nous nous appe<b>l</b>ons | je pa<b>i</b>e, j'essa<b>i</b>e (y wird zu i)</p></div>
+ <div class="merk"><h4>Verneinung</h4><p><b>ne</b> … <b>pas</b> (nicht) | <b>ne</b> … <b>plus</b> (nicht mehr) umschließen das Verb: Je <b>ne</b> porte <b>pas</b> d'uniforme. Bei se-Verben kommt das <b>se</b> mit hinein: Je <b>ne</b> me lève <b>pas</b>. Nach der Verneinung wird un, une, des zu <b>de</b>: pas <b>de</b> limonade, pas <b>d'</b>uniforme.</p></div>
+ <h3>Die unregelmäßigen Verben</h3>
+ <p class="lead">Tipp eine Karte an, dann siehst du alle Formen.</p>
+ <div class="flip" id="conj"></div>
+ <h3>Verb-Trainer</h3>
+ <p class="lead">Schreib die ganze Form mit Subjekt, zum Beispiel <i>nous mangeons</i> oder <i>je ne me lève pas</i>.</p>
+ <div class="vt">
+  <label><input type="checkbox" id="vtneg"> mit Verneinung (ne … pas / ne … plus)</label>
+  <p class="vq" id="vtq"></p>
+  <input id="vta" class="vinp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Verbform">
+  <div class="acc" data-for="vta"></div>
+  <p><button class="btn p" type="button" id="vtcheck">Prüfen</button> <button class="btn" type="button" id="vtnext">Nächste</button></p>
+  <p class="fb" id="vtfb" aria-live="polite"></p>
+ </div>
+ <h3>Übung A: pouvoir, vouloir, lire, écrire (Cahier 5)</h3>
+ <div class="set" data-set="pv" data-n="11"></div>
+ <h3>Übung B: Arbeitsblatt „Les verbes au présent“ (74 Sätze)</h3>
+ <p class="lead">Schreib nur das Verb, mit Verneinung und se, wenn nötig. Jede Runde 12 Sätze.</p>
+ <div class="set" data-set="vb" data-n="12"></div>
+</div></section>
+
+<section id="voc"><div class="in">
+ <h2>5. Wörter: Schule, Portrait, Gefühle, Look</h2>
+ <p class="lead">Die Wörter aus den Arbeitsblättern findest du auch im <a href="../vokabeln/index.html?kind=elsa&lang=fr">Vokabeltrainer</a> unter „Schularbeit 8.1.2027“. Hier übst du sie im Satz, mit der richtigen Endung.</p>
+ <div class="set" data-set="voc" data-n="12"></div>
+</div></section>
+
+<section id="textes"><div class="in">
+ <h2>6. Lückentexte mit Wortbank</h2>
+ <p class="lead">Wähle für jede Lücke das passende Wort. Ein paar Wörter bleiben übrig.</p>
+ <h3>La première semaine après la rentrée</h3><div class="pick" data-pick="RENTREE"></div>
+ <h3>Mon look</h3><div class="pick" data-pick="LOOK"></div>
+ <h3>Ma vie d'école</h3><div class="pick" data-pick="ECOLE"></div>
+</div></section>
+
+<section id="med"><div class="in">
+ <h2>7. Mediation: „Les Héritiers“</h2>
+ <p class="lead">Lies den Text auf deinem Arbeitsblatt („L'école au cinéma“) und beantworte die Fragen <b>auf Deutsch</b>. Wie ein Detektiv: zuerst die Fragen lesen, dann den Text nach den Antworten absuchen. Unbekannte Wörter überspringen.</p>
+ <div class="free" data-free="MED"></div>
+</div></section>
+
+<section id="trad"><div class="in">
+ <h2>8. Übersetzen</h2>
+ <p class="lead">Übersetze ins Französische, dann vergleiche mit der Musterlösung. Grün markiert sind die Bausteine, die du richtig hast. Es gibt oft mehrere richtige Lösungen.</p>
+ <div class="merk"><h4>Bausteine, die du immer brauchst</h4><p><b>Verbinden:</b> et, mais, parce que, donc, quand, d'abord, ensuite, enfin, aussi | <b>Zeit:</b> le lundi (montags), lundi (am Montag), le matin, le soir, après les cours, en hiver, en été, aujourd'hui | <b>Wetter:</b> il pleut, il neige, il fait beau / chaud / froid, il y a du vent | <b>Ort:</b> à Vienne, en Autriche, au lycée, dans la boutique, à la maison, chez nous, à côté de</p></div>
+ <h3>Wortgruppen (Vocabulaire l'école, Exercice 2)</h3>
+ <div class="free" data-free="TRAD2"></div>
+ <h3>Sätze (Exercice 6 und 12 bis 45)</h3>
+ <p><button class="btn" type="button" id="tradmore">Andere 6 Sätze</button></p>
+ <div class="free" data-free="TRAD" data-n="6"></div>
+</div></section>
+
+<section id="ecrire"><div class="in">
+ <h2>9. Einen Text schreiben</h2>
+ <p class="lead">In der Schularbeit gibt es einen Teil „Text“. Wähle ein Thema, schreib mindestens 6 Sätze und prüfe mit der Checkliste. Danach kannst du dir die Musterlösung ansehen oder den Text von Claude korrigieren lassen.</p>
+ <ul class="check" id="wcheck">
+  <li><label><input type="checkbox"> Jeder Satz hat ein Subjekt und ein richtig konjugiertes Verb</label></li>
+  <li><label><input type="checkbox"> Adjektive an der richtigen Stelle und mit der richtigen Endung</label></li>
+  <li><label><input type="checkbox"> Verbindungswörter: et, mais, parce que, donc, quand</label></li>
+  <li><label><input type="checkbox"> Alle Akzente gesetzt</label></li>
+  <li><label><input type="checkbox"> Mindestens 2 Wörter aus der neuen Unité (rentrée, emploi du temps, look …)</label></li>
+ </ul>
+ <div id="ecr"></div>
+</div></section>
+
+<section id="test"><div class="in">
+ <h2>10. Probe-Schularbeit</h2>
+ <p class="lead">25 gemischte Aufgaben aus allen Kapiteln, jedes Mal andere. Ab 21 richtigen bist du sehr gut vorbereitet.</p>
+ <button class="btn p" type="button" id="tnew">Probe-Schularbeit starten</button>
+ <div id="tq"></div>
+</div></section>
+
+<section id="korrektur"><div class="in">
+ <h2>Korrektur durch Claude</h2>
+ <p class="lead">Alle Lücken-Übungen korrigiert die Seite sofort. Für Übersetzungen und eigene Texte gibt es zusätzlich das hier:</p>
+ <ol class="tips">
+  <li>Tipp bei einer Übersetzung oder einem Text auf <b>„📋 Für Claude kopieren“</b>. Deine Antworten werden mit einem fertigen Auftrag kopiert.</li>
+  <li>Öffne die Claude-App (oder lass Mama oder Papa es tun) und füge alles mit Einfügen ein.</li>
+  <li>Claude korrigiert jeden Satz, erklärt die Fehler auf Deutsch und gibt dir einen Tipp für die Schularbeit.</li>
+ </ol>
+ <p class="stat">Deine Antworten bleiben auf diesem Gerät gespeichert, auch wenn du die Seite schließt.</p>
+</div></section>
+
+<footer>Lerncoach | Elsa | Französisch | 2. Schularbeit am 8.1.2027 | Grundlage: Stoffblatt, Cahier d'activités (La rentrée des amis, Übungen 1 bis 6) und Arbeitsblätter 1 bis 9 deiner Lehrerin.</footer>
+<script>
+/* Aufgaben: [Text mit ___ für jede Lücke, [Antworten Lücke 1], [Antworten Lücke 2] …, Hinweis] */
+const ADJ9=[
+["C'est ___. (neu | un pull)",["un nouveau pull"],"nouveau steht VOR dem Nomen (BANGS)."],
+["Léa porte ___ à la fête. (schön | une robe)",["une belle robe","une jolie robe"],"beau → belle, steht vor dem Nomen."],
+["___ est trop petite. (alt | ma jupe)",["ma vieille jupe"],"vieux → vieille, vor dem Nomen."],
+["Les prix des vêtements de marque sont ___. (verrückt)",["fous"],"fou → fous (m. Plural)."],
+["___ s'appelle Théo. (neu | mon ami)",["mon nouvel ami"],"Vor Vokal: nouvel!"],
+["J'achète ___ pour la fête. (weiß | une chemise)",["une chemise blanche"],"Farben stehen NACH dem Nomen. blanc → blanche."],
+["Julie a ___ pour l'école. (praktisch | un sac)",["un sac pratique"],"pratique endet schon auf -e."],
+["Notre professeure d'histoire est très ___. (seriös)",["sérieuse"],"-eux → -euse."],
+["Elle met ___ en hiver. (lang | une écharpe)",["une longue écharpe"],"long → longue, vor dem Nomen."],
+["Mon frère porte ___. (blau | un jean)",["un jean bleu"],"Farbe nach dem Nomen."],
+["Mes copines portent ___. (rosa | des chaussures)",["des chaussures roses"],"rose richtet sich nach dem Nomen (anders als marron, orange)."],
+["Les élèves sont ___ avant l'examen. (nervös)",["nerveux"],"nerveux bleibt im m. Plural gleich."],
+["Le professeur donne ___. (schwierig | un exercice)",["un exercice difficile"],"difficile steht nach dem Nomen."],
+["Zoé porte ___. (schwarz | une casquette)",["une casquette noire"],"noir → noire."],
+["J'aime ___ de ma sœur. (elegant | les vêtements)",["les vêtements élégants"],"élégant → élégants, nach dem Nomen."],
+["Les devoirs d'aujourd'hui sont ___. (einfach)",["faciles","simples"],"Plural: -s."],
+["C'est ___. (wahr | une histoire)",["une histoire vraie"],"vrai → vraie, nach dem Nomen."],
+["Nous avons ___. (langweilig | un cours de géographie)",["un cours de géographie ennuyeux"],"ennuyeux steht nach der ganzen Wortgruppe."],
+["___ adorent la mode. (hübsch | les filles de ma classe)",["les jolies filles de ma classe"],"joli steht vor dem Nomen."],
+["Mon professeur de sport est très ___. (sportlich)",["sportif"],"m. Singular: sportif (f.: sportive)."],
+["___ coûte 90 euros. (grau | cette veste)",["cette veste grise"],"gris → grise."],
+["Les élèves portent ___ en hiver. (weich | des pulls)",["des pulls doux"],"doux bleibt im m. Plural gleich (f.: douce)."],
+["Elle est ___ de sa nouvelle jupe. (glücklich)",["heureuse","contente"],"-eux → -euse | content → contente."],
+["Tom et Lucas sont ___ après le cours de sport. (müde)",["fatigués"],"m. Plural: -s."],
+["Ma sœur a ___ en maths. (gut | de notes)",["de bonnes notes"],"des + Adjektiv vor dem Nomen → de: de bonnes notes."],
+["Nous avons ___. (jung | un professeur d'anglais)",["un jeune professeur d'anglais"],"jeune vor dem Nomen."],
+["Les sacs de marque sont trop ___. (teuer)",["chers"],"cher → chers."],
+["___ ne marche plus. (alt | mon ordinateur)",["mon vieil ordinateur"],"Vor Vokal: vieil!"],
+["Le cours d'espagnol est ___ pour les élèves. (anstrengend)",["fatigant"],"fatigant (ohne u!)."],
+["Elle a ___. (neu | de bottes)",["de nouvelles bottes"],"de + Adjektiv vor Plural-Nomen, botte ist weiblich."],
+["La cour de l'école est ___. (riesig)",["immense","énorme"],""],
+["C'est ___ à l'école. (erster | mon jour)",["mon premier jour"],"premier vor dem Nomen."],
+["Les salles de classe sont ___ en hiver. (kalt)",["froides"],"salle ist weiblich, Plural."],
+["La mode de cet été est ___. (seltsam)",["bizarre","étrange"],""]];
+const NB6=[
+["Elles sont ___ tes chaussures!",["belles"],"chaussures: f. Plural."],
+["Et tu as un ___ jean?",["nouveau"],"jean: m., beginnt mit Konsonant."],
+["J'ai aussi une ___ robe rouge.",["nouvelle"],""],
+["Moi, je n'ai pas de ___ vêtements.",["nouveaux"],""],
+["J'ai déjà des très ___ vêtements à la maison.",["beaux"],""],
+["Mais pour la rentrée j'ai un ___ sac!",["nouveau"],""],
+["Regarde! – Il est ___!",["beau"],""],
+["Oh regarde, le ___ élève de la 4e D.",["nouvel"],"élève beginnt mit Vokal → nouvel."],
+["… avec sa ___ veste bleue.",["belle","nouvelle"],""],
+["C'est une ___ année scolaire qui commence!",["nouvelle","belle"],""],
+["un ___ hôtel (schön)",["bel"],"Vor Vokal oder stummem h: bel."],
+["un ___ ordinateur (neu)",["nouvel"],""],
+["un ___ ami (alt)",["vieil"],""],
+["des ___ maisons (alt)",["vieilles"],""],
+["une idée ___ (verrückt)",["folle"],"fou → folle."]];
+const DEM4=[
+["___ pull est trop grand.",["ce"],"pull: m."],["___ jupe noire est très chic.",["cette"],""],["Tu aimes ___ baskets blanches?",["ces"],""],
+["___ anorak est chaud.",["cet"],"m. + Vokal → cet."],["___ élève est toujours à l'heure.",["cet","cette"],"élève kann m. oder f. sein."],
+["Je ne mets pas ___ casquette en classe.",["cette"],""],["___ cahiers sont dans mon cartable.",["ces"],""],
+["Qu'est-ce que tu penses de ___ écharpe rouge?",["cette"],"écharpe ist weiblich."],["___ uniforme est obligatoire.",["cet"],""],
+["___ beau manteau coûte cher.",["ce"],"Es zählt das Wort direkt danach: beau → Konsonant → ce."],
+["___ ancien élève porte un costume.",["cet"],""],["___ nouvelle trousse est jolie.",["cette"],""],
+["Pourquoi tu portes ___ vieux jean?",["ce"],""],["___ examen est difficile.",["cet"],""],
+["Elle achète ___ lunettes de soleil.",["ces"],""],["___ après-midi, nous avons sport.",["cet"],""],
+["___ chaussettes vertes sont à moi.",["ces"],""],["___ ordinateur est nouveau.",["cet"],""],
+["Je cherche ___ stylo bleu.",["ce"],""],["___ excellente élève a de bonnes notes.",["cette"],"excellente → weiblich."],
+["___ autre pull est trop petit.",["cet"],""],["Les élèves portent ___ chapeaux pour la fête?",["ces"],""],
+["___ classe est très grande.",["cette"],""],["___ cartable est lourd.",["ce"],""]];
+const DEM5=[
+["Le matin, Léa ___ lève à sept heures.",["se"],"se lever (Reflexivpronomen)."],["___ élève oublie toujours son cartable.",["cet","cette"],""],
+["Paul prend son sac, sa trousse et ___ cahiers.",["ses"],"seine Hefte → ses."],["Regarde ___ baskets-là: elles sont super!",["ces"],""],
+["___ qu'il aime, c'est la mode italienne.",["ce"],"ce que = das, was."],["Ma sœur ne ___ maquille jamais pour aller au lycée.",["se"],""],
+["___ jupe est trop courte pour l'école.",["cette"],""],["Pourquoi ___ élèves-ci ne portent-ils pas d'uniforme?",["ces"],""],
+["Julie met ___ mains dans ___ poches.",["ses"],["ses"],"ihre Hände, ihre Taschen."],
+["___ manteau est élégant, mais ___ trop cher.",["ce"],["c'est"],""],
+["Les élèves ___ dépêchent pour arriver à l'heure.",["se"],""],["___ sont mes nouveaux camarades de classe.",["ce"],"Ce sont … = Das sind …"],
+["Je ne sais pas ___ qui est arrivé à Camille.",["ce"],"ce qui = was."],["Aujourd'hui, ___ l'anniversaire de ma copine.",["c'est"],""],
+["Mon frère ___ couche tard le week-end.",["se"],""],["___ après-midi, nous avons un contrôle de maths.",["cet"],""],
+["Léa ___ regarde dans le miroir et trouve ___ nouvelle veste très belle.",["se"],["cette","sa"],""],
+["Les amis ___ retrouvent devant le lycée.",["se"],""],["Je ne comprends pas ___ que le prof explique.",["ce"],""],
+["Il ___ trouve beau avec ___ nouveau costume.",["se"],["ce","son"],""],["___ chaussettes-ci sont trop petites.",["ces"],""],
+["Pauline range ses affaires et ___ prépare pour le cours.",["se"],""],["Dans ___ lycée, il y a mille élèves.",["ce"],""],
+["___ vraiment dommage de ne pas porter d'uniforme.",["c'est"],""],["Je n'achète pas ___ anorak: il est trop cher.",["cet"],""],
+["Tu vois ___ élèves devant le magasin?",["ces"],""],["Théo cherche ___ lunettes et sa veste partout.",["ses"],""],
+["La prof ___ rend compte que ___ classe est trop bruyante.",["se"],["cette","sa"],""],
+["___ n'est pas facile de choisir ___ tenue pour la fête.",["ce"],["cette","sa","une"],"Ce n'est pas … (verneintes c'est)."],
+["Les garçons ___ moquent de ___ pull ridicule.",["se"],["ce","son"],""]];
+const REL=[
+["La cantine est l'endroit ___ les élèves mangent.",["où"],"Wo essen sie? → où."],["Les profs sont des personnes ___ travaillent au collège.",["qui"],"Wer arbeitet? → Subjekt → qui."],
+["La jupe est un vêtement ___ beaucoup de filles portent.",["que"],"Was tragen die Mädchen? → Objekt → que."],["Le gymnase, c'est la salle ___ les élèves ont E.P.S.",["où"],""],
+["L'E.P.S. est une matière ___ les élèves adorent.",["que"],""],["Les devoirs sont les exercices ___ on fait à la maison.",["qu'"],"que + on → qu'on."],
+["Voilà le prof ___ explique bien.",["qui"],""],["C'est la boutique ___ j'achète mes vêtements.",["où"],""],
+["C'est la robe ___ ma sœur préfère.",["que"],""],["J'ai une copine ___ adore la mode.",["qui"],""],
+["C'est le film ___ il aime.",["qu'"],"que + il → qu'il."],["Paris est la ville ___ j'habite.",["où"],""]];
+const REL2=[
+["Monsieur Clerec est un professeur. Il est parfois en retard.",["Monsieur Clerec est un professeur qui est parfois en retard."]],
+["Le français est une matière. Je n'aime pas le français.",["Le français est une matière que je n'aime pas."]],
+["Monsieur Clerec est un prof de français. Il est aussi un acteur.",["Monsieur Clerec est un prof de français qui est aussi un acteur.","Monsieur Clerec est un prof de français qui est aussi acteur."]],
+["Les élèves vont au théâtre. Le théâtre se trouve près du collège.",["Les élèves vont au théâtre qui se trouve près du collège."]],
+["C'est le théâtre de la ville. Monsieur Clerec joue sa pièce ici.",["C'est le théâtre de la ville où Monsieur Clerec joue sa pièce."]],
+["Il joue la pièce «Art». J'aime beaucoup cette pièce.",["Il joue la pièce «Art» que j'aime beaucoup.","Il joue la pièce Art que j'aime beaucoup."]]];
+const PV=[
+["Léo, tu ___ aller à la piscine avec moi? (vouloir)",["veux"],""],["Non, désolé, je ne ___ pas. (pouvoir)",["peux"],""],
+["Avec ma mère, nous ___ aller au cinéma aujourd'hui. (vouloir)",["voulons"],""],["Nous ___ une pièce de théâtre ensemble, Laura? (écrire)",["écrivons"],""],
+["Bonne idée! Nous ___ une pièce sur la rentrée scolaire. (pouvoir écrire)",["pouvons écrire"],"pouvoir + Infinitiv."],["Qui ___ préparer un projet sur l'histoire de Paris? (pouvoir)",["peut"],"qui → 3. Person Singular."],
+["Vous ___ le livre «Tout sur Paris» (lire)",["lisez"],""],["et vous ___ deux pages. (écrire)",["écrivez"],""],
+["Monsieur, nous ___ faire ce projet! (vouloir)",["voulons"],""],["Les professeurs ___ avoir des élèves qui n'arrivent pas en retard! (vouloir)",["veulent"],""],
+["Mais, madame, elles ne ___ pas être en cours aujourd'hui. (pouvoir)",["peuvent"],""]];
+const VB=[
+["Les élèves ___ d'uniforme. (nicht tragen)",["ne portent pas"]],["Vous ___ prêts pour la rentrée? (sein)",["êtes"]],["Elles ___ un nouvel anorak. (wollen)",["veulent"]],
+["Mes copines ___ porter cette jupe à l'école. (nicht mehr können)",["ne peuvent plus"]],["Ils ___ leurs baskets pour le cours de sport. (anziehen)",["mettent"]],
+["Qu'est-ce que vous ___ pour avoir de bonnes notes? (machen)",["faites"]],["Les profs ___ leurs livres pour aller en cours. (nehmen)",["prennent"]],
+["Les filles ___ des chaussettes blanches. (kaufen)",["achètent"]],["Ils ___ cette histoire. (nicht lesen)",["ne lisent pas"]],["Elles ___ une belle robe dans la vitrine. (sehen)",["voient"]],
+["Les garçons ___ de limonade en classe. (nicht trinken)",["ne boivent pas"]],["Vous ___ en retard? (nicht mehr sein)",["n'êtes plus"]],["Mes parents ___ à la présentation. (kommen)",["viennent"]],
+["Les élèves ___ les verbes. (lernen)",["apprennent"]],["Elles ___ l'exercice de maths. (nicht verstehen)",["ne comprennent pas"]],["Ils ___ cours de dessin. (haben)",["ont"]],
+["Les enfants ___ pendant le cours. (nicht schlafen)",["ne dorment pas"]],["Mes cousines ___ pour faire les magasins. (ausgehen)",["sortent"]],["Ils ___ au lycée à pied. (gehen)",["vont"]],
+["Les élèves ___ une lettre. (schreiben)",["écrivent"]],["Elles ___ de vieilles fringues. (nicht haben)",["n'ont pas"]],["Vous ___ du sport le mardi? (machen)",["faites"]],
+["Ils ___ avoir peur. (nicht mehr wollen)",["ne veulent plus"]],["Les copines ___ pour la fête. (sich anziehen)",["s'habillent"]],
+["Le prof ___ au cours de sport. (nicht viel verlangen)",["ne demande pas beaucoup","n'exige pas beaucoup"]],["Les clients ___ la veste bleue. (nicht nehmen)",["ne prennent pas"]],
+["Elles ___ des vêtements sportifs. (tragen)",["portent"]],["Mes profs ___ sévères. (nicht mehr sein)",["ne sont plus"]],["Nous ___ du chocolat chaud. (trinken)",["buvons"]],
+["Les élèves ___ le bus pour aller à l'école. (warten auf)",["attendent"]],["Je ___ ma trousse. (nicht sehen)",["ne vois pas"]],["Tu ___ ton manteau. (anziehen)",["mets"]],
+["Nous ___ à la cantine tous les jours. (essen)",["mangeons"]],["Vous ___ contents de votre pull? (sein)",["êtes"]],["Elles ___ à l'école en jupe. (nicht kommen)",["ne viennent pas"]],
+["Ils ___ un magazine de mode. (lesen)",["lisent"]],["Le lundi les élèves ___ tôt. (nicht aufstehen)",["ne se lèvent pas"]],["Elles ___ Léa et Emma. (heißen)",["s'appellent"]],
+["Vous ___ la mode. (nicht verstehen)",["ne comprenez pas"]],["Les filles ___ les jeans aux pantalons. (bevorzugen)",["préfèrent"]],["Ils ___ le cours à huit heures. (beginnen)",["commencent"]],
+["Nous ___ à la piscine de l'école. (schwimmen)",["nageons"]],["Mon père ___ une cravate bleue. (wollen)",["veut"]],["Nous ___ porter ces chaussures. (nicht mehr können)",["ne pouvons plus"]],
+["Les élèves ___ contents de leurs notes. (nicht sein)",["ne sont pas"]],["Mes amies ___ pour le cours. (sich beeilen)",["se dépêchent"]],["Les profs ___ au tableau. (nicht schreiben)",["n'écrivent pas"]],
+["Ils ___ le tableau. (nicht mehr sehen)",["ne voient plus"]],["Elles ___ des photos pendant l'excursion. (nehmen)",["prennent"]],["Elles ___ de casquette. (nicht anziehen)",["ne mettent pas"]],
+["Tu ___ à la boutique pour acheter des fringues? (gehen)",["vas"]],["Nous ___ en quatrième. (sein)",["sommes"]],["Vous ___ de l'eau avant d'aller au lit? (trinken)",["buvez"]],
+["Les élèves ___ leurs devoirs après l'école. (machen)",["font"]],["Ils ___ à l'école en bus. (kommen)",["viennent"]],["Pour moi, il ___ important d'acheter des vêtements de marque. (nicht sein)",["n'est pas"]],
+["Pendant la récréation, ils ___ au foot dans la cour. (spielen)",["jouent"]],["Nous ___ à la cantine à midi. (essen)",["mangeons"]],["Vous ___ quelle taille? (haben → im Französischen mit faire)",["faites"]],
+["Ils ___ à la caisse. (zahlen)",["paient","payent"]],["Mes copains ___ encore. (schlafen)",["dorment"]],["Mes frères ___ à sept heures pour être à l'heure. (aufstehen)",["se lèvent"]],
+["Je ___ de stylo. (nicht mehr haben)",["n'ai plus"]],["Mes cousines ___ le français depuis trois ans. (lernen)",["apprennent"]],["Qu'est-ce qu'ils ___ pour avoir de bonnes notes? (machen)",["font"]],
+["Elles ___ une jolie robe dans la vitrine. (sehen)",["voient"]],["Ils ___ une jupe dans la cabine d'essayage. (probieren)",["essaient","essayent"]],["Elles ___ beaucoup pendant leur temps libre. (lesen)",["lisent"]],
+["Ils ___ une lettre pour leurs correspondants. (schreiben)",["écrivent"]],["Vous ___ mon cahier d'anglais? (sehen)",["voyez"]],["Vous ___ m'aider avec cet exercice? (können)",["pouvez"]],
+["Nous ___ cet uniforme. (anziehen)",["mettons"]],["Elle ___ une écharpe. (kaufen)",["achète"]],["Ce soir je ___ en noir. (sich anziehen)",["m'habille"]],
+["Avant le cours de sport, nous ___ dans le vestiaire. (sich umziehen)",["nous changeons"]],["Dans la boutique, elle ___ une robe à fleurs. (anprobieren)",["essaie","essaye"]],
+["Il fait chaud: tu ___ ta veste. (ausziehen)",["enlèves"]],["Mes copines ___ souvent. (sich schwarz kleiden)",["s'habillent en noir"]],
+["Je ___ un bonnet quand il neige. (anziehen)",["mets"]],["Vous ___ des bottes rouges. (kaufen)",["achetez"]],["Le soir, Léa ___ et se couche. (sich ausziehen)",["se déshabille"]]];
+const VOC=[
+["Le premier jour après les vacances, c'est la ___.",["rentrée"],""],["C'est son premier jour dans cette école: c'est un ___.",["nouveau"],""],
+["Entre les cours, il y a une ___ dans la cour.",["récréation","récré"],""],["Sophia est très bonne en histoire, elle adore cette ___.",["matière"],""],
+["Regarde dans ton ___ du ___.",["emploi"],["temps"],"l'emploi du temps = Stundenplan."],
+["Le prof de maths est ___ (streng) et un peu ___ (kompliziert).",["strict","sévère"],["compliqué"],""],
+["La prof d'anglais est ___ (genial) et très ___ (lustig).",["géniale"],["drôle","marrante","amusante"],"prof ist hier weiblich: géniale."],
+["Le cours de physique est ___ (anstrengend) et ___ (schwierig).",["fatigant"],["difficile"],""],
+["Les cours d'arts plastiques sont ___ (kreativ) et ___ (unterhaltsam).",["créatifs"],["amusants","divertissants","marrants"],"-if → -ifs."],
+["L'histoire est ___ (spannend); la géographie est ___ (eintönig).",["passionnante","intéressante"],["ennuyeuse","monotone"],"histoire und géographie sind weiblich."],
+["Ma prof de latin est ___ (seltsam), mais elle est ___ (nett).",["bizarre","étrange"],["sympa","gentille"],""],
+["Léa est ___ (gut) en français, mais elle est ___ (sehr schlecht) en maths.",["bonne","forte"],["nulle","très mauvaise"],""],
+["J'ai de ___ (schlechte) notes en chimie, mais de ___ (gute) notes en musique.",["mauvaises"],["bonnes"],""],
+["Mon oncle Marc est ___ (groß) et ___ (muskulös).",["grand"],["musclé"],""],
+["Il a les cheveux ___ (kurz) et ___ (grau).",["courts"],["gris"],""],
+["Il porte une ___ (Bart) et des ___ (Brille).",["barbe"],["lunettes"],""],
+["Sa femme Julie est ___ (klein) et ___ (schlank).",["petite"],["mince"],""],
+["Elle a les cheveux ___ (lang) et ___ (gelockt) et les yeux ___ (grün).",["longs"],["bouclés"],["verts"],""],
+["Marc est très ___ (lustig) et ___ (freundlich), mais Julie est un peu ___ (schüchtern).",["drôle","marrant"],["sympa","gentil","aimable"],["timide"],""],
+["Tom n'a rien mangé depuis ce matin: il ___.",["a faim"],""],["Julie a de la fièvre: elle est ___.",["malade"],""],
+["Le prof crie parce que les élèves font du bruit: il est ___.",["en colère"],""],["Paul pense à Emma toute la journée: il est ___.",["amoureux"],""],
+["Max veut tout savoir sur la nouvelle élève: il est ___.",["curieux"],""],["Anna a travaillé jusqu'à minuit: elle est ___.",["fatiguée"],""],
+["Un gros chien court vers Lucas: il ___.",["a peur"],""],["Sarah rougit devant toute la classe: elle est ___.",["embarrassée"],""],
+["Mon frère a une très bonne note à l'examen: il est ___.",["fier"],""],["Camille a perdu son chat: elle est ___.",["triste"],""]];
+/* Lückentexte mit Buchstaben-Wortbank */
+const LOOK={bank:{A:"faites",B:"beau",C:"sous",D:"nouvelle",E:"avec",F:"noir",G:"achètent",H:"en",I:"belles",J:"vont",K:"va",L:"nouveaux",M:"dans",N:"aimons",O:"mets",P:"sommes",Q:"pour",R:"blanches",S:"veut"},
+ text:"Salut! Je m'appelle Jules et mon look est très important pour moi. Le matin, je [O] un jean [F] et un [B] pull gris. Mon frère [S] toujours des baskets de marque, mais mes parents [G] mes vêtements au marché. Ma sœur a une [D] veste et de [I] chaussures [R]. Cette veste [K] très bien à ma sœur. Mon amie et moi, nous [N] les mêmes couleurs. Et vous, qu'est-ce que vous [A] pour être à la mode? Samedi, je vais [M] une boutique de mode. La veste de mon père est [H] cuir. Je mets cette veste [Q] aller à la fête. Je discute [E] mes [L] copains."};
+const ECOLE={bank:{A:"longs",B:"pour",C:"me lève",D:"vertes",E:"dans",F:"ai",G:"donnent",H:"avec",I:"sous",J:"nouveau",K:"prend",L:"lis",M:"apprennent",N:"en",O:"vont",P:"vieille",Q:"peux",R:"sommes",S:"commençons",T:"contentes"},
+ text:"Je m'appelle Emma et j'[F] quinze ans. Je suis élève [E] un lycée à Vienne. Le matin, je [C] à six heures et demie. Mon frère [K] le bus, mais moi, je vais à l'école [N] vélo. Nous [S] les cours à huit heures. Les élèves [M] une langue étrangère. Notre [P] école a un [J] professeur d'anglais. Mes copines et moi, nous [R] très [T] de nos notes. Les profs [G] beaucoup de devoirs et les cours sont [A]. Je ne [Q] pas dormir en classe. Je mange [H] mes copines à la cantine. Je travaille beaucoup [B] avoir de bonnes notes. Le soir, je [L] un livre ou un magazine de mode."};
+const RENTREE={bank:{A:"rentrée",B:"contents",C:"emploi du temps",D:"a peur",E:"nouveau",F:"matières",G:"récréation",H:"triste"},
+ text:"C'est la [A]! Cette année, les élèves de la 4e B sont [B] parce que les profs sont tous sympas et ils ont un bon [C]. Mais Pierre [D] parce qu'il est [E] dans ce collège et il n'est pas très bon élève. Il est nul dans beaucoup de [F], surtout les maths. À la [G], les élèves vont voir Pierre dans la cour. Il a l'air [H] et Marielle lui demande: «Pierre, combien font 1+1?» «2!», répond Pierre. «Tu vois, tu es super en maths!»"};
+/* Freie Aufgaben mit Musterlösung */
+const MED=[
+["Um welche Art von Film handelt es sich?","Ein Filmdrama (film dramatique), das auf einer wahren Geschichte beruht."],
+["In welchem Teil von Frankreich spielt der Film?","In der Nähe von Paris (in einer Schule im Großraum Paris)."],
+["Was hat der Film mit unserem Thema „Schule“ zu tun?","Er spielt in einer schwierigen Schule (collège) und zeigt eine Klasse, ihre Lehrer und ein Schulprojekt."],
+["Was ist schwierig im Film?","Die Schüler kommen aus schwierigen Vierteln, die Klasse macht viele Probleme, ist aggressiv, hat Konflikte mit den Lehrern und keine Lust zu arbeiten. Die Lehrer sind demotiviert und halten die Klasse für schlecht."],
+["Gelingt es, das Problem zu lösen?","Ja. Die Geschichtslehrerin Madame Gueguen schlägt ein Geschichtsprojekt vor. Die Schüler werden motiviert, fühlen sich zum ersten Mal akzeptiert, arbeiten mit und respektieren sie."],
+["Hat der Film ein gutes oder ein schlechtes Ende?","Ein gutes Ende: Die Klasse gewinnt mit dem Projekt einen Preis."]];
+const TRAD=[
+["Ich gehe in das Gymnasium „Amerlinggymnasium“ in Wien und bin in der 4. Klasse.","Je vais au lycée « Amerlinggymnasium » à Vienne et je suis en quatrième.",["vais au","à vienne","je suis en"]],
+["Montags habe ich von 8 Uhr bis 13 Uhr 40 Unterricht.","Le lundi, j'ai cours de huit heures à treize heures quarante.",["le lundi","j'ai cours","de huit heures"]],
+["Am Montag (einmalig) gehe ich mit meiner Freundin ins Kino, weil wir keinen Unterricht haben.","Lundi, je vais au cinéma avec ma copine parce que nous n'avons pas cours.",["lundi","au cinéma","parce que","n'avons pas"]],
+["Meine Lieblingsfächer sind Geschichte und Sport, weil die Lehrer sympathisch sind.","Mes matières préférées sont l'histoire et le sport parce que les profs sont sympas.",["matières préférées","parce que","sympas"]],
+["Ich mag Mathe nicht so gern, weil es schwierig ist und der Lehrer viele Hausübungen gibt.","Je n'aime pas trop les maths parce que c'est difficile et le prof donne beaucoup de devoirs.",["je n'aime pas","parce que","beaucoup de devoirs"]],
+["Im Winter regnet es oft, deshalb ziehe ich eine warme Jacke an.","En hiver, il pleut souvent, donc je mets une veste chaude.",["en hiver","il pleut","donc","veste chaude"]],
+["Wenn es kalt ist, trage ich einen Pullover, eine Mütze und Stiefel.","Quand il fait froid, je porte un pull, un bonnet et des bottes.",["quand il fait froid","je porte","bonnet","des bottes"]],
+["Heute ist schönes Wetter, aber ich bleibe zu Hause, weil ich krank bin.","Aujourd'hui, il fait beau, mais je reste à la maison parce que je suis malade.",["il fait beau","mais","à la maison","malade"]],
+["Zuerst probiere ich eine Hose an, dann kaufe ich ein Hemd und schließlich zahle ich an der Kassa.","D'abord, j'essaie un pantalon, ensuite j'achète une chemise et enfin je paie à la caisse.",["d'abord","ensuite","enfin","à la caisse"]],
+["Nach dem Unterricht gehen wir in die Boutique neben der Schule.","Après les cours, nous allons dans la boutique à côté du lycée.",["après les cours","nous allons","à côté du"]],
+["Im Sommer trage ich gern Röcke mit Blumenmuster, weil sie bequem sind.","En été, j'aime porter des jupes à fleurs parce qu'elles sont confortables.",["en été","à fleurs","parce qu'elles"]],
+["Meine Schwester wohnt in Paris, aber am Samstag kommt sie zu uns nach Hause.","Ma sœur habite à Paris, mais samedi elle vient chez nous.",["habite à paris","mais","vient chez nous"]],
+["Der Lehrer erklärt gut und macht interessante Aktivitäten, deshalb ist der Unterricht nicht langweilig.","Le prof explique bien et fait des activités intéressantes, donc le cours n'est pas ennuyeux.",["explique bien","activités intéressantes","donc","n'est pas ennuyeux"]],
+["Ich bin müde, weil ich abends viel für die Schule arbeite.","Je suis fatiguée parce que je travaille beaucoup pour l'école le soir.",["fatigu","parce que","le soir"]],
+["Wenn es schneit, bleiben wir zu Hause und ich mache meine Hausübungen vor dem Abendessen.","Quand il neige, nous restons à la maison et je fais mes devoirs avant le dîner.",["quand il neige","restons","fais mes devoirs","avant le dîner"]],
+["Mein Freund trägt immer Markenkleidung, aber für mich ist das nicht wichtig.","Mon copain porte toujours des vêtements de marque, mais pour moi, ce n'est pas important.",["vêtements de marque","pour moi","ce n'est pas important"]],
+["Ich finde diese Jacke trendy, aber sie steht mir nicht.","Je trouve cette veste branchée, mais elle ne me va pas.",["cette veste","ne me va pas"]],
+["Heute habe ich Geburtstag, deshalb ziehe ich ein elegantes Kleid an.","Aujourd'hui, c'est mon anniversaire, donc je mets une robe élégante.",["c'est mon anniversaire","donc","robe élégante"]],
+["Im Herbst ist es oft windig, deshalb trage ich einen Schal.","En automne, il y a souvent du vent, donc je porte une écharpe.",["en automne","du vent","donc","écharpe"]],
+["Meine Freundin hat lange, lockige Haare und trägt eine Brille.","Ma copine a les cheveux longs et bouclés et elle porte des lunettes.",["les cheveux longs","bouclés","des lunettes"]],
+["Sie ist klein und schlank, aber sie ist sehr stark.","Elle est petite et mince, mais elle est très forte.",["petite","mince","forte"]],
+["Wenn die Sonne scheint, gehe ich mit meinen Freunden in den Park.","Quand il y a du soleil, je vais au parc avec mes amis.",["quand","au parc","avec mes amis"]],
+["Der Mathelehrer ist streng, aber er hilft den Schülern.","Le prof de maths est sévère, mais il aide les élèves.",["prof de maths","mais","aide les élèves"]],
+["Am Wochenende arbeite ich nachmittags für die Schule.","Le week-end, je travaille pour l'école l'après-midi.",["le week-end","l'après-midi"]],
+["Mein Bruder ist traurig, weil er seine Mütze nicht findet.","Mon frère est triste parce qu'il ne trouve pas son bonnet.",["triste","parce qu'il","ne trouve pas"]],
+["Dieses Kleid ist zu teuer, und außerdem ist es altmodisch.","Cette robe est trop chère et en plus, elle est démodée.",["cette robe","trop chère","démodée"]],
+["Im Klassenzimmer gibt es 25 Schüler und einen Lehrer.","Dans la salle de classe, il y a vingt-cinq élèves et un prof.",["dans la salle de classe","il y a"]],
+["Heute trage ich eine gestreifte Bluse mit einem karierten Rock.","Aujourd'hui, je porte un chemisier à rayures avec une jupe à carreaux.",["à rayures","à carreaux"]],
+["Er sieht müde aus, weil er abends arbeitet.","Il a l'air fatigué parce qu'il travaille le soir.",["il a l'air fatigué","parce qu'il"]],
+["Wir treffen uns vor der Schule, und dann gehen wir zusammen ins Geschäft.","Nous nous retrouvons devant l'école, et ensuite nous allons ensemble au magasin.",["nous nous retrouvons","devant l'école","au magasin"]],
+["Wenn es regnet, nehme ich einen Regenmantel und Gummistiefel.","Quand il pleut, je prends un imperméable et des bottes en caoutchouc.",["quand il pleut","je prends"]],
+["Mein Lieblingsfach ist Englisch, weil wir oft Spiele machen.","Ma matière préférée est l'anglais parce que nous faisons souvent des jeux.",["matière préférée","parce que","faisons"]],
+["Die Lehrerin ist nett und lustig, deshalb mögen wir sie sehr.","La prof est sympa et drôle, donc nous l'aimons beaucoup.",["sympa","donc","nous l'aimons"]],
+["Ich finde Geschichte spannend, aber die Prüfungen sind schwierig.","Je trouve l'histoire passionnante, mais les examens sont difficiles.",["je trouve","passionnante","difficiles"]],
+["Im Sommer ist es heiß, deshalb ziehe ich ein T-Shirt und Shorts an.","En été, il fait chaud, donc je mets un t-shirt et un short.",["en été","il fait chaud","donc je mets"]],
+["Meine Eltern wohnen in Wien, aber meine Großeltern wohnen in Italien.","Mes parents habitent à Vienne, mais mes grands-parents habitent en Italie.",["à vienne","grands-parents","en italie"]],
+["Heute ziehe ich mich ganz in Schwarz an, weil wir ein Fest in der Schule haben.","Aujourd'hui, je m'habille tout en noir parce que nous avons une fête à l'école.",["je m'habille","en noir","une fête"]],
+["Im Winter schneit es, und wir tragen warme Handschuhe.","En hiver, il neige et nous portons des gants chauds.",["il neige","nous portons","gants chauds"]],
+["Mein Freund ist schüchtern, aber er ist sehr nett.","Mon copain est timide, mais il est très sympa.",["timide","mais"]],
+["Nach der Schule gehe ich nach Hause, weil ich Hunger habe.","Après l'école, je rentre à la maison parce que j'ai faim.",["après l'école","j'ai faim"]],
+["Im Geschäft gefällt mir diese Hose, aber sie ist zu teuer.","Dans le magasin, ce pantalon me plaît, mais il est trop cher.",["ce pantalon","me plaît","trop cher"]],
+["Mittwochs habe ich den ganzen Nachmittag frei, deshalb gehe ich shoppen.","Le mercredi, j'ai tout l'après-midi libre, donc je fais du shopping.",["le mercredi","libre","donc"]],
+["Er hat kurze, graue Haare und einen Schnurrbart.","Il a les cheveux courts et gris et une moustache.",["les cheveux courts","gris","moustache"]],
+["Ich lerne regelmäßig, um gute Noten zu bekommen.","J'apprends régulièrement pour avoir de bonnes notes.",["régulièrement","pour avoir","de bonnes notes"]],
+["Morgen ist es kalt, deshalb ziehe ich meinen Mantel, meine Mütze und meine Handschuhe an.","Demain, il fait froid, donc je mets mon manteau, mon bonnet et mes gants.",["demain","il fait froid","mon manteau","mes gants"]]];
+const TRAD2=[["viele Hausübungen geben","donner beaucoup de devoirs"],["gut erklären","bien expliquer"],["viel verlangen","demander beaucoup"],["Referate vorbereiten","préparer des exposés"],["mit den Schülern diskutieren","discuter avec les élèves"],["schwierige Prüfungen machen","faire des contrôles difficiles"],["Ich habe gute Noten in Geschichte.","J'ai de bonnes notes en histoire."],["Meine Lieblingsfächer sind Sport und Geo.","Mes matières préférées sont le sport et la géo."],["das Unterrichtsfach","la matière"],["die KV-Stunde (in Frankreich)","l'heure de vie de classe"]];
+const ECRIRE=[
+["Ma rentrée","Erzähle von deinem ersten Schultag nach den großen Ferien (mindestens 6 Sätze): Wen triffst du? Wie ist der neue Lehrer? Wie findest du den Stundenplan? Wie fühlst du dich?",["C'est la rentrée! Je retrouve mes copains et mes copines dans la cour.","Nous avons un nouveau prof de maths: il s'appelle Monsieur Clément. Il est grand et sympa.","Je trouve mon emploi du temps génial parce que j'ai sport le lundi.","Mais le mercredi, j'ai cours de huit heures à quatre heures, c'est fatigant!","À la récréation, nous parlons des vacances.","Je suis contente parce que mes amies sont dans ma classe."]],
+["Portrait","Beschreibe eine Person (Freundin, Lehrer, Familie): Aussehen, Charakter, Leben, Gefühle (mindestens 6 Sätze). Achte auf die Übereinstimmung der Adjektive!",["Ma meilleure amie s'appelle Lina. Elle a quatorze ans.","Elle est grande et mince. Elle a les cheveux longs et bruns et les yeux verts.","Elle porte souvent un jean noir et des baskets blanches.","Elle est drôle et très gentille, mais un peu timide en classe.","Elle adore la musique et elle joue de la guitare.","Quand elle a une mauvaise note, elle est triste, mais elle n'est jamais en colère."]],
+["Mon look","Beschreibe deinen Look: Was trägst du in der Schule, am Wochenende, auf einem Fest? Was ist dir wichtig (Marken, Farben, bequem)? (mindestens 6 Sätze)",["Pour moi, le look est important, mais pas les vêtements de marque.","Pour aller au lycée, je mets un jean bleu, un pull gris et des baskets.","Le week-end, je porte des vêtements confortables.","Pour une fête, je m'habille en noir et je mets une belle robe.","Ma couleur préférée est le vert, alors j'ai beaucoup de pulls verts.","J'achète mes fringues dans une petite boutique à côté de chez moi."]]];
+/* Konjugation */
+const P=["je","tu","il/elle/on","nous","vous","ils/elles"];
+const CONJ={
+"avoir":["ai","as","a","avons","avez","ont"],"être":["suis","es","est","sommes","êtes","sont"],"aller":["vais","vas","va","allons","allez","vont"],
+"faire":["fais","fais","fait","faisons","faites","font"],"prendre":["prends","prends","prend","prenons","prenez","prennent"],
+"apprendre":["apprends","apprends","apprend","apprenons","apprenez","apprennent"],"comprendre":["comprends","comprends","comprend","comprenons","comprenez","comprennent"],
+"boire":["bois","bois","boit","buvons","buvez","boivent"],"vouloir":["veux","veux","veut","voulons","voulez","veulent"],"pouvoir":["peux","peux","peut","pouvons","pouvez","peuvent"],
+"venir":["viens","viens","vient","venons","venez","viennent"],"voir":["vois","vois","voit","voyons","voyez","voient"],"mettre":["mets","mets","met","mettons","mettez","mettent"],
+"lire":["lis","lis","lit","lisons","lisez","lisent"],"écrire":["écris","écris","écrit","écrivons","écrivez","écrivent"],"dormir":["dors","dors","dort","dormons","dormez","dorment"],
+"sortir":["sors","sors","sort","sortons","sortez","sortent"],"attendre":["attends","attends","attend","attendons","attendez","attendent"],
+"manger":["mange","manges","mange","mangeons","mangez","mangent"],"nager":["nage","nages","nage","nageons","nagez","nagent"],
+"commencer":["commence","commences","commence","commençons","commencez","commencent"],"préférer":["préfère","préfères","préfère","préférons","préférez","préfèrent"],
+"acheter":["achète","achètes","achète","achetons","achetez","achètent"],"porter":["porte","portes","porte","portons","portez","portent"],
+"se lever":["lève","lèves","lève","levons","levez","lèvent"],"s'appeler":["appelle","appelles","appelle","appelons","appelez","appellent"],"s'habiller":["habille","habilles","habille","habillons","habillez","habillent"]};
+const DE={"avoir":"haben","être":"sein","aller":"gehen","faire":"machen","prendre":"nehmen","apprendre":"lernen","comprendre":"verstehen","boire":"trinken","vouloir":"wollen","pouvoir":"können","venir":"kommen","voir":"sehen","mettre":"anziehen / legen","lire":"lesen","écrire":"schreiben","dormir":"schlafen","sortir":"ausgehen","attendre":"warten","manger":"essen","nager":"schwimmen","commencer":"beginnen","préférer":"bevorzugen","acheter":"kaufen","porter":"tragen","se lever":"aufstehen","s'appeler":"heißen","s'habiller":"sich anziehen"};
+
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ID="elsa-franzoesisch-sa-2027-01",K="lc-fr-sa";
+let S={};try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const norm=s=>String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[«»"“”.,!?;:()]/g," ").replace(/\s*'\s*/g,"'").replace(/œ/g,"oe").replace(/\s+/g," ").trim();
+const bare=s=>norm(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const PRAISE=["Super!","Très bien!","Parfait!","Génial!","Bravo!"];const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+/* Countdown */
+{const d=Math.ceil((new Date("2027-01-08T08:00:00")-new Date())/864e5);if(d>0)$("#countdown").textContent=`Schularbeit am Fr 8.1.2027 | noch ${d} Tag${d>1?"e":""}`}
+/* Lernplan */
+const PLAN=[["Mo 28.12.","Adjektive: Regeln lesen, Übung A (eine Runde)"],["Di 29.12.","beau, nouveau, vieux, fou: Tabelle, Übung B, Übung A nochmal"],["Mi 30.12.","ce, cet, cette, ces und die Verwechsler: Übung A und B"],["Do 31.12.","Nur 10 Minuten Verb-Trainer (Silvester!)"],["Fr 1.1.","Frei 🎉"],["Sa 2.1.","qui, que, où: Übung A und B"],["So 3.1.","Verben: Karten durchgehen, Verb-Trainer, Arbeitsblatt (2 Runden)"],["Mo 4.1.","Verben mit Verneinung, pouvoir/vouloir/lire/écrire, Arbeitsblatt (2 Runden)"],["Di 5.1.","Wörter im Satz und die 3 Lückentexte"],["Mi 6.1.","Mediation und 6 Übersetzungen, von Claude korrigieren lassen"],["Do 7.1.","Probe-Schularbeit, einen Text schreiben, Fehler wiederholen, früh schlafen"]];
+S.plan=S.plan||[];$("#planlist").innerHTML=PLAN.map(([d,t],i)=>`<li><label><input type="checkbox" data-i="${i}" ${S.plan[i]?"checked":""}> <b>${d}</b> ${esc(t)}</label></li>`).join("");
+$("#planlist").onchange=e=>{const c=e.target;S.plan[+c.dataset.i]=c.checked;save()};
+/* Akzent-Knöpfe */
+const ACC=["é","è","ê","à","ç","ô","î","û","ë","œ"];
+function accBar(inpSel){return `<div class="acc">${ACC.map(a=>`<button type="button" tabindex="-1" data-a="${a}">${a}</button>`).join("")}</div>`}
+let lastInp=null;document.addEventListener("focusin",e=>{if(e.target.matches("input.g,input.vinp,textarea"))lastInp=e.target});
+document.addEventListener("mousedown",e=>{if(e.target.closest(".acc button"))e.preventDefault()});
+document.addEventListener("click",e=>{const b=e.target.closest(".acc button");if(!b||!lastInp)return;const i=lastInp,s=i.selectionStart??i.value.length,en=i.selectionEnd??s;i.value=i.value.slice(0,s)+b.dataset.a+i.value.slice(en);i.focus();i.setSelectionRange(s+1,s+1);i.dispatchEvent(new Event("input",{bubbles:true}))});
+$$(".acc[data-for]").forEach(d=>d.remove());
+const AB=document.createElement("div");AB.className="acc";AB.innerHTML=ACC.map(a=>`<button type="button" tabindex="-1" data-a="${a}">${a}</button>`).join("");
+document.addEventListener("focusin",e=>{const t=e.target;if(!t.matches("input.g,input.vinp,textarea[lang=fr]"))return;const host=t.closest(".qq")||t.closest(".vt")||t.parentElement;if(t.matches("input.vinp"))t.after(AB);else host.appendChild(AB)});
+/* Lücken-Übungen */
+const SETS={adj9:ADJ9,nb6:NB6,dem4:DEM4,dem5:DEM5,rel:REL,rel2:REL2,pv:PV,vb:VB,voc:VOC};
+function parse(it){const a=[...it];const hint=typeof a[a.length-1]==="string"?a.pop():"";let text=a.shift();if(!text.includes("___"))text+=" → ___";return{text,ans:a,hint}}
+function judge(v,list){const n=norm(v);if(!n)return"empty";if(list.some(x=>norm(x)===n))return"ok";if(list.some(x=>bare(x)===bare(v)))return"acc";return"no"}
+function renderSet(box,items,n,opts={}){
+ const L=(opts.keep?items:shuf(items)).slice(0,n).map(parse);let done=0,pts=0;
+ box.innerHTML=L.map((q,i)=>{let k=0;const parts=esc(q.text).split("___");const html=parts.map((p,j)=>j<parts.length-1?p+`<input class="g" data-k="${k++}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${(()=>{const m=Math.max(...q.ans[j].map(x=>x.length));return m>30?"100%":Math.max(5,m+2)+"ch"})()}" aria-label="Lücke">`:p).join("");
+  return `<div class="qq gq" data-i="${i}"><p>${i+1}. ${html}</p><p><button class="btn sm" type="button" data-chk>Prüfen</button></p><p class="exp" hidden></p></div>`}).join("")+`<p class="score" aria-live="polite"></p><p><button class="btn" type="button" data-again>Neue Runde</button></p>`;
+ const check=qq=>{if(qq.dataset.done)return;const q=L[+qq.dataset.i];const ins=[...qq.querySelectorAll("input.g")];if(ins.every(x=>!x.value.trim()))return;
+  const r=ins.map((x,j)=>judge(x.value,q.ans[j]));qq.dataset.done=1;done++;
+  ins.forEach((x,j)=>{x.classList.add(r[j]==="ok"?"r":r[j]==="acc"?"a":"w");x.readOnly=true});
+  const ok=r.every(x=>x==="ok"),acc=!ok&&r.every(x=>x!=="no"&&x!=="empty");if(ok)pts++;else if(acc)pts+=.5;
+  const ex=qq.querySelector(".exp");ex.hidden=false;
+  ex.innerHTML=(ok?`✔ ${praise()}`:acc?`➜ Fast! Achte auf den Akzent: <b>${esc(q.ans.map(a=>a[0]).join(" | "))}</b>`:`✘ Richtig: <b>${esc(q.ans.map(a=>a.join(" oder ")).join(" | "))}</b>`)+(q.hint?` <span class="stat">${esc(q.hint)}</span>`:"");
+  qq.querySelector("[data-chk]").remove();const sc=box.querySelector(".score");sc.textContent=`${pts} von ${done} richtig`;
+  if(done===L.length){sc.textContent=`Fertig: ${pts} von ${L.length} Punkten. `+(pts>=L.length*.9?"Ausgezeichnet! 🏆":pts>=L.length*.7?"Gut gemacht! 💪":"Lies die Regel oben nochmal und mach eine neue Runde.");opts.done&&opts.done(pts,L.length)}
+  const next=qq.nextElementSibling?.querySelector?.("input.g");if(next&&!opts.noFocus)next.focus()};
+ box.onclick=e=>{if(e.target.closest("[data-chk]"))check(e.target.closest(".qq"));if(e.target.closest("[data-again]"))renderSet(box,items,n,opts)};
+ box.onkeydown=e=>{if(e.key==="Enter"&&e.target.matches("input.g")){e.preventDefault();const qq=e.target.closest(".qq");const ins=[...qq.querySelectorAll("input.g")];const i=ins.indexOf(e.target);if(i<ins.length-1)ins[i+1].focus();else check(qq)}}}
+$$(".set").forEach(b=>renderSet(b,SETS[b.dataset.set],+b.dataset.n,{noFocus:true,keep:b.dataset.set==="pv"}));
+/* Wortbank-Texte */
+const PICKS={LOOK,ECOLE,RENTREE};
+$$(".pick").forEach(box=>{const D=PICKS[box.dataset.pick];const letters=Object.keys(D.bank);let k=0;
+ const opt=`<option value="">…</option>`+shuf(letters).map(l=>`<option value="${l}">${esc(D.bank[l])}</option>`).join("");
+ box.innerHTML=`<p class="ptext">${esc(D.text).replace(/\[([A-Z])\]/g,(m,l)=>`<select data-l="${l}" aria-label="Lücke ${++k}">${opt}</select>`)}</p><p><button class="btn p" type="button">Prüfen</button></p><p class="fb" aria-live="polite"></p>`;
+ box.querySelector("button").onclick=()=>{const sel=[...box.querySelectorAll("select")];let ok=0;sel.forEach(s=>{s.classList.remove("r","w");const g=s.value===s.dataset.l;if(g)ok++;s.classList.add(g?"r":"w")});
+  const fb=box.querySelector(".fb");fb.className="fb "+(ok===sel.length?"good":"bad");fb.textContent=ok===sel.length?`Alle ${ok} richtig! 🎉`:`${ok} von ${sel.length} richtig. Die roten nochmal ändern und erneut prüfen.`}});
+/* Freie Aufgaben */
+const FREE={MED,TRAD,TRAD2};
+function claudeText(title,pairs){return `Du bist Französischlehrer. Elsa (14, 4. Klasse AHS in Österreich, 2. Lernjahr Französisch, Lehrbuch Découvertes) übt für ihre Schularbeit. Thema: ${title}. Korrigiere jede Antwort: Ist sie richtig? Welche Fehler (Grammatik, Akzente, Wortstellung, Wortwahl) gibt es? Erkläre kurz und freundlich auf Deutsch, zeig die verbesserte Fassung und gib am Ende einen Tipp für die Schularbeit.\n\n`+pairs.map(([q,a],i)=>`${i+1}. Aufgabe: ${q}\nElsas Antwort: ${a||"(leer)"}`).join("\n\n")}
+async function copyTxt(t,btn){try{await navigator.clipboard.writeText(t);btn.textContent="✔ Kopiert! Jetzt in Claude einfügen"}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();btn.textContent="✔ Kopiert!"}setTimeout(()=>btn.textContent="📋 Für Claude kopieren",4000)}
+function renderFree(box){const key=box.dataset.free,all=FREE[key],n=+box.dataset.n||all.length;S.free=S.free||{};S.free[key]=S.free[key]||{};const st=S.free[key];
+ const idx=n<all.length?shuf(all.map((_,i)=>i)).slice(0,n):all.map((_,i)=>i);box.dataset.idx=idx.join(",");
+ box.innerHTML=idx.map((i,j)=>{const q=all[i];return `<div class="qq fq" data-i="${i}"><p><b>${j+1}.</b> ${esc(q[0])}</p><textarea rows="2" data-i="${i}" ${key==="MED"?"":'lang="fr" spellcheck="false" autocapitalize="sentences"'}>${esc(st[i]||"")}</textarea><p><button class="btn sm" type="button" data-sol>Lösung zeigen</button></p><div class="sol" hidden></div></div>`}).join("")+`<p><button class="btn" type="button" data-claude>📋 Für Claude kopieren</button></p>`;
+ box.oninput=e=>{const t=e.target.closest("textarea");if(t){st[t.dataset.i]=t.value;save()}};
+ box.onclick=e=>{const b=e.target.closest("[data-sol]");if(b){const qq=b.closest(".qq"),q=all[+qq.dataset.i],v=qq.querySelector("textarea").value;const sol=qq.querySelector(".sol");sol.hidden=false;
+   let chips="";if(q[2]){const nv=norm(v);chips=`<p class="chips">${q[2].map(c=>`<span class="${nv.includes(norm(c))?"cin":"cout"}">${esc(c)}</span>`).join("")}</p>`}
+   sol.innerHTML=`<p><b>Musterlösung:</b> ${esc(q[1])}</p>${chips}`;b.remove()}
+  const c=e.target.closest("[data-claude]");if(c){const ids=box.dataset.idx.split(",").map(Number);copyTxt(claudeText(key==="MED"?"Mediation „Les Héritiers“: Fragen auf Deutsch zu einem französischen Text (die Antworten sollen inhaltlich stimmen)":"Übersetzen Deutsch → Französisch",ids.map(i=>[all[i][0],st[i]])),c)}}}
+$$(".free").forEach(renderFree);
+$("#tradmore").onclick=()=>renderFree($('.free[data-free="TRAD"]'));
+/* Texte schreiben */
+S.ecr=S.ecr||{};
+$("#ecr").innerHTML=`<p class="tabs">${ECRIRE.map((e,i)=>`<button class="btn ${i?"":"p"}" type="button" data-t="${i}">${esc(e[0])}</button>`).join(" ")}</p><div id="ecrbox"></div>`;
+function showEcr(i){const e=ECRIRE[i];$$("#ecr .tabs .btn").forEach((b,j)=>b.classList.toggle("p",j===i));
+ $("#ecrbox").innerHTML=`<p><b>${esc(e[0])}:</b> ${esc(e[1])}</p><textarea rows="9" lang="fr" spellcheck="false" id="ecrta">${esc(S.ecr[i]||"")}</textarea><p class="stat" id="ecrwc"></p><p><button class="btn" type="button" id="ecrsol">Musterlösung zeigen</button> <button class="btn" type="button" id="ecrcl">📋 Für Claude kopieren</button></p><div class="sol" id="ecrsolbox" hidden><p><b>So könnte es aussehen:</b></p><p>${e[2].map(esc).join(" ")}</p></div>`;
+ const ta=$("#ecrta"),wc=()=>{const s=(ta.value.match(/[.!?](\s|$)/g)||[]).length,w=(ta.value.trim().match(/\S+/g)||[]).length;$("#ecrwc").textContent=`${w} Wörter | ${s} Sätze`};wc();
+ ta.oninput=()=>{S.ecr[i]=ta.value;save();wc()};$("#ecrsol").onclick=()=>$("#ecrsolbox").hidden=false;
+ $("#ecrcl").onclick=ev=>copyTxt(`Du bist Französischlehrer. Elsa (14, 4. Klasse AHS in Österreich, 2. Lernjahr Französisch, Lehrbuch Découvertes) übt für ihre Schularbeit. Sie hat einen kurzen Text zum Thema „${e[0]}“ geschrieben. Aufgabe: ${e[1]}\n\nKorrigiere den Text Satz für Satz: Markiere Fehler (Grammatik, Adjektiv-Endungen, Verbformen, Akzente, Wortstellung), erkläre sie kurz und freundlich auf Deutsch und zeig die verbesserte Fassung. Gib zum Schluss eine Einschätzung wie bei einer Schularbeit (Inhalt, Wortschatz, Grammatik) und 2 konkrete Tipps.\n\nElsas Text:\n${ta.value||"(leer)"}`,ev.target)}
+$("#ecr .tabs").onclick=e=>{const b=e.target.closest("[data-t]");if(b)showEcr(+b.dataset.t)};showEcr(0);
+/* Konjugationskarten */
+$("#conj").innerHTML=Object.keys(CONJ).filter(v=>v!=="porter").map(v=>`<button type="button" class="fc"><b>${esc(v)}</b><small>${esc(DE[v])}</small><span>${conjTable(v)}</span></button>`).join("");
+$("#conj").onclick=e=>{const c=e.target.closest(".fc");if(c)c.classList.toggle("on")};
+function form(v,p,neg,subj){const f=CONJ[v][p],refl=/^(se |s')/.test(v);const V=/^[aeiouyéèêâîôh]/i;const RP=["me","te","se","nous","vous","se"];
+ let rp=refl?RP[p]:"";if(rp&&p!==3&&p!==4&&V.test(f))rp=rp[0]+"'";const core=(rp?(rp.endsWith("'")?rp+f:rp+" "+f):f);
+ if(!neg){if(p===0&&!rp&&V.test(f))return "j'"+f;return subj+" "+core}
+ const ne=V.test(core)?"n'":"ne ";return subj+" "+ne+core+" "+neg}
+function conjTable(v){const S2=["je","tu","il","nous","vous","ils"];return S2.map((s,p)=>esc(form(v,p,"",s))).join("<br>")}
+/* Verb-Trainer */
+let cur=null;
+function vtNew(){const vs=Object.keys(CONJ);const v=vs[Math.floor(Math.random()*vs.length)],p=Math.floor(Math.random()*6);const SUB=[["je"],["tu"],["il","elle","on"],["nous"],["vous"],["ils","elles"]][p];const subj=SUB[Math.floor(Math.random()*SUB.length)];
+ const neg=$("#vtneg").checked?(Math.random()<.7?"pas":"plus"):"";cur={v,p,neg,ans:form(v,p,neg,subj)};
+ $("#vtq").innerHTML=`<b>${esc(subj)}</b> | ${esc(v)} <span class="stat">(${esc(DE[v])})</span>${neg?` | <b>${neg==="pas"?"ne … pas":"ne … plus"}</b>`:""}`;$("#vta").value="";$("#vta").className="vinp";$("#vtfb").textContent="";$("#vta").focus({preventScroll:true})}
+function vtCheck(){if(!cur||!$("#vta").value.trim())return;const r=judge($("#vta").value,[cur.ans]);const fb=$("#vtfb");$("#vta").classList.add(r==="ok"?"r":r==="acc"?"a":"w");
+ S.vt=S.vt||{n:0,ok:0};S.vt.n++;if(r==="ok")S.vt.ok++;save();
+ fb.className="fb "+(r==="ok"?"good":"bad");fb.textContent=(r==="ok"?`✔ ${praise()}`:r==="acc"?`➜ Akzent! Richtig: ${cur.ans}`:`✘ Richtig: ${cur.ans}`)+` | bisher ${S.vt.ok} von ${S.vt.n}`}
+$("#vtcheck").onclick=vtCheck;$("#vtnext").onclick=vtNew;$("#vtneg").onchange=vtNew;$("#vta").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if($("#vta").classList.length>1)vtNew();else vtCheck()}};
+vtNew();$("#vta").blur();
+/* Probe-Schularbeit */
+$("#tnew").onclick=()=>{const pool=[...shuf(ADJ9).slice(0,4),...shuf(NB6).slice(0,3),...shuf(DEM4).slice(0,3),...shuf(DEM5).slice(0,3),...shuf(REL).slice(0,3),...shuf(VB).slice(0,4),...shuf(PV).slice(0,2),...shuf(VOC).slice(0,3)];
+ renderSet($("#tq"),pool,25,{keep:true,done:(p,n)=>{try{const k="lc-best-"+ID,b=+(localStorage.getItem(k)||0);if(p>=b)localStorage.setItem(k,String(p));localStorage.setItem(k+"-von",String(n))}catch(e){}}});
+ $("#tq").scrollIntoView({behavior:"smooth",block:"start"})};
+}
+</script>
+<script src="../lc-notes.js" defer></script>
+</body>
+</html>
