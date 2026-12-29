@@ -30,7 +30,7 @@ window.LERNCOACH = {
       kurz: "Way to go 5, Unit 3 (Learning and Teaching) und Unit 4 (Eat, sleep, repeat): Mixed tenses, modal verbs, comparative & superlative mit Sofort-Korrektur, Schulsysteme UK/US/Austria, Essen bestellen, Ratschläge, Schlaf, Blog-Kommentar mit Beispiel und Korrektur durch Claude, Tipps für Listening und Reading, Probe-Schularbeit.",
       kapitel: [
         ["plan", "Lernplan", "bis 8.1. zum Abhaken"],
-        ["tenses", "Mixed tenses", "Signalwort-Tabelle und 35 Sätze"],
+        ["tenses", "Mixed tenses", "Signalwort-Tabelle und 70 Sätze"],
         ["modal", "Modal verbs", "must, have to, mustn't, should …"],
         ["comp", "Comparative & superlative", "Regeln und Übung"],
         ["unit3", "Unit 3", "Schulsysteme, Phrasen, Lernmethoden"],
