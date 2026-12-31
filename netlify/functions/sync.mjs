@@ -6,13 +6,15 @@ import { getStore } from "@netlify/blobs";
 
 const KIDS = ["elsa", "lorenz", "ray"];
 const KEYS = ["vokabeln", "franzoesisch", "bests", "vtsum"];
+// Lernseiten: page-<seiten-id> (Lernstand einer Lernseite, z. B. page-lorenz-englisch-sa-2027-01)
+const PAGE = /^page-[a-z0-9-]{3,80}$/;
 const H = { "content-type": "application/json", "cache-control": "no-store" };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: H });
 
 export default async (req) => {
   const u = new URL(req.url);
   const kid = u.searchParams.get("kid"), key = u.searchParams.get("key");
-  if (!KIDS.includes(kid) || !KEYS.includes(key)) return json({ error: "unbekannt" }, 400);
+  if (!KIDS.includes(kid) || !(KEYS.includes(key) || PAGE.test(key || ""))) return json({ error: "unbekannt" }, 400);
   const store = getStore({ name: "lerncoach-sync", consistency: "strong" });
   const k = `${kid}/${key}`;
   if (req.method === "GET") {
