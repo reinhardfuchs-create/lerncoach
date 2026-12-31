@@ -639,7 +639,7 @@ function renderSet(box,items,n,opts={}){
   ins.forEach((x,j)=>{x.classList.add(r[j]==="ok"?"r":r[j]==="acc"?"a":"w");x.readOnly=true});
   const ok=r.every(x=>x==="ok"),acc=!ok&&r.every(x=>x!=="no"&&x!=="empty");if(ok)pts++;else if(acc)pts+=.5;
   const ex=qq.querySelector(".exp");ex.hidden=false;
-  ex.innerHTML=(ok?`✔ ${praise()}`:acc?`➜ Fast! Achte auf den Akzent: <b>${esc(q.ans.map(a=>a[0]).join(" | "))}</b>`:`✘ Richtig: <b>${esc(q.ans.map(a=>a.join(" oder ")).join(" | "))}</b>`)+(q.hint?` <span class="stat">${esc(q.hint)}</span>`:"");
+  ex.innerHTML=(ok?`✔ ${praise()}`:acc?`➜ Fast! Achte auf den Akzent: <b>${esc(q.ans.map(a=>a[0]).join(" | "))}</b>`:`✘ Richtig: <b>${esc(q.ans.map(a=>a.join(" oder ")).join(" | "))}</b>`)+(q.hint?`<br><span class="stat">💡 ${esc(q.hint)}</span>`:"");
   qq.querySelector("[data-chk]").remove();const sc=box.querySelector(".score");sc.textContent=`${pts} von ${done} richtig`;
   if(done===L.length){sc.textContent=`Fertig: ${pts} von ${L.length} Punkten. `+(pts>=L.length*.9?"Ausgezeichnet! 🏆":pts>=L.length*.7?"Gut gemacht! 💪":"Lies die Regel oben nochmal und mach eine neue Runde.");opts.done&&opts.done(pts,L.length)}
   const next=qq.nextElementSibling?.querySelector?.("input.g");if(next&&!opts.noFocus)next.focus()};

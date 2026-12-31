@@ -398,7 +398,7 @@ const TENSE=[
 ["When I woke up, my parents ___ (already / leave) for work.",["had already left"],"vor dem Aufwachen → past perfect."],
 ["Where ___ you ___ (spend) your last holiday?",["did"],["spend"],"abgeschlossen → past simple."],
 ["My sister ___ (work) in a hospital since she finished school.",["has worked","has been working"],"since → present perfect."],
-["It's 8 pm. The family ___ (have) dinner.",["is having"],"have dinner (Handlung) → progressive (continuous) möglich."],
+["It's 8 pm. The family ___ (have) dinner.",["is having"],"It's 8 pm = gerade jetzt → present progressive (continuous). „have dinner“ (essen) ist eine Handlung, darum geht die -ing-Form."],
 ["Columbus ___ (reach) America in 1492.",["reached"],"in 1492 → past simple."],
 ["If you eat too many sweets, you ___ (get) toothache.",["will get","'ll get"],"Typ 1 → will."],
 ["If I ___ (be) you, I would go to bed earlier.",["were","was"],"If I were you … = Ratschlag."],
@@ -596,7 +596,7 @@ function renderSet(box,items,n,opts={}){
  const check=qq=>{if(qq.dataset.done)return;const q=L[+qq.dataset.i];const ins=[...qq.querySelectorAll("input.g")];if(ins.every(x=>!x.value.trim()))return;
   const r=ins.map((x,j)=>judge(x.value,q.ans[j],q.ctx&&q.ctx[j]));qq.dataset.done=1;done++;ins.forEach((x,j)=>{x.classList.add(r[j]==="ok"?"r":"w");x.readOnly=true});
   const ok=r.every(x=>x==="ok");if(ok)pts++;if(SEEN){SEEN[raw[+qq.dataset.i][0]]={ok:ok?1:0,t:Date.now()};save()}const ex=qq.querySelector(".exp");ex.hidden=false;
-  ex.innerHTML=(ok?`✔ ${praise()}`:`✘ Richtig: <b>${esc(q.ans.map(a=>a.join(" oder ")).join(" | "))}</b>`)+(q.hint?` <span class="stat">${esc(q.hint)}</span>`:"");
+  ex.innerHTML=(ok?`✔ ${praise()}`:`✘ Richtig: <b>${esc(q.ans.map(a=>a.join(" oder ")).join(" | "))}</b>`)+(q.hint?`<br><span class="stat">💡 ${esc(q.hint)}</span>`:"");
   qq.querySelector("[data-chk]").remove();const sc=box.querySelector(".score");sc.textContent=`${pts} von ${done} richtig`;
   if(done===L.length){sc.textContent=`Fertig: ${pts} von ${L.length}. `+(pts>=L.length*.85?"Excellent! 🏆":pts>=L.length*.65?"Gut gemacht! 💪":"Schau dir die Tabelle oben nochmal an und mach eine neue Runde.");opts.done&&opts.done(pts,L.length)}};
  box.onclick=e=>{if(e.target.closest("[data-chk]"))check(e.target.closest(".qq"));if(e.target.closest("[data-again]"))renderSet(box,items,n,opts)};
