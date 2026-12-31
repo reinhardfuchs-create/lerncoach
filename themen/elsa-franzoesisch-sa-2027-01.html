@@ -624,14 +624,18 @@ const AB=document.createElement("div");AB.className="acc";AB.innerHTML=ACC.map(a
 document.addEventListener("focusin",e=>{const t=e.target;if(!t.matches("input.g,input.vinp,textarea[lang=fr]"))return;const host=t.closest(".qq")||t.closest(".vt")||t.parentElement;if(t.matches("input.vinp"))t.after(AB);else host.appendChild(AB)});
 /* Lücken-Übungen */
 const SETS={adj9:ADJ9,nb6:NB6,dem4:DEM4,dem5:DEM5,rel:REL,rel2:REL2,pv:PV,vb:VB,voc:VOC};
-function parse(it){const a=[...it];const hint=typeof a[a.length-1]==="string"?a.pop():"";let text=a.shift();if(!text.includes("___"))text+=" → ___";return{text,ans:a,hint}}
-function judge(v,list){const n=norm(v);if(!n)return"empty";if(list.some(x=>norm(x)===n))return"ok";if(list.some(x=>bare(x)===bare(v)))return"acc";return"no"}
+function parse(it){const a=[...it];const hint=typeof a[a.length-1]==="string"?a.pop():"";let text=a.shift();if(!text.includes("___"))text+=" → ___";
+ /* Wörter direkt vor und nach jeder Lücke (ohne Klammern): wer sie mit eintippt, hat trotzdem recht */
+ const P=text.replace(/\([^)]*\)/g," ").split("___"),W=s=>s.replace(/[«»"“”.,!?;:→–-]/g," ").trim().split(/\s+/).filter(Boolean);
+ const ctx=a.map((_,j)=>({pre:W(P[j]||"").slice(-3),post:W(P[j+1]||"").slice(0,3)}));return{text,ans:a,hint,ctx}}
+function variants(list,c){const out=[...list];if(!c)return out;for(const x of list)for(let i=0;i<=c.pre.length;i++)for(let k=0;k<=c.post.length;k++)if(i||k)out.push([...c.pre.slice(c.pre.length-i),x,...c.post.slice(0,k)].join(" "));return out}
+function judge(v,list,c){const n=norm(v);if(!n)return"empty";const L=variants(list,c);if(L.some(x=>norm(x)===n))return"ok";if(L.some(x=>bare(x)===bare(v)))return"acc";return"no"}
 function renderSet(box,items,n,opts={}){
  const L=(opts.keep?items:shuf(items)).slice(0,n).map(parse);let done=0,pts=0;
  box.innerHTML=L.map((q,i)=>{let k=0;const parts=esc(q.text).split("___");const html=parts.map((p,j)=>j<parts.length-1?p+`<input class="g" data-k="${k++}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${(()=>{const m=Math.max(...q.ans[j].map(x=>x.length));return m>30?"100%":Math.max(5,m+2)+"ch"})()}" aria-label="Lücke">`:p).join("");
   return `<div class="qq gq" data-i="${i}"><p>${i+1}. ${html}</p><p><button class="btn sm" type="button" data-chk>Prüfen</button></p><p class="exp" hidden></p></div>`}).join("")+`<p class="score" aria-live="polite"></p><p><button class="btn" type="button" data-again>Neue Runde</button></p>`;
  const check=qq=>{if(qq.dataset.done)return;const q=L[+qq.dataset.i];const ins=[...qq.querySelectorAll("input.g")];if(ins.every(x=>!x.value.trim()))return;
-  const r=ins.map((x,j)=>judge(x.value,q.ans[j]));qq.dataset.done=1;done++;
+  const r=ins.map((x,j)=>judge(x.value,q.ans[j],q.ctx&&q.ctx[j]));qq.dataset.done=1;done++;
   ins.forEach((x,j)=>{x.classList.add(r[j]==="ok"?"r":r[j]==="acc"?"a":"w");x.readOnly=true});
   const ok=r.every(x=>x==="ok"),acc=!ok&&r.every(x=>x!=="no"&&x!=="empty");if(ok)pts++;else if(acc)pts+=.5;
   const ex=qq.querySelector(".exp");ex.hidden=false;

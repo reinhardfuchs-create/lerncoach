@@ -578,8 +578,12 @@ S.plan=S.plan||[];$("#planlist").innerHTML=PLAN.map(([d,t],i)=>`<li><label><inpu
 $("#planlist").onchange=e=>{const c=e.target;S.plan[+c.dataset.i]=c.checked;save()};
 S.wc=S.wc||[];$$("#wcheck input").forEach((c,i)=>{c.checked=!!S.wc[i];c.onchange=()=>{S.wc[i]=c.checked;save()}});
 const SETS={tense:TENSE,modal:MODAL,comp:COMP,voc:VOC};
-function parse(it){const a=[...it];const hint=typeof a[a.length-1]==="string"?a.pop():"";let text=a.shift();if(!text.includes("___"))text+=" → ___";return{text,ans:a,hint}}
-function judge(v,list){if(!v.trim())return"empty";const n=expand(v);return list.some(x=>expand(x)===n)?"ok":"no"}
+function parse(it){const a=[...it];const hint=typeof a[a.length-1]==="string"?a.pop():"";let text=a.shift();if(!text.includes("___"))text+=" → ___";
+ /* Wörter direkt vor und nach jeder Lücke (ohne Klammern): wer sie mit eintippt, hat trotzdem recht */
+ const P=text.replace(/\([^)]*\)/g," ").split("___"),W=s=>s.replace(/[«»"“”.,!?;:→–-]/g," ").trim().split(/\s+/).filter(Boolean);
+ const ctx=a.map((_,j)=>({pre:W(P[j]||"").slice(-3),post:W(P[j+1]||"").slice(0,3)}));return{text,ans:a,hint,ctx}}
+function variants(list,c){const out=[...list];if(!c)return out;for(const x of list)for(let i=0;i<=c.pre.length;i++)for(let k=0;k<=c.post.length;k++)if(i||k)out.push([...c.pre.slice(c.pre.length-i),x,...c.post.slice(0,k)].join(" "));return out}
+function judge(v,list,c){if(!v.trim())return"empty";const n=expand(v);return variants(list,c).some(x=>expand(x)===n)?"ok":"no"}
 function renderSet(box,items,n,opts={}){
  const sk=opts.key||"";S.seen=S.seen||{};const SEEN=sk?(S.seen[sk]=S.seen[sk]||{}):null;
  /* Reihenfolge: zuerst nie gesehene, dann zuletzt falsche, dann die am längsten nicht gesehenen */
@@ -590,7 +594,7 @@ function renderSet(box,items,n,opts={}){
  box.innerHTML=L.map((q,i)=>{let k=0;const parts=esc(q.text).split("___");const html=parts.map((p,j)=>j<parts.length-1?p+`<input class="g" data-k="${k++}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(6,Math.min(26,Math.max(...q.ans[j].map(x=>x.length))+3))}ch" aria-label="Lücke">`:p).join("");
   return `<div class="qq gq" data-i="${i}"><p>${i+1}. ${html}</p><p><button class="btn sm" type="button" data-chk>Check</button></p><p class="exp" hidden></p></div>`}).join("")+`<p class="score" aria-live="polite"></p><p><button class="btn" type="button" data-again>Neue Runde</button></p>`;
  const check=qq=>{if(qq.dataset.done)return;const q=L[+qq.dataset.i];const ins=[...qq.querySelectorAll("input.g")];if(ins.every(x=>!x.value.trim()))return;
-  const r=ins.map((x,j)=>judge(x.value,q.ans[j]));qq.dataset.done=1;done++;ins.forEach((x,j)=>{x.classList.add(r[j]==="ok"?"r":"w");x.readOnly=true});
+  const r=ins.map((x,j)=>judge(x.value,q.ans[j],q.ctx&&q.ctx[j]));qq.dataset.done=1;done++;ins.forEach((x,j)=>{x.classList.add(r[j]==="ok"?"r":"w");x.readOnly=true});
   const ok=r.every(x=>x==="ok");if(ok)pts++;if(SEEN){SEEN[raw[+qq.dataset.i][0]]={ok:ok?1:0,t:Date.now()};save()}const ex=qq.querySelector(".exp");ex.hidden=false;
   ex.innerHTML=(ok?`✔ ${praise()}`:`✘ Richtig: <b>${esc(q.ans.map(a=>a.join(" oder ")).join(" | "))}</b>`)+(q.hint?` <span class="stat">${esc(q.hint)}</span>`:"");
   qq.querySelector("[data-chk]").remove();const sc=box.querySelector(".score");sc.textContent=`${pts} von ${done} richtig`;
